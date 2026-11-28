@@ -30,6 +30,7 @@ jobs:
           test -s mini-apps/exercise-timer/index.html
           test -s mini-apps/age-tenure/index.html
           test -s mini-apps/client-desk/index.html
+          test -s mini-apps/finance/index.html
           test -f .nojekyll
           python3 - <<'PY'
           from pathlib import Path
@@ -40,6 +41,7 @@ jobs:
               ('exercise-timer', 'CrmExerciseTimer'),
               ('age-tenure', 'CrmAgeTenure'),
               ('client-desk', 'ClientTimeDesk'),
+              ('finance', 'FINANCE 3.0'),
           ]:
               html = Path('mini-apps', app, 'index.html').read_text(encoding='utf-8')
               assert marker in html and '<script>' in html
@@ -67,24 +69,34 @@ jobs:
       - name: Deploy GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Check both live entrypoints
+      - name: Check live Mini App entrypoints
         shell: bash
         run: |
           set -euo pipefail
           BASE="${{ steps.deployment.outputs.page_url }}"
           BASE="${BASE%/}"
           echo "Checking deployed site: ${BASE}"
-          for app in exercise-timer age-tenure client-desk; do
+          for app in exercise-timer age-tenure client-desk finance; do
             URL="${BASE}/mini-apps/${app}/"
             case "${app}" in
               exercise-timer) MARKER="CrmExerciseTimer";;
               age-tenure) MARKER="CrmAgeTenure";;
               client-desk) MARKER="ClientTimeDesk";;
+              finance) MARKER="FINANCE 3.0";;
             esac
             success=0
             for i in 1 2 3 4 5 6 7 8 9 10; do
               CODE=$(curl -L -sS --max-time 18 -o /tmp/miniapp-response -w '%{http_code}' "${URL}" || true)
               if [ "${CODE}" = "200" ] && grep -Fq "${MARKER}" /tmp/miniapp-response; then
+                if [ "${app}" = "finance" ]; then
+                  DIRECT_CODE=$(curl -L -sS --max-time 18 -o /tmp/finance-direct-response -w '%{http_code}' "${URL}index.html" || true)
+                  if [ "${DIRECT_CODE}" != "200" ] || ! grep -Fq "${MARKER}" /tmp/finance-direct-response; then
+                    echo "Retry ${i} for ${URL}index.html: HTTP ${DIRECT_CODE}"
+                    sleep 6
+                    continue
+                  fi
+                  echo "LIVE_OK: ${URL}index.html"
+                fi
                 echo "LIVE_OK: ${URL}"
                 success=1
                 break
