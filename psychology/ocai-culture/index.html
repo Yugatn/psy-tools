@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081217">
+<meta name="description" content="Организационная психодиагностика OCAI (К. Камерон, Р. Куинн): 6 измерений культуры, 4 типа (Клан, Адхократия, Рынок, Иерархия), сравнение «текущая и желаемая», SVG-диаграмма конкурирующих ценностей и экспорт PDF/PNG/CSV/JSON.">
+<title>OCAI · Профиль организационной культуры (текущая и желаемая) · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#071116;--panel:#0f1e26;--panel2:#152933;--line:#264554;--text:#edf6fa;--muted:#9cb7c4;--accent:#38d39f;--warm:#f6be62;--clan:#34d399;--adhoc:#c084fc;--market:#f59e0b;--hier:#60a5fa;--danger:#f87171}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8fa;--panel:#ffffff;--panel2:#ecf4f7;--line:#c5d8e2;--text:#0f222b;--muted:#4a6572;--accent:#0e8a64;--warm:#b45309;--clan:#059669;--adhoc:#7c3aed;--market:#d97706;--hier:#2563eb;--danger:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(56,211,159,.11) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(96,165,250,.11) 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:980px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.8px;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#042016;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:12px 0;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.meta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.meta-row input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+.dim-card{padding:16px;border-radius:15px;background:var(--panel2);border:1px solid var(--line);margin:12px 0}
+.dim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dim-head h3{margin:0;font-size:16.5px}
+.sum-badge{font-family:ui-monospace,monospace;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.sum-badge.ok{color:var(--accent);border-color:var(--accent)}
+.sum-badge.bad{color:var(--danger);border-color:var(--danger)}
+.sum-badge.res{color:var(--warm);border-color:var(--warm)}
+.alt-table{display:grid;gap:8px}
+.alt-row{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;align-items:center;padding:9px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:13.8px}
+@media(max-width:640px){.alt-row{grid-template-columns:1fr 74px 74px;font-size:13px}}
+.alt-tag{font-weight:800;margin-right:6px}
+.num-in{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:650 14px ui-monospace,monospace;text-align:center}
+.col-head{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;padding:0 11px 4px;font-size:12px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.col-head span:not(:first-child){text-align:center}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px}
+.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:14px 0}
+.viz-card{padding:14px;border-radius:15px;background:var(--panel2);border:1px solid var(--line)}
+.viz-card h3{margin:0 0 8px;font-size:15px}
+.viz-card svg{width:100%;height:auto;display:block;border-radius:10px}
+.quad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.quad-box{padding:13px 14px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}body{background:#fff;color:#111;padding:0}.card,.dim-card,.viz-card{border-color:#ccc;background:#fff}}
+</style>
+<script defer src="../../assets/psy-timer.js?v=1"></script>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../adizes-paei/">Код PAEI Адизеса</a>
+    <a href="../lencioni-dysfunctions/">5 пороков команды</a>
+    <a href="../gallup-q12-engagement/">Вовлечённость Q12</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Организационная психодиагностика</span>
+      <span class="pill">OCAI · К. Камерон &amp; Р. Куинн</span>
+      <span class="pill">6 измерений · текущая и желаемая · PDF/PNG</span>
+    </div>
+    <h1>Профиль организационной культуры (OCAI)</h1>
+    <p class="lead">Рамочная модель конкурирующих ценностей для диагностики культуры компании или отдела. Распределите по <strong>100 баллов</strong> между 4 утверждениями (A, B, C, D) в каждом из 6 измерений — отдельно для <strong>«Сейчас»</strong> и <strong>«Желаемое через 1–3 года»</strong>. Любое измерение, по которому недостаточно данных, можно пометить как <strong>«Остаток (Н/Д)»</strong>.</p>
+    <div class="meta-row no-print">
+      <input type="text" id="orgNameInput" placeholder="Компания / команда (например: Продуктовый отдел · Q4)">
+      <div class="controls">
+        <button type="button" class="btn sm" id="presetStartupBtn">Пример: Стартап — Масштаб</button>
+        <button type="button" class="btn sm" id="presetCorpBtn">Пример: Корпорация → Agile</button>
+        <button type="button" class="btn sm" id="resetBtn">Сбросить (25/25/25/25)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hud no-print">
+    <span>Оценено измерений: <strong id="hudRated">6/6</strong></span>
+    <span>Ведущая культура сейчас: <strong id="hudNow">—</strong></span>
+    <span>Вектор сдвига: <strong id="hudShift">—</strong></span>
+    <span>Время: <strong id="hudClock">00:00</strong></span>
+  </div>
+
+  <section class="card">
+    <h2 style="margin-top:0">6 измерений организационной культуры (сумма = 100 в каждой колонке)</h2>
+    <div id="dimsHost"></div>
+    <div class="controls no-print" style="margin-top:12px">
+      <button type="button" class="btn primary" id="saveResultBtn">Сохранить срез и обновить отчёт</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultSection">
+    <h2 style="margin-top:0">Профиль культуры: «Сейчас» vs «Желаемое»</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="viz-grid">
+      <div class="viz-card">
+        <h3>Диаграмма конкурирующих ценностей OCAI</h3>
+        <div id="ocaiSvgHost"></div>
+      </div>
+      <div class="viz-card">
+        <h3>Вектор трансформации по 4 типам (п.п.)</h3>
+        <div id="deltaSvgHost"></div>
+      </div>
+    </div>
+
+    <div class="quad-grid" id="quadCards"></div>
+    <div id="interpretationBox" class="card" style="background:var(--panel2);margin:12px 0"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-отчёт</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
+      <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <label class="btn" style="cursor:pointer">Импорт JSON<input type="file" id="importJsonInput" accept="application/json" style="display:none"></label>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px">Сохранённые срезы OCAI</h3>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_ocai_culture_v1";
+  const DRAFT_KEY = "psy_ocai_culture_draft_v1";
+
+  const QUADS = [
+    { key: "A", id: "clan", name: "Клан (Сотрудничество)", short: "Клан (A)", color: "#34d399", axis: "Внутренний фокус · Гибкость", desc: "Дружелюбная среда, наставничество, командное согласие, доверие и забота о людях.", risk: "При избытке — уход от жёстких решений и размытая ответственность." },
+    { key: "B", id: "adhoc", name: "Адхократия (Инновации)", short: "Адхократия (B)", color: "#c084fc", axis: "Внешний фокус · Гибкость", desc: "Динамизм, эксперименты, предпринимательский риск, визионерство и быстрое создание нового.", risk: "При избытке — хаос, выгорание и незавершённые инициативы." },
+    { key: "C", id: "market", name: "Рынок (Результат)", short: "Рынок (C)", color: "#f59e0b", axis: "Внешний фокус · Стабильность", desc: "Ориентация на измеримый результат, KPI, долю рынка, скорость и победу в конкуренции.", risk: "При избытке — внутренняя конкуренция, цинизм и краткосрочность." },
+    { key: "D", id: "hier", name: "Иерархия (Порядок)", short: "Иерархия (D)", color: "#60a5fa", axis: "Внутренний фокус · Стабильность", desc: "Чёткие регламенты, предсказуемость, качество процессов, контроль рисков и стабильность.", risk: "При избытке — бюрократия, медленная адаптация и формализм." }
+  ];
+
+  const DIMENSIONS = [
+    {
+      id: "d1", title: "1. Важнейшие характеристики организации",
+      alts: {
+        A: "Организация уникальна по духу и напоминает большую семью; люди открыто делятся и поддерживают друг друга.",
+        B: "Организация динамична и предпринимательски активна; люди готовы рисковать ради прорывных идей.",
+        C: "Организация жёстко ориентирована на результат; главная забота — достижение целей и победа на рынке.",
+        D: "Организация жёстко структурирована и контролируема; действия людей определяются ясными процедурами."
+      }
+    },
+    {
+      id: "d2", title: "2. Общий стиль лидерства",
+      alts: {
+        A: "Лидеры выступают как наставники, коучи и фасилитаторы, развивающие людей и доверие.",
+        B: "Лидеры — новаторы и визионеры, поощряющие смелые эксперименты и нестандартные решения.",
+        C: "Лидеры — требовательные координаторы, сфокусированные на высокой планке, скорости и KPI.",
+        D: "Лидеры — системные организаторы, обеспечивающие порядок, предсказуемость и эффективность."
+      }
+    },
+    {
+      id: "d3", title: "3. Управление наёмными сотрудниками",
+      alts: {
+        A: "Стиль менеджмента поощряет командную работу, открытое обсуждение и консенсус.",
+        B: "Стиль менеджмента поощряет личную инициативу, свободу, оригинальность и право на пробу.",
+        C: "Стиль менеджмента строится на высокой требовательности, амбициозных целях и поощрении достижений.",
+        D: "Стиль менеджмента гарантирует стабильность занятости, чёткие роли и соблюдение стандартов."
+      }
+    },
+    {
+      id: "d4", title: "4. Связующая сущность организации",
+      alts: {
+        A: "Организацию связывают преданность, взаимное доверие и общие человеческие ценности.",
+        B: "Организацию связывают приверженность инновациям, драйв развития и стремление быть первыми.",
+        C: "Организацию связывают фокус на достижении амбициозных целей и конкурентоспособность.",
+        D: "Организацию связывают формальные правила, процессы, политика качества и плавная работа системы."
+      }
+    },
+    {
+      id: "d5", title: "5. Стратегические цели",
+      alts: {
+        A: "Акцент на развитии людей, высоком доверии, открытости и долгосрочном соучастии команды.",
+        B: "Акцент на обретении новых ресурсов, создании уникальных продуктов и освоении новых возможностей.",
+        C: "Акцент на конкурентных действиях, росте рыночной доли и выполнении напряжённых планов.",
+        D: "Акцент на устойчивости, стабильности, оптимизации затрат и бесперебойности операций."
+      }
+    },
+    {
+      id: "d6", title: "6. Критерии успеха",
+      alts: {
+        A: "Успех определяется развитием человеческого потенциала, командным духом и заботой о людях.",
+        B: "Успех определяется выпуском самых современных, оригинальных и прорывных решений.",
+        C: "Успех определяется победой на рынке, лидерством в отрасли и финансовыми показателями.",
+        D: "Успех определяется надёжностью поставок, чёткими графиками и низкими издержками."
+      }
+    }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function defaultDimState() {
+    const map = {};
+    DIMENSIONS.forEach(function (d) {
+      map[d.id] = {
+        residual: false,
+        now: { A: 25, B: 25, C: 25, D: 25 },
+        pref: { A: 25, B: 25, C: 25, D: 25 }
+      };
+    });
+    return map;
+  }
+
+  function sumObj(o) {
+    return ["A", "B", "C", "D"].reduce(function (acc, k) {
+      const n = Number(o && o[k]);
+      return acc + (isFinite(n) && n >= 0 ? n : 0);
+    }, 0);
+  }
+
+  function computeOcai(dimState) {
+    const validDims = [];
+    const residualDims = [];
+    const invalidDims = [];
+
+    DIMENSIONS.forEach(function (d) {
+      const st = dimState && dimState[d.id];
+      if (!st || st.residual) {
+        residualDims.push(d.id);
+        return;
+      }
+      const sNow = sumObj(st.now);
+      const sPref = sumObj(st.pref);
+      if (Math.round(sNow) === 100 && Math.round(sPref) === 100) {
+        validDims.push(d.id);
+      } else {
+        invalidDims.push({ id: d.id, sumNow: sNow, sumPref: sPref });
+      }
+    });
+
+    if (!validDims.length) {
+      return {
+        ratedCount: 0,
+        residualCount: residualDims.length,
+        invalidCount: invalidDims.length,
+        now: { A: null, B: null, C: null, D: null },
+        pref: { A: null, B: null, C: null, D: null },
+        delta: { A: null, B: null, C: null, D: null },
+        dominantNow: null,
+        dominantPref: null,
+        biggestShift: null,
+        tensionIndex: null
+      };
+    }
+
+    const now = {}, pref = {}, delta = {};
+    ["A", "B", "C", "D"].forEach(function (k) {
+      const nAvg = validDims.reduce(function (acc, did) { return acc + Number(dimState[did].now[k] || 0); }, 0) / validDims.length;
+      const pAvg = validDims.reduce(function (acc, did) { return acc + Number(dimState[did].pref[k] || 0); }, 0) / validDims.length;
+      now[k] = Math.round(nAvg * 10) / 10;
+      pref[k] = Math.round(pAvg * 10) / 10;
+      delta[k] = Math.round((pref[k] - now[k]) * 10) / 10;
+    });
+
+    const sortedNow = QUADS.slice().sort(function (a, b) { return now[b.key] - now[a.key]; });
+    const sortedPref = QUADS.slice().sort(function (a, b) { return pref[b.key] - pref[a.key]; });
+    const sortedShift = QUADS.slice().sort(function (a, b) { return Math.abs(delta[b.key]) - Math.abs(delta[a.key]); });
+    const tensionIndex = Math.round(["A", "B", "C", "D"].reduce(function (acc, k) { return acc + Math.abs(delta[k]); }, 0) / 2 * 10) / 10;
+
+    return {
+      ratedCount: validDims.length,
+      residualCount: residualDims.length,
+      invalidCount: invalidDims.length,
+      now: now,
+      pref: pref,
+      delta: delta,
+      dominantNow: sortedNow[0],
+      dominantPref: sortedPref[0],
+      biggestShift: { quad: sortedShift[0], delta: delta[sortedShift[0].key] },
+      tensionIndex: tensionIndex
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderOcaiSvg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfd" : "#0b161c";
+    const grid = light ? "#c8dce6" : "#24404f";
+    const text = light ? "#0f222b" : "#edf6fa";
+    const muted = light ? "#4c6774" : "#97b3c1";
+    const W = 440, H = 340, cx = 220, cy = 166, maxR = 118;
+
+    /* 4 diagonals: A=top-left(-135), B=top-right(-45), C=bottom-right(45), D=bottom-left(135) */
+    const angles = { A: -135, B: -45, C: 45, D: 135 };
+    function pt(key, val) {
+      const ang = angles[key] * Math.PI / 180;
+      const r = maxR * (Math.max(0, Math.min(100, val || 0)) / 100);
+      return { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+    }
+
+    let svg = '<svg id="ocaiChartSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Диаграмма OCAI Сейчас и Желаемое">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+
+    /* Cross axes */
+    svg += '<line x1="' + (cx - maxR - 14) + '" y1="' + cy + '" x2="' + (cx + maxR + 14) + '" y2="' + cy + '" stroke="' + grid + '" stroke-width="1.2"/>';
+    svg += '<line x1="' + cx + '" y1="' + (cy - maxR - 14) + '" x2="' + cx + '" y2="' + (cy + maxR + 14) + '" stroke="' + grid + '" stroke-width="1.2"/>';
+
+    /* Concentric diamonds 25, 50, 75, 100 */
+    [25, 50, 75, 100].forEach(function (lv) {
+      const poly = ["A", "B", "C", "D"].map(function (k) {
+        const p = pt(k, lv);
+        return p.x.toFixed(1) + "," + p.y.toFixed(1);
+      }).join(" ");
+      svg += '<polygon points="' + poly + '" fill="none" stroke="' + grid + '" stroke-dasharray="' + (lv === 50 ? "3 3" : "none") + '" stroke-width="1"/>';
+    });
+
+    /* Axis headers */
+    svg += '<text x="' + cx + '" y="18" text-anchor="middle" fill="' + muted + '" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">ГИБКОСТЬ И ДИСКРЕТНОСТЬ</text>';
+    svg += '<text x="' + cx + '" y="' + (H - 28) + '" text-anchor="middle" fill="' + muted + '" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">СТАБИЛЬНОСТЬ И КОНТРОЛЬ</text>';
+
+    /* Corner quadrant titles */
+    svg += '<text x="16" y="42" fill="#34d399" font-size="12" font-weight="800" font-family="system-ui,sans-serif">A · КЛАН</text>';
+    svg += '<text x="' + (W - 16) + '" y="42" text-anchor="end" fill="#c084fc" font-size="12" font-weight="800" font-family="system-ui,sans-serif">B · АДХОКРАТИЯ</text>';
+    svg += '<text x="16" y="' + (H - 44) + '" fill="#60a5fa" font-size="12" font-weight="800" font-family="system-ui,sans-serif">D · ИЕРАРХИЯ</text>';
+    svg += '<text x="' + (W - 16) + '" y="' + (H - 44) + '" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="800" font-family="system-ui,sans-serif">C · РЫНОК</text>';
+
+    if (res.ratedCount > 0) {
+      const nowPoly = ["A", "B", "C", "D"].map(function (k) { const p = pt(k, res.now[k]); return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+      const prefPoly = ["A", "B", "C", "D"].map(function (k) { const p = pt(k, res.pref[k]); return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+
+      svg += '<polygon points="' + nowPoly + '" fill="' + (light ? "rgba(14,138,100,0.22)" : "rgba(56,211,159,0.22)") + '" stroke="' + (light ? "#0e8a64" : "#38d39f") + '" stroke-width="2.5"/>';
+      svg += '<polygon points="' + prefPoly + '" fill="' + (light ? "rgba(180,83,9,0.14)" : "rgba(246,190,98,0.16)") + '" stroke="' + (light ? "#b45309" : "#f6be62") + '" stroke-width="2.3" stroke-dasharray="6 4"/>';
+
+      ["A", "B", "C", "D"].forEach(function (k) {
+        const pn = pt(k, res.now[k]);
+        const pp = pt(k, res.pref[k]);
+        svg += '<circle cx="' + pn.x.toFixed(1) + '" cy="' + pn.y.toFixed(1) + '" r="4.5" fill="' + (light ? "#0e8a64" : "#38d39f") + '"/>';
+        svg += '<circle cx="' + pp.x.toFixed(1) + '" cy="' + pp.y.toFixed(1) + '" r="4.5" fill="' + (light ? "#b45309" : "#f6be62") + '"/>';
+      });
+    } else {
+      svg += '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" fill="' + muted + '" font-size="13" font-family="system-ui,sans-serif">Оцените хотя бы 1 измерение (сумма = 100)</text>';
+    }
+
+    /* Legend */
+    svg += '<rect x="86" y="' + (H - 18) + '" width="12" height="4" rx="2" fill="' + (light ? "#0e8a64" : "#38d39f") + '"/><text x="104" y="' + (H - 12) + '" fill="' + text + '" font-size="11" font-family="system-ui,sans-serif">Сейчас (Current)</text>';
+    svg += '<line x1="230" y1="' + (H - 16) + '" x2="246" y2="' + (H - 16) + '" stroke="' + (light ? "#b45309" : "#f6be62") + '" stroke-width="2.5" stroke-dasharray="4 3"/><text x="252" y="' + (H - 12) + '" fill="' + text + '" font-size="11" font-family="system-ui,sans-serif">Желаемое (Preferred)</text>';
+    svg += "</svg>";
+    return svg;
+  }
+
+  function renderDeltaSvg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfd" : "#0b161c";
+    const grid = light ? "#c8dce6" : "#24404f";
+    const text = light ? "#0f222b" : "#edf6fa";
+    const muted = light ? "#4c6774" : "#97b3c1";
+    const W = 440, H = 220;
+    let svg = '<svg id="ocaiDeltaSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Сдвиги культуры по 4 квадрантам">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+    if (!res.ratedCount) {
+      svg += '<text x="220" y="110" text-anchor="middle" fill="' + muted + '" font-size="13" font-family="system-ui,sans-serif">Нет данных (Остаток)</text></svg>';
+      return svg;
+    }
+    const zeroX = 250, scale = 2.6;
+    svg += '<line x1="' + zeroX + '" y1="22" x2="' + zeroX + '" y2="195" stroke="' + grid + '" stroke-width="1.5"/>';
+    QUADS.forEach(function (q, idx) {
+      const y = 44 + idx * 42;
+      const d = res.delta[q.key] || 0;
+      const w = Math.min(140, Math.abs(d) * scale);
+      const x = d >= 0 ? zeroX : (zeroX - w);
+      svg += '<text x="16" y="' + (y + 4) + '" fill="' + text + '" font-size="12" font-weight="700" font-family="system-ui,sans-serif">' + esc(q.short) + '</text>';
+      svg += '<text x="128" y="' + (y + 4) + '" fill="' + muted + '" font-size="11" font-family="ui-monospace,monospace">' + res.now[q.key] + '→' + res.pref[q.key] + '</text>';
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + (y - 9) + '" width="' + Math.max(2, w).toFixed(1) + '" height="18" rx="4" fill="' + q.color + '" opacity="0.88"/>';
+      const lblX = d >= 0 ? (x + w + 6) : (x - 6);
+      svg += '<text x="' + lblX.toFixed(1) + '" y="' + (y + 4) + '" text-anchor="' + (d >= 0 ? "start" : "end") + '" fill="' + text + '" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">' + (d > 0 ? "+" : "") + d + '</text>';
+    });
+    svg += "</svg>";
+    return svg;
+  }
+
+  root.__OCAI_CULTURE__ = {
+    HIST_KEY: HIST_KEY,
+    QUADS: QUADS,
+    DIMENSIONS: DIMENSIONS,
+    defaultDimState: defaultDimState,
+    computeOcai: computeOcai,
+    renderOcaiSvg: renderOcaiSvg,
+    renderDeltaSvg: renderDeltaSvg
+  };
+
+  if (typeof document === "undefined") return;
+  const $ = function (id) { return document.getElementById(id); };
+  let state = defaultDimState();
+  let orgName = "";
+
+  function readJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
+    onTick: function (ms) { if ($("hudClock")) $("hudClock").textContent = root.PsyTimer.formatClock(ms); }
+  }) : null;
+  if (timer) timer.start();
+
+  const savedDraft = readJson(DRAFT_KEY, null);
+  if (savedDraft && savedDraft.dims) {
+    state = savedDraft.dims;
+    orgName = savedDraft.orgName || "";
+    $("orgNameInput").value = orgName;
+  }
+
+  function saveDraft() {
+    writeJson(DRAFT_KEY, { orgName: orgName, dims: state, updatedAt: new Date().toISOString() });
+  }
+
+  function autoBalance(dimId, col) {
+    const o = state[dimId][col];
+    const s = sumObj(o);
+    if (s <= 0) { o.A = 25; o.B = 25; o.C = 25; o.D = 25; return; }
+    let rem = 100;
+    ["A", "B", "C"].forEach(function (k) {
+      o[k] = Math.round((Number(o[k] || 0) / s) * 100);
+      rem -= o[k];
+    });
+    o.D = Math.max(0, rem);
+  }
+
+  function renderDims() {
+    $("dimsHost").innerHTML = DIMENSIONS.map(function (d) {
+      const st = state[d.id];
+      const sNow = Math.round(sumObj(st.now));
+      const sPref = Math.round(sumObj(st.pref));
+      const nowCls = st.residual ? "res" : (sNow === 100 ? "ok" : "bad");
+      const prefCls = st.residual ? "res" : (sPref === 100 ? "ok" : "bad");
+      return '<div class="dim-card">' +
+        '<div class="dim-head">' +
+          '<h3>' + esc(d.title) + '</h3>' +
+          '<div class="controls">' +
+            '<span class="sum-badge ' + nowCls + '">Сейчас: ' + (st.residual ? "Остаток" : (sNow + "/100")) + '</span>' +
+            '<span class="sum-badge ' + prefCls + '">Желаемое: ' + (st.residual ? "Остаток" : (sPref + "/100")) + '</span>' +
+            '<button type="button" class="btn sm" data-bal="' + d.id + '">Нормировать до 100</button>' +
+            '<button type="button" class="btn sm" data-res="' + d.id + '">' + (st.residual ? "Вернуть в расчёт" : "Остаток (Н/Д)") + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="col-head"><span>Альтернатива (A · B · C · D)</span><span>Сейчас</span><span>Желаемое</span></div>' +
+        '<div class="alt-table">' +
+          QUADS.map(function (q) {
+            return '<div class="alt-row">' +
+              '<div><span class="alt-tag" style="color:' + q.color + '">' + q.key + '.</span>' + esc(d.alts[q.key]) + '</div>' +
+              '<input class="num-in" type="number" min="0" max="100" step="5" data-dim="' + d.id + '" data-col="now" data-q="' + q.key + '" value="' + (st.now[q.key] ?? 0) + '"' + (st.residual ? " disabled" : "") + '>' +
+              '<input class="num-in" type="number" min="0" max="100" step="5" data-dim="' + d.id + '" data-col="pref" data-q="' + q.key + '" value="' + (st.pref[q.key] ?? 0) + '"' + (st.residual ? " disabled" : "") + '>' +
+            "</div>";
+          }).join("") +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    $("dimsHost").querySelectorAll(".num-in").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        const did = inp.getAttribute("data-dim");
+        const col = inp.getAttribute("data-col");
+        const qk = inp.getAttribute("data-q");
+        const val = Math.max(0, Math.min(100, Number(inp.value) || 0));
+        state[did][col][qk] = val;
+        saveDraft();
+        updateHeaderBadges(did);
+        renderResults();
+      });
+    });
+
+    $("dimsHost").querySelectorAll("[data-bal]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const did = btn.getAttribute("data-bal");
+        state[did].residual = false;
+        autoBalance(did, "now");
+        autoBalance(did, "pref");
+        saveDraft();
+        renderDims();
+        renderResults();
+      });
+    });
+
+    $("dimsHost").querySelectorAll("[data-res]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const did = btn.getAttribute("data-res");
+        state[did].residual = !state[did].residual;
+        saveDraft();
+        renderDims();
+        renderResults();
+      });
+    });
+  }
+
+  function updateHeaderBadges(did) {
+    renderDimsQuietSums();
+  }
+
+  function renderDimsQuietSums() {
+    const cards = $("dimsHost").querySelectorAll(".dim-card");
+    DIMENSIONS.forEach(function (d, idx) {
+      const card = cards[idx];
+      if (!card) return;
+      const st = state[d.id];
+      const badges = card.querySelectorAll(".sum-badge");
+      if (badges.length < 2) return;
+      const sNow = Math.round(sumObj(st.now));
+      const sPref = Math.round(sumObj(st.pref));
+      badges[0].className = "sum-badge " + (st.residual ? "res" : (sNow === 100 ? "ok" : "bad"));
+      badges[0].textContent = "Сейчас: " + (st.residual ? "Остаток" : (sNow + "/100"));
+      badges[1].className = "sum-badge " + (st.residual ? "res" : (sPref === 100 ? "ok" : "bad"));
+      badges[1].textContent = "Желаемое: " + (st.residual ? "Остаток" : (sPref + "/100"));
+    });
+  }
+
+  function renderResults() {
+    const res = computeOcai(state);
+    $("hudRated").textContent = res.ratedCount + "/6" + (res.residualCount ? (" (Ост:" + res.residualCount + ")") : "");
+    $("hudNow").textContent = res.dominantNow ? (res.dominantNow.short + " " + res.now[res.dominantNow.key] + "%") : "Остаток";
+    $("hudShift").textContent = res.biggestShift
+      ? (res.biggestShift.quad.short + " " + (res.biggestShift.delta > 0 ? "+" : "") + res.biggestShift.delta)
+      : "—";
+
+    $("kpiGrid").innerHTML = [
+      { label: "Ведущая культура (Сейчас)", val: res.dominantNow ? (res.dominantNow.short + " · " + res.now[res.dominantNow.key]) : "Остаток" },
+      { label: "Целевая культура (Желаемое)", val: res.dominantPref ? (res.dominantPref.short + " · " + res.pref[res.dominantPref.key]) : "Остаток" },
+      { label: "Главный вектор сдвига", val: res.biggestShift ? (res.biggestShift.quad.short + " (" + (res.biggestShift.delta > 0 ? "+" : "") + res.biggestShift.delta + ")") : "Остаток" },
+      { label: "Индекс культурного напряжения", val: res.tensionIndex === null ? "Остаток" : (res.tensionIndex + " п.п.") }
+    ].map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="val">' + esc(k.val) + "</div></div>";
+    }).join("");
+
+    $("ocaiSvgHost").innerHTML = renderOcaiSvg(res);
+    $("deltaSvgHost").innerHTML = renderDeltaSvg(res);
+
+    $("quadCards").innerHTML = QUADS.map(function (q) {
+      const n = res.now[q.key], p = res.pref[q.key], d = res.delta[q.key];
+      const dTxt = d === null ? "Остаток" : ((d > 0 ? "+" : "") + d + " п.п.");
+      return '<div class="quad-box">' +
+        '<strong style="color:' + q.color + '">' + esc(q.name) + '</strong>' +
+        '<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">' + esc(q.axis) + '</div>' +
+        '<div style="font-family:ui-monospace,monospace;font-size:13.5px;margin-bottom:6px">Сейчас: <strong>' + (n === null ? "нет данных" : n) + '</strong> · Желаемое: <strong>' + (p === null ? "нет данных" : p) + '</strong> · Δ ' + dTxt + '</div>' +
+        '<p style="margin:0 0 5px">' + esc(q.desc) + '</p>' +
+        '<small style="color:var(--muted)">' + esc(q.risk) + '</small>' +
+      "</div>";
+    }).join("");
+
+    if (!res.ratedCount) {
+      $("interpretationBox").innerHTML = '<p style="margin:0;color:var(--muted)">Заполните хотя бы одно измерение (сумма = 100 в обеих колонках), чтобы увидеть рекомендации по трансформации культуры.</p>';
+    } else {
+      const tensionTxt = res.tensionIndex >= 15
+        ? "Выраженный запрос на трансформацию культуры (разрыв ≥ 15 п.п.): требуются согласованные изменения системных ритуалов, KPI и стиля управления."
+        : (res.tensionIndex >= 7
+          ? "Умеренный вектор обновления (7–14 п.п.): достаточно точечных пилотов в управлении и командных практиках."
+          : "Культура близка к желаемой (< 7 п.п.): фокус на удержании сильных сторон и профилактике крайностей.");
+      $("interpretationBox").innerHTML =
+        '<h3 style="margin:0 0 6px;font-size:15.5px">Организационная интерпретация и план действий</h3>' +
+        '<p style="margin:4px 0">' + esc(tensionTxt) + '</p>' +
+        '<p style="margin:4px 0"><strong>Главное направление изменения:</strong> ' + esc(res.biggestShift.quad.name) + ' (' + (res.biggestShift.delta > 0 ? "усилить на +" : "снизить на ") + res.biggestShift.delta + ' п.п.).</p>' +
+        (res.invalidCount ? '<p style="margin:4px 0;color:var(--danger)"><strong>Внимание:</strong> ' + res.invalidCount + ' изм. не включены в расчёт (сумма ≠ 100) — нажмите «Нормировать до 100».</p>' : "");
+    }
+  }
+
+  function saveSnapshot() {
+    const res = computeOcai(state);
+    if (!res.ratedCount) return;
+    const hist = readJson(HIST_KEY, []);
+    hist.unshift({
+      ts: new Date().toISOString(),
+      orgName: orgName || "Организация",
+      ratedCount: res.ratedCount,
+      dominantNow: res.dominantNow.short,
+      dominantPref: res.dominantPref.short,
+      tensionIndex: res.tensionIndex,
+      now: res.now,
+      pref: res.pref,
+      dims: state
+    });
+    writeJson(HIST_KEY, hist.slice(0, 25));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histList");
+    if (!hist.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока нет сохранённых срезов OCAI.</div>';
+      return;
+    }
+    box.innerHTML = hist.slice(0, 10).map(function (h, i) {
+      return '<div class="hist-row">' +
+        '<span><strong>' + esc(h.orgName || "Срез") + '</strong> (' + new Date(h.ts).toLocaleDateString("ru-RU") + ') · Сейчас: ' + esc(h.dominantNow) + ' → Желаемое: ' + esc(h.dominantPref) + ' · Напряжение: ' + esc(h.tensionIndex) + '</span>' +
+        '<button type="button" class="btn sm" data-hidx="' + i + '">Загрузить</button>' +
+      "</div>";
+    }).join("");
+    box.querySelectorAll("[data-hidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-hidx"))];
+        if (!h || !h.dims) return;
+        state = JSON.parse(JSON.stringify(h.dims));
+        orgName = h.orgName || "";
+        $("orgNameInput").value = orgName;
+        renderDims();
+        renderResults();
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    const res = computeOcai(state);
+    return {
+      title: "OCAI · Профиль организационной культуры" + (orgName ? (" — " + orgName) : ""),
+      subtitle: "Модель конкурирующих ценностей (текущая и желаемая) · " + new Date().toLocaleDateString("ru-RU"),
+      filename: "ocai-culture-profile",
+      chartSelector: "#ocaiChartSvg",
+      extraCharts: ["#ocaiDeltaSvg"],
+      metrics: QUADS.map(function (q) {
+        return {
+          label: q.name,
+          value: res.ratedCount ? ("Сейчас " + res.now[q.key] + " — Желаемое " + res.pref[q.key] + " (Δ " + (res.delta[q.key] > 0 ? "+" : "") + res.delta[q.key] + ")") : "Остаток"
+        };
+      }).concat([{ label: "Индекс культурного напряжения", value: res.tensionIndex === null ? "Остаток" : (res.tensionIndex + " п.п.") }]),
+      notes: [
+        "Оценено измерений: " + res.ratedCount + "/6 (Остаток: " + res.residualCount + ")",
+        res.dominantNow ? ("Ведущий тип сейчас: " + res.dominantNow.name + " (" + res.now[res.dominantNow.key] + "%)") : "Ведущий тип: Остаток",
+        res.dominantPref ? ("Целевой тип: " + res.dominantPref.name + " (" + res.pref[res.dominantPref.key] + "%)") : "Целевой тип: Остаток"
+      ],
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement("a");
+    const u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 200);
+  }
+
+  $("orgNameInput").addEventListener("input", function (e) { orgName = e.target.value.trim(); saveDraft(); });
+  $("presetStartupBtn").addEventListener("click", function () {
+    orgName = "Пример: Стартап — Масштабирование";
+    $("orgNameInput").value = orgName;
+    DIMENSIONS.forEach(function (d) {
+      state[d.id] = { residual: false, now: { A: 35, B: 45, C: 15, D: 5 }, pref: { A: 25, B: 30, C: 25, D: 20 } };
+    });
+    saveDraft(); renderDims(); renderResults();
+  });
+  $("presetCorpBtn").addEventListener("click", function () {
+    orgName = "Пример: Корпорация → Agile-трансформация";
+    $("orgNameInput").value = orgName;
+    DIMENSIONS.forEach(function (d) {
+      state[d.id] = { residual: false, now: { A: 15, B: 10, C: 30, D: 45 }, pref: { A: 25, B: 30, C: 25, D: 20 } };
+    });
+    saveDraft(); renderDims(); renderResults();
+  });
+  $("resetBtn").addEventListener("click", function () {
+    state = defaultDimState(); saveDraft(); renderDims(); renderResults();
+  });
+  $("saveResultBtn").addEventListener("click", saveSnapshot);
+  $("clearHistBtn").addEventListener("click", function () { writeJson(HIST_KEY, []); renderHistory(); });
+  $("exportPdfBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPdf(buildExportPayload()); });
+  $("exportPngBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPng(buildExportPayload()); });
+  $("exportSvgBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportSvg("#ocaiChartSvg", "ocai-culture.svg"); });
+  $("exportCsvBtn").addEventListener("click", function () {
+    const res = computeOcai(state);
+    const rows = [["Тип культуры", "Сейчас", "Желаемое", "Сдвиг"]];
+    QUADS.forEach(function (q) { rows.push([q.name, res.now[q.key] ?? "", res.pref[q.key] ?? "", res.delta[q.key] ?? ""]); });
+    const csv = "\uFEFF" + rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";"); }).join("\n");
+    downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), "ocai-culture.csv");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    downloadBlob(new Blob([JSON.stringify({ schema: "psy-ocai-v1", orgName: orgName, dims: state, summary: computeOcai(state) }, null, 2)], { type: "application/json" }), "ocai-culture.json");
+  });
+  $("importJsonInput").addEventListener("change", function () {
+    const f = this.files && this.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = function () {
+      try {
+        const p = JSON.parse(String(r.result || ""));
+        if (p && p.schema === "psy-ocai-v1" && p.dims) {
+          state = p.dims; orgName = p.orgName || ""; $("orgNameInput").value = orgName;
+          saveDraft(); renderDims(); renderResults();
+        }
+      } catch (_) {}
+    };
+    r.readAsText(f); this.value = "";
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () { renderResults(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  renderDims();
+  renderResults();
+  renderHistory();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

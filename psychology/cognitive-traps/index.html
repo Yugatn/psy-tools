@@ -58,7 +58,7 @@ footer a{color:var(--accent)}
 <header>
   <span>PSY-TOOLS / COGNITIVE TRAPS &amp; REFRAMING · 1.0</span>
   <div class="row">
-    <a href="../">← Каталог методик</a>
+    <a href="../">Каталог методик</a>
     <a href="../../">PSY-TOOLS</a>
   </div>
 </header>
@@ -95,8 +95,8 @@ footer a{color:var(--accent)}
   <div class="q-text" id="qText" tabindex="-1"></div>
   <div class="opts" id="opts" role="radiogroup"></div>
   <div class="row between">
-    <button id="prevBtn" type="button">← Назад</button>
-    <button id="nextBtn" class="primary" type="button">Далее →</button>
+    <button id="prevBtn" type="button">Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее</button>
   </div>
 </section>
 
@@ -115,7 +115,7 @@ footer a{color:var(--accent)}
   </div>
 
   <div class="panel">
-    <h2>Тренажёр рефрейминга: «Мысль → Факты → Остаток → Гипотеза»</h2>
+    <h2>Тренажёр рефрейминга: «Мысль — Факты — Остаток — Гипотеза»</h2>
     <p>Разберите одну реальную тревожную или резкую автоматическую мысль прямо сейчас (сохраняется только в вашем браузере).</p>
     <div class="field">
       <label for="rfTrap">Возможная ловушка</label>
@@ -246,7 +246,7 @@ function renderQuestion(){
   $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
   $("qText").textContent = ITEMS[idx].t;
   $("prevBtn").disabled = idx === 0;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту — " : "Далее";
   $("nextBtn").disabled = answers[idx] === null;
   $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}">${esc(c.t)}</button>`).join("");
   $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
@@ -357,7 +357,7 @@ function buildExportCfg(){
       pct: t.pct,
       color: t.pct >= 65 ? "#f2a692" : "#83e9a5"
     })) : [],
-    notes: ["Записей в локальном журнале рефрейминга («Мысль → Факты → Остаток → Гипотеза»): " + refs.length]
+    notes: ["Записей в локальном журнале рефрейминга («Мысль — Факты — Остаток — Гипотеза»): " + refs.length]
   };
 }
 $("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());

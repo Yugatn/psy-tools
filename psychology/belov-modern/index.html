@@ -69,7 +69,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / BELOV MODERN TEMPERAMENT FORMULA</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
@@ -82,7 +82,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Как устроен тест</h2>
     <p>Темперамент почти никогда не бывает «чистым» на 100% — у каждого человека это индивидуальная пропорция темпа реакций, переключаемости, выдержки и чувствительности. В этой редакции собраны современные формулировки из повседневной и рабочей жизни. Для каждого пункта доступны понятные ответы: <strong>«Точно про меня»</strong>, <strong>«Скорее да»</strong>, <strong>«Скорее нет»</strong> или <strong>«? Не уверен / Остаток»</strong>.</p>
     <div class="notice">
-      <strong>Методологическая честность (Модель ≠ Реальность):</strong> современная адаптация расчётной формулы А. Белова («Знание — сила», 1971) для саморефлексии. Результат описывает привычный стиль реакций на текущем этапе жизни, а не «врождённый приговор» и не клиническую оценку. Все расчёты выполняются локально, без отправки данных в сеть.
+      <strong>Методологическая честность (Методика является ориентировочной моделью, а не исчерпывающим описанием личности):</strong> современная адаптация расчётной формулы А. Белова («Знание — сила», 1971) для саморефлексии. Результат описывает привычный стиль реакций на текущем этапе жизни, а не «врождённый приговор» и не клиническую оценку. Все расчёты выполняются локально, без отправки данных в сеть.
     </div>
     <div id="resumeBox" class="notice" hidden>
       Найден незавершённый черновик.
@@ -107,8 +107,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
     <div class="row">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
       <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1 (Точно да) · 2 (Скорее да) · 3 (Нет) · 0 (Остаток)</span>
     </div>
     <details style="margin-top:12px">
@@ -161,8 +161,8 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    Основа: формула расчёта темперамента А. Белова (1971) в современной редакции PSY-TOOLS. Результат — срез самонаблюдения (`Reality = Model + Residual`), а не диагноз. Нулевая отправка в сеть.<br>
-    <a href="../">← Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    Основа: формула расчёта темперамента А. Белова (1971) в современной редакции PSY-TOOLS. Результат — срез самонаблюдения (`Методический принцип открытых границ модели`), а не диагноз. Нулевая отправка в сеть.<br>
+    <a href="../">Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </footer>
 </main>
 
@@ -451,7 +451,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Рассчитать формулу →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Рассчитать формулу — " : "Далее";
 
   const nav = $("qNav");
   nav.replaceChildren();
@@ -646,7 +646,7 @@ function exportVisual(mode) {
     })),
     notes: [
       lastResult.profileType,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из 80 утверждений.` : "Все 80 утверждений оценены.",
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} из 80 утверждений.` : "Все 80 утверждений оценены.",
       "Темперамент описывает привычный динамический стиль реакций, а не ценность или ограничения личности."
     ],
     disclaimer: "PSY-TOOLS · Самонаблюдение по формуле А. Белова (1971). Не является клинической диагностикой."

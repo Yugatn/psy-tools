@@ -68,7 +68,7 @@ footer a{color:var(--accent)}
 <header>
   <span>PSY-TOOLS / EMOTIONAL COMPASS · 1.0</span>
   <div class="row">
-    <a href="../">← Каталог методик</a>
+    <a href="../">Каталог методик</a>
     <a href="../../">PSY-TOOLS</a>
   </div>
 </header>
@@ -106,8 +106,8 @@ footer a{color:var(--accent)}
   <div class="q-text" id="qText" tabindex="-1"></div>
   <div class="opts" id="opts" role="radiogroup"></div>
   <div class="row between">
-    <button id="prevBtn" type="button">← Назад</button>
-    <button id="nextBtn" class="primary" type="button">Далее →</button>
+    <button id="prevBtn" type="button">Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее</button>
   </div>
 </section>
 
@@ -141,7 +141,7 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h2>Рефлексия и остаток модели</h2>
     <div class="notice">
-      <strong>Модель ≠ Реальность (Остаток):</strong> выбор ответа в спокойной обстановке за экраном отличается от реакции при дефиците сна, боли или остром конфликте. Используйте профиль как карту точек тренировки, а не как итоговый вердикт.
+      <strong>Методика является ориентировочной моделью, а не исчерпывающим описанием личности (Остаток):</strong> выбор ответа в спокойной обстановке за экраном отличается от реакции при дефиците сна, боли или остром конфликте. Используйте профиль как карту точек тренировки, а не как итоговый вердикт.
     </div>
     <ol class="reflect" id="reflectList"></ol>
   </div>
@@ -382,7 +382,7 @@ function renderStep(){
   $("stepCounter").textContent = (step+1) + " / " + TOTAL_STEPS;
   $("progBar").style.width = Math.round(((step+1)/TOTAL_STEPS)*100) + "%";
   $("prevBtn").disabled = step === 0;
-  $("nextBtn").textContent = step === TOTAL_STEPS - 1 ? "Показать компас →" : "Далее →";
+  $("nextBtn").textContent = step === TOTAL_STEPS - 1 ? "Показать компас — " : "Далее";
 
   if (step < SELF_ITEMS.length) {
     const it = SELF_ITEMS[step];

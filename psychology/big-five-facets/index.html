@@ -66,7 +66,7 @@ footer a{color:var(--accent)}
 <header>
   <span>PSY-TOOLS / BIG FIVE OCEAN LAB · 1.0</span>
   <div class="row">
-    <a href="../">← Каталог методик</a>
+    <a href="../">Каталог методик</a>
     <a href="../../">PSY-TOOLS</a>
   </div>
 </header>
@@ -103,8 +103,8 @@ footer a{color:var(--accent)}
   <div class="q-text" id="qText" tabindex="-1"></div>
   <div class="opts" id="opts" role="radiogroup" aria-label="Степень согласия"></div>
   <div class="row between">
-    <button id="prevBtn" type="button">← Назад</button>
-    <button id="nextBtn" class="primary" type="button">Далее →</button>
+    <button id="prevBtn" type="button">Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее</button>
   </div>
 </section>
 
@@ -132,7 +132,7 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h2>Саморефлексия и остаток модели</h2>
     <div class="notice">
-      <strong>Модель ≠ Реальность (Остаток):</strong> черта — это вероятностная тенденция, а не жёсткая программа. В разных ролях и жизненных обстоятельствах человек может проявлять противоположный полюс шкалы. Опросник не измеряет убеждения, знания, навыки и свободу выбора.
+      <strong>Методика является ориентировочной моделью, а не исчерпывающим описанием личности (Остаток):</strong> черта — это вероятностная тенденция, а не жёсткая программа. В разных ролях и жизненных обстоятельствах человек может проявлять противоположный полюс шкалы. Опросник не измеряет убеждения, знания, навыки и свободу выбора.
     </div>
     <ol class="reflect" id="reflectList"></ol>
   </div>
@@ -312,7 +312,7 @@ function renderQuestion(){
   $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
   $("qText").textContent = ITEMS[idx].t;
   $("prevBtn").disabled = idx === 0;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль" : "Далее";
   $("nextBtn").disabled = answers[idx] === null;
   $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}"><span>${esc(c.label)}</span><small>${c.hint}</small></button>`).join("");
   $("opts").querySelectorAll(".opt").forEach(btn => {

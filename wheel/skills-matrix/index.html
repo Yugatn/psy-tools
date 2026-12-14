@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<meta name="description" content="Колесо баланса навыков с матрицей выбора: 88 актуальных навыков в 8 категориях, 5 готовых пресетов, свои навыки, оценка по 10-балльной шкале, целевой контур и прямой экспорт в PDF/PNG/SVG/CSV/JSON.">
+<title>Колесо баланса навыков · Матрица выбора (0–10) · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--warn:#f59e0b;--danger:#f87171;--info:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#14302b 0,transparent 48%),var(--bg);color:var(--text);font:15.5px/1.5 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:1180px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:82ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.step-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.step-tab{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.step-tab.active{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.5px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.preset-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.preset-btn{padding:6px 11px;border-radius:999px;border:1px dashed var(--line);background:#0b1716;color:var(--accent);font:inherit;font-size:12.5px;cursor:pointer}
+.preset-btn:hover{border-color:var(--accent);background:#15312a;color:#fff}
+.matrix-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.matrix-toolbar input[type="search"],.matrix-toolbar input[type="text"],.matrix-toolbar select,textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#081211;color:var(--text);font:inherit;font-size:14px}
+.matrix-toolbar input[type="search"]{flex:1;min-width:220px}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.cat-chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#0c1918;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.cat-chip.active{background:var(--accent);color:#06231a;border-color:var(--accent);font-weight:700}
+.matrix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+.cat-col{background:#0b1716;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cat-col-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid rgba(115,229,195,.15)}
+.cat-col-head strong{font-size:14px}
+.skill-grid{display:flex;flex-wrap:wrap;gap:6px}
+.skill-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#0f1f1d;color:var(--text);font:inherit;font-size:12.8px;cursor:pointer;text-align:left;line-height:1.25;transition:border-color .15s,background .15s}
+.skill-pill:hover{border-color:var(--accent);background:#15312a}
+.skill-pill.sel{background:#184739;border-color:var(--accent);color:#ffffff;font-weight:650}
+.skill-pill .chk{font-size:11px;opacity:.7}
+.sel-bar{position:sticky;bottom:10px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;background:rgba(10,22,21,.96);border:1px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.45);margin-top:14px}
+.eval-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,500px);gap:16px;align-items:start}
+@media(max-width:920px){.eval-layout{grid-template-columns:1fr}}
+.wheel-sticky{position:sticky;top:14px}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:14px;padding:10px}
+.rate-list{display:grid;gap:10px}
+.rate-card{background:#0b1716;border:1px solid var(--line);border-radius:13px;padding:12px}
+.rate-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rate-cat{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.score-row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.sc-btn{min-width:30px;height:30px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:#0f1f1d;color:var(--text);font:600 12.5px ui-monospace,monospace;cursor:pointer}
+.sc-btn:hover{border-color:var(--accent)}
+.sc-btn.active{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.sc-btn.sc-unk{padding:0 9px;font-family:inherit;font-size:11.5px;color:var(--muted);border-style:dashed}
+.sc-btn.sc-unk.active{background:#304540;color:#fff;border-color:#73e5c3}
+.target-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.target-row input[type="range"]{width:120px;accent-color:var(--accent)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:11.5px}
+.kpi strong{display:block;font-size:20px;color:var(--accent);margin-top:2px;font-family:ui-monospace,monospace}
+.notice{padding:11px 14px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.summary-box{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.summary-box h3{margin:0 0 8px;font-size:15px}
+.hist-list{display:grid;gap:6px;margin-top:8px;font-size:13px}
+.hist-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:#0b1716;border:1px solid var(--line)}
+html[data-psy-theme="light"] .cat-col,
+html[data-psy-theme="light"] .rate-card,
+html[data-psy-theme="light"] .kpi,
+html[data-psy-theme="light"] .svg-wrap,
+html[data-psy-theme="light"] .summary-box,
+html[data-psy-theme="light"] .hist-row,
+html[data-psy-theme="light"] .skill-pill,
+html[data-psy-theme="light"] .sc-btn,
+html[data-psy-theme="light"] .preset-btn,
+html[data-psy-theme="light"] .cat-chip{background:#f3f9f6!important;color:#0f241d!important;border-color:#bfd6ca!important}
+html[data-psy-theme="light"] .skill-pill.sel,
+html[data-psy-theme="light"] .sc-btn.active,
+html[data-psy-theme="light"] .cat-chip.active,
+html[data-psy-theme="light"] .step-tab.active{background:#0e7a57!important;color:#ffffff!important;border-color:#0e7a57!important}
+html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important;color:#0f241d!important;border-color:#0e7a57!important}
+@media print{.top-nav,.step-tabs,.controls,.no-print,.sel-bar,.preset-bar,.matrix-toolbar,.cat-chips{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">Главная</a>
+    <a href="../hub.html">Все колёса баланса</a>
+    <a href="../cabinet.html">Кабинет колёс</a>
+    <a href="../../psychology/">Каталог методик</a>
+    <a href="../../psychology/profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Колесо баланса навыков · Матрица выбора (0–10)</h1>
+  <p class="lead">Выберите актуальные навыки из полной матрицы (88 навыков в 8 категориях или добавьте свои), оцените каждый по 10-балльной шкале, задайте целевой ориентир и экспортируйте готовое Колесо баланса в PDF, PNG, SVG, CSV или JSON.</p>
+
+  <div class="step-tabs no-print" role="tablist">
+    <button type="button" class="step-tab active" id="tabMatrix" role="tab" aria-selected="true">1. Матрица выбора навыков (<span id="tabCount">0</span>)</button>
+    <button type="button" class="step-tab" id="tabWheel" role="tab" aria-selected="false">2. Оценка 0–10 и Колесо баланса</button>
+    <span style="margin-left:auto;align-self:center;font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)">⏱ <strong id="hudTime" style="color:var(--accent)">00:00</strong></span>
+  </div>
+
+  <!-- STEP 1: SKILLS MATRIX -->
+  <section class="card" id="stepMatrix">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:19px">Матрица всех актуальных навыков (88 в 8 кластерах)</h2>
+      <div class="controls">
+        <button type="button" class="btn sm" id="clearSelBtn">Снять выбор</button>
+      </div>
+    </div>
+
+    <div class="preset-bar" aria-label="Быстрые пресеты навыков">
+      <span style="font-size:12.5px;color:var(--muted);align-self:center">Пресеты:</span>
+      <button type="button" class="preset-btn" data-preset="top21">Топ-10 XXI века</button>
+      <button type="button" class="preset-btn" data-preset="leader">Руководитель / Лидер (10)</button>
+      <button type="button" class="preset-btn" data-preset="it_ai">IT / AI / Продукт (10)</button>
+      <button type="button" class="preset-btn" data-preset="business">Предприниматель (10)</button>
+      <button type="button" class="preset-btn" data-preset="personal">Личная эффективность (8)</button>
+    </div>
+
+    <div class="matrix-toolbar">
+      <input type="search" id="matrixSearch" placeholder="Поиск навыка в матрице (например: ИИ, переговоры, финансы, фокус, лидерство...)">
+      <input type="text" id="customSkillInput" placeholder="Добавить свой навык..." maxlength="60" style="min-width:200px">
+      <select id="customCatSelect" aria-label="Категория своего навыка"></select>
+      <button type="button" class="btn" id="addCustomBtn">+ Добавить</button>
+    </div>
+
+    <div class="cat-chips" id="catChips"></div>
+    <div class="matrix-grid" id="matrixGrid"></div>
+
+    <div class="sel-bar no-print">
+      <div>
+        Выбрано навыков: <strong id="selCounter" style="color:var(--accent)">0</strong>
+        <span style="color:var(--muted);font-size:13px" id="selHint"> · рекомендуется 6–14 лучей (допустимо от 3 до 24)</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary" id="goToWheelBtn">Перейти к оценке 0–10 и Колесу →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: EVALUATION + WHEEL + PDF EXPORT -->
+  <section class="card" id="stepWheel" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <h2 style="margin:0;font-size:20px">Оценка навыков (0–10) и Колесо баланса</h2>
+        <span style="font-size:13px;color:var(--muted)">Оценка <code>0/10</code> означает минимальный текущий уровень, а «Остаток» — навык пока не оценён (<code>пропущенные пункты не приравниваются к нулю</code>).</span>
+      </div>
+      <div class="controls no-print">
+        <button type="button" class="btn" id="backToMatrixBtn">← Изменить набор навыков</button>
+        <button type="button" class="btn primary" id="pdfBtnTop">Экспорт в PDF</button>
+      </div>
+    </div>
+
+    <div class="eval-layout">
+      <div>
+        <div class="controls no-print" style="margin-bottom:10px">
+          <input type="text" id="wheelTitleInput" placeholder="Название профиля (например: Мои навыки · Декабрь 2026)" style="flex:1;min-width:220px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:#081211;color:var(--text);font:inherit;font-size:14px">
+          <label style="font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="showTargetToggle" checked> Показать целевой контур
+          </label>
+        </div>
+        <div class="rate-list" id="rateList"></div>
+      </div>
+
+      <div class="wheel-sticky">
+        <div class="svg-wrap" id="wheelWrap"></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="controls no-print" id="psyWheelExportBar" style="margin-top:10px">
+          <button type="button" class="btn primary" id="pdfBtn">Скачать PDF</button>
+          <button type="button" class="btn primary" id="pngBtn">Скачать PNG</button>
+          <button type="button" class="btn" id="svgBtn">SVG</button>
+          <button type="button" class="btn" id="csvBtn">CSV</button>
+          <button type="button" class="btn" id="jsonBtn">JSON</button>
+          <label class="btn" style="display:inline-flex;align-items:center;gap:5px">
+            Импорт
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none">
+          </label>
+          <button type="button" class="btn" id="saveHistBtn">Сохранить замер</button>
+          <button type="button" class="btn" id="printBtn">Печать</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <div style="margin-top:14px">
+      <label for="planInput" style="display:block;font-weight:650;margin-bottom:6px;font-size:14.5px">План развития 1–2 ключевых навыков на ближайшие 30 дней (попадает в PDF-отчёт)</label>
+      <textarea id="planInput" rows="3" style="width:100%" placeholder="Например: 1) Ежедневно 30 мин практики промпт-инжиниринга и автоматизации; 2) Провести 2 сложные переговорные сессии с разбором обратной связи..."></textarea>
+    </div>
+
+    <div class="notice">
+      <strong>Методический принцип открытых границ модели</strong> · <code>пропущенные пункты не приравниваются к нулю</code> · <strong>100% локально</strong>.
+      Колесо баланса навыков — инструмент личной калибровки и постановки целей развития. Неоценённые навыки («Остаток») не снижают средний балл искусственно. Все данные и PDF-генерация работают прямо в браузере без отправки на сервер.
+    </div>
+
+    <div id="histBox" style="margin-top:14px"></div>
+  </section>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const HIST_KEY = "psy_skills_matrix_wheel_v1";
+  const DRAFT_KEY = "psy_skills_matrix_draft_v1";
+
+  const CATEGORIES = [
+    { id: "thinking", name: "Мышление и интеллект", short: "Мышление", color: "#60a5fa" },
+    { id: "comm", name: "Коммуникация и влияние", short: "Коммуникация", color: "#73e5c3" },
+    { id: "eq", name: "Эмоциональный интеллект и устойчивость", short: "EQ и ресурс", color: "#34d399" },
+    { id: "leader", name: "Лидерство и управление", short: "Лидерство", color: "#c084fc" },
+    { id: "focus", name: "Личная эффективность и фокус", short: "Фокус", color: "#fbbf24" },
+    { id: "digital", name: "Цифровые, AI и технологии", short: "AI и Digital", color: "#38bdf8" },
+    { id: "business", name: "Бизнес, финансы и карьера", short: "Бизнес", color: "#f97316" },
+    { id: "life", name: "Творчество, тело и жизненные навыки", short: "Жизнь и творчество", color: "#f472b6" }
+  ];
+
+  const CAT_BY_ID = Object.create(null);
+  CATEGORIES.forEach(function (c) { CAT_BY_ID[c.id] = c; });
+
+  const SKILLS_CATALOG = [
+    // 1. Thinking (11)
+    { id: "critical_thinking", cat: "thinking", name: "Критическое мышление" },
+    { id: "systems_analysis", cat: "thinking", name: "Системный анализ" },
+    { id: "strategic_planning", cat: "thinking", name: "Стратегическое планирование" },
+    { id: "problem_solving", cat: "thinking", name: "Решение сложных задач" },
+    { id: "uncertainty_decisions", cat: "thinking", name: "Решения в неопределённости" },
+    { id: "data_metrics", cat: "thinking", name: "Работа с данными и метриками" },
+    { id: "logic_arg", cat: "thinking", name: "Логика и аргументация" },
+    { id: "creativity", cat: "thinking", name: "Креативное мышление" },
+    { id: "design_thinking", cat: "thinking", name: "Дизайн-мышление" },
+    { id: "learnability", cat: "thinking", name: "Самообучение (Learnability)" },
+    { id: "knowledge_synthesis", cat: "thinking", name: "Синтез знаний и конспектирование" },
+
+    // 2. Communication (11)
+    { id: "negotiation", cat: "comm", name: "Переговоры и медиация" },
+    { id: "public_speaking", cat: "comm", name: "Публичные выступления" },
+    { id: "storytelling", cat: "comm", name: "Сторителлинг и презентации" },
+    { id: "active_listening", cat: "comm", name: "Активное слушание" },
+    { id: "persuasion", cat: "comm", name: "Убеждение и влияние" },
+    { id: "business_writing", cat: "comm", name: "Деловая переписка и тексты" },
+    { id: "feedback", cat: "comm", name: "Обратная связь (давать и принимать)" },
+    { id: "conflict_resolution", cat: "comm", name: "Разрешение конфликтов" },
+    { id: "networking", cat: "comm", name: "Нетворкинг и построение связей" },
+    { id: "cross_cultural", cat: "comm", name: "Кросс-культурная коммуникация" },
+    { id: "personal_brand", cat: "comm", name: "Личный бренд и проявленность" },
+
+    // 3. EQ & Resilience (11)
+    { id: "self_awareness", cat: "eq", name: "Самоосознанность" },
+    { id: "emotion_reg", cat: "eq", name: "Эмоциональная саморегуляция" },
+    { id: "empathy", cat: "eq", name: "Эмпатия и понимание людей" },
+    { id: "stress_resilience", cat: "eq", name: "Стрессоустойчивость" },
+    { id: "boundaries", cat: "eq", name: "Личные границы и ассертивность" },
+    { id: "adaptability", cat: "eq", name: "Адаптивность к изменениям" },
+    { id: "energy_mgmt", cat: "eq", name: "Управление энергией и отдыхом" },
+    { id: "self_confidence", cat: "eq", name: "Опора на себя и уверенность" },
+    { id: "fear_work", cat: "eq", name: "Работа со страхами и сомнениями" },
+    { id: "frustration_tol", cat: "eq", name: "Толерантность к фрустрации" },
+    { id: "mindfulness", cat: "eq", name: "Осознанность и присутствие" },
+
+    // 4. Leadership & Management (11)
+    { id: "team_mgmt", cat: "leader", name: "Управление командой" },
+    { id: "delegation", cat: "leader", name: "Делегирование и контроль" },
+    { id: "motivation_team", cat: "leader", name: "Мотивация и вовлечение" },
+    { id: "mentoring", cat: "leader", name: "Коучинг и наставничество" },
+    { id: "facilitation", cat: "leader", name: "Фасилитация и модерация" },
+    { id: "project_mgmt", cat: "leader", name: "Управление проектами (Agile/Scrum)" },
+    { id: "change_mgmt", cat: "leader", name: "Управление изменениями" },
+    { id: "process_design", cat: "leader", name: "Построение процессов и систем" },
+    { id: "hiring_eval", cat: "leader", name: "Найм и оценка людей" },
+    { id: "ownership", cat: "leader", name: "Ответственность и субъектность" },
+    { id: "stakeholders", cat: "leader", name: "Управление стейкхолдерами" },
+
+    // 5. Personal Effectiveness & Focus (11)
+    { id: "prioritization", cat: "focus", name: "Приоритизация главного" },
+    { id: "deep_work", cat: "focus", name: "Глубокая концентрация (Deep Work)" },
+    { id: "time_mgmt", cat: "focus", name: "Тайм-менеджмент и планирование" },
+    { id: "anti_procrastination", cat: "focus", name: "Антипрокрастинация и старт задач" },
+    { id: "habit_building", cat: "focus", name: "Построение привычек" },
+    { id: "execution", cat: "focus", name: "Доведение дел до результата" },
+    { id: "discipline", cat: "focus", name: "Дисциплина и регулярность" },
+    { id: "goal_setting", cat: "focus", name: "Постановка целей (OKR / SMART)" },
+    { id: "info_hygiene", cat: "focus", name: "Информационная гигиена" },
+    { id: "context_switch", cat: "focus", name: "Переключение между задачами" },
+    { id: "personal_projects", cat: "focus", name: "Управление личными проектами" },
+
+    // 6. Digital, AI & Tech (11)
+    { id: "ai_prompting", cat: "digital", name: "Работа с ИИ и промпт-инжиниринг" },
+    { id: "nocode_auto", cat: "digital", name: "Автоматизация и No-Code" },
+    { id: "data_viz", cat: "digital", name: "Аналитика и визуализация данных" },
+    { id: "cyber_privacy", cat: "digital", name: "Информационная безопасность" },
+    { id: "coding_tech", cat: "digital", name: "Программирование / техмышление" },
+    { id: "product_thinking", cat: "digital", name: "Продуктовое мышление" },
+    { id: "ux_ui", cat: "digital", name: "UX/UI и опыт пользователя" },
+    { id: "digital_marketing", cat: "digital", name: "Цифровой маркетинг и трафик" },
+    { id: "knowledge_bases", cat: "digital", name: "Базы знаний (Notion / Obsidian)" },
+    { id: "fact_checking", cat: "digital", name: "Исследование и фактчекинг" },
+    { id: "digital_tools", cat: "digital", name: "Освоение цифровых инструментов" },
+
+    // 7. Business, Finance & Career (11)
+    { id: "personal_finance", cat: "business", name: "Личные финансы и бюджет" },
+    { id: "investing", cat: "business", name: "Инвестиционная грамотность" },
+    { id: "sales", cat: "business", name: "Продажи и работа с клиентами" },
+    { id: "unit_economics", cat: "business", name: "Бизнес-модели и юнит-экономика" },
+    { id: "entrepreneurship", cat: "business", name: "Предпринимательское мышление" },
+    { id: "marketing_pos", cat: "business", name: "Маркетинг и позиционирование" },
+    { id: "salary_career", cat: "business", name: "Переговоры о доходе и карьере" },
+    { id: "legal_contracts", cat: "business", name: "Договорная и правовая грамотность" },
+    { id: "risk_mgmt", cat: "business", name: "Управление рисками" },
+    { id: "partnerships", cat: "business", name: "Построение партнёрств" },
+    { id: "client_service", cat: "business", name: "Клиентоориентированность" },
+
+    // 8. Creativity, Body & Life (11)
+    { id: "foreign_languages", cat: "life", name: "Иностранные языки" },
+    { id: "visual_taste", cat: "life", name: "Визуальный вкус и дизайн" },
+    { id: "content_writing", cat: "life", name: "Писательство и создание контента" },
+    { id: "improvisation", cat: "life", name: "Импровизация и гибкость" },
+    { id: "sleep_health", cat: "life", name: "Здоровье, сон и восстановление" },
+    { id: "fitness", cat: "life", name: "Физическая выносливость и спорт" },
+    { id: "nutrition", cat: "life", name: "Кулинария и культура питания" },
+    { id: "space_aesthetics", cat: "life", name: "Организация пространства и быта" },
+    { id: "family_parenting", cat: "life", name: "Семейные и родительские навыки" },
+    { id: "autonomy_travel", cat: "life", name: "Автономность и путешествия" },
+    { id: "psy_selfhelp", cat: "life", name: "Психологическая самопомощь" }
+  ];
+
+  const PRESETS = {
+    top21: [
+      "critical_thinking", "ai_prompting", "negotiation", "emotion_reg", "prioritization",
+      "deep_work", "adaptability", "learnability", "personal_finance", "energy_mgmt"
+    ],
+    leader: [
+      "strategic_planning", "team_mgmt", "delegation", "negotiation", "feedback",
+      "conflict_resolution", "decision_uncertainty" in {} ? "" : "uncertainty_decisions",
+      "process_design", "empathy", "stress_resilience"
+    ],
+    it_ai: [
+      "ai_prompting", "systems_analysis", "product_thinking", "data_metrics", "coding_tech",
+      "nocode_auto", "ux_ui", "project_mgmt", "deep_work", "foreign_languages"
+    ],
+    business: [
+      "entrepreneurship", "sales", "marketing_pos", "unit_economics", "negotiation",
+      "personal_finance", "investing", "risk_mgmt", "partnerships", "public_speaking"
+    ],
+    personal: [
+      "prioritization", "deep_work", "habit_building", "anti_procrastination",
+      "energy_mgmt", "boundaries", "sleep_health", "personal_finance"
+    ]
+  };
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatClock(ms) {
+    const sec = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function computeSkillsWheel(selectedSkills, ratingsMap, targetsMap, durationMs) {
+    const list = (selectedSkills || []).map(function (sk) {
+      const raw = ratingsMap && Object.prototype.hasOwnProperty.call(ratingsMap, sk.id) ? ratingsMap[sk.id] : null;
+      const score = (raw === null || raw === undefined || raw === "") ? null : Math.max(0, Math.min(10, Math.round(Number(raw))));
+      const rawT = targetsMap && Object.prototype.hasOwnProperty.call(targetsMap, sk.id) ? targetsMap[sk.id] : null;
+      const target = (rawT === null || rawT === undefined || rawT === "") ? null : Math.max(0, Math.min(10, Math.round(Number(rawT))));
+      const cat = CAT_BY_ID[sk.cat] || CATEGORIES[0];
+      return {
+        id: sk.id,
+        name: sk.name,
+        cat: sk.cat,
+        catName: cat.short,
+        color: cat.color,
+        score: score,
+        target: target,
+        gap: (score !== null && target !== null) ? (target - score) : null
+      };
+    });
+
+    const rated = list.filter(function (x) { return x.score !== null; });
+    const unkCount = list.length - rated.length;
+    const avgScore = rated.length
+      ? Math.round((rated.reduce(function (a, b) { return a + b.score; }, 0) / rated.length) * 10) / 10
+      : null;
+    const overallPct = avgScore !== null ? Math.round(avgScore * 10) : null;
+
+    // Balance index (100% = all rated skills equal; decreases with standard deviation)
+    let balancePct = null;
+    if (rated.length >= 2 && avgScore !== null) {
+      const variance = rated.reduce(function (acc, x) { return acc + Math.pow(x.score - avgScore, 2); }, 0) / rated.length;
+      const stdDev = Math.sqrt(variance);
+      balancePct = Math.max(0, Math.min(100, Math.round((1 - stdDev / 5) * 100)));
+    } else if (rated.length === 1) {
+      balancePct = 100;
+    }
+
+    const strengths = rated.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    const growthZones = rated.slice().sort(function (a, b) {
+      const ga = a.gap !== null ? a.gap : (10 - a.score);
+      const gb = b.gap !== null ? b.gap : (10 - b.score);
+      if (gb !== ga) return gb - ga;
+      return a.score - b.score;
+    }).slice(0, 3);
+
+    const catStats = CATEGORIES.map(function (c) {
+      const inCat = rated.filter(function (x) { return x.cat === c.id; });
+      if (!inCat.length) return null;
+      const avg = Math.round((inCat.reduce(function (a, b) { return a + b.score; }, 0) / inCat.length) * 10) / 10;
+      return { id: c.id, name: c.name, short: c.short, color: c.color, count: inCat.length, avg: avg };
+    }).filter(Boolean);
+
+    return {
+      date: new Date().toISOString(),
+      totalSelected: list.length,
+      ratedCount: rated.length,
+      unkCount: unkCount,
+      avgScore: avgScore,
+      overallPct: overallPct,
+      balancePct: balancePct,
+      durationMs: Math.round(durationMs || 0),
+      durationClock: formatClock(durationMs || 0),
+      items: list,
+      strengths: strengths,
+      growthZones: growthZones,
+      catStats: catStats
+    };
+  }
+
+  function polar(cx, cy, r, angleDeg) {
+    const rad = (angleDeg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+
+  function sectorPath(cx, cy, r, a1, a2) {
+    if (r <= 0) return "";
+    const large = (a2 - a1) > 180 ? 1 : 0;
+    const p1 = polar(cx, cy, r, a1);
+    const p2 = polar(cx, cy, r, a2);
+    return [
+      "M", cx.toFixed(1), cy.toFixed(1),
+      "L", p1[0].toFixed(1), p1[1].toFixed(1),
+      "A", r.toFixed(1), r.toFixed(1), 0, large, 1, p2[0].toFixed(1), p2[1].toFixed(1),
+      "Z"
+    ].join(" ");
+  }
+
+  function renderWheelSvg(res, showTargets) {
+    const size = 560;
+    const cx = size / 2;
+    const cy = size / 2;
+    const maxR = 192;
+    const n = res.items.length || 1;
+    const step = 360 / n;
+    const parts = [
+      '<svg id="skillsWheelSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="100%" style="display:block;max-width:540px;margin:auto">',
+      '<rect width="' + size + '" height="' + size + '" rx="18" fill="#0a1514"/>'
+    ];
+
+    // 10 concentric scale rings
+    for (let ring = 2; ring <= 10; ring += 2) {
+      const rr = (ring / 10) * maxR;
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(1) + '" fill="none" stroke="' + (ring === 10 ? "#2e544a" : "#1a332d") + '" stroke-width="' + (ring === 10 ? "1.6" : "1") + '"/>');
+      parts.push('<text x="' + (cx + 4) + '" y="' + (cy - rr + 11).toFixed(1) + '" fill="#64857c" font-size="9.5" font-family="ui-monospace,monospace">' + ring + '</text>');
+    }
+
+    // Sectors
+    const targetPts = [];
+    res.items.forEach(function (it, i) {
+      const a1 = i * step;
+      const a2 = (i + 1) * step;
+      const mid = a1 + step / 2;
+
+      if (it.score === null) {
+        parts.push('<path d="' + sectorPath(cx, cy, maxR * 0.28, a1 + 0.8, a2 - 0.8) + '" fill="rgba(164,187,181,0.12)" stroke="#47665e" stroke-dasharray="3 3" stroke-width="1"/>');
+      } else if (it.score > 0) {
+        const rr = (it.score / 10) * maxR;
+        parts.push('<path d="' + sectorPath(cx, cy, rr, a1 + 0.6, a2 - 0.6) + '" fill="' + it.color + '" fill-opacity="0.72" stroke="#0a1514" stroke-width="1.5"/>');
+      }
+
+      if (showTargets && it.target !== null && it.target > 0) {
+        const tr = (it.target / 10) * maxR;
+        targetPts.push(polar(cx, cy, tr, mid));
+      }
+
+      // Radial divider line
+      const edge = polar(cx, cy, maxR, a1);
+      parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + edge[0].toFixed(1) + '" y2="' + edge[1].toFixed(1) + '" stroke="#1e3a33" stroke-width="1"/>');
+
+      // Labels around perimeter
+      const labelR = maxR + 18;
+      const lp = polar(cx, cy, labelR, mid);
+      const cos = Math.cos((mid - 90) * Math.PI / 180);
+      const anchor = Math.abs(cos) < 0.22 ? "middle" : (cos > 0 ? "start" : "end");
+      const shortName = it.name.length > 21 ? it.name.slice(0, 19) + "…" : it.name;
+      const fontSize = n > 14 ? 9.5 : (n > 10 ? 10.5 : 11.5);
+      const scoreTag = it.score === null ? "Без оценки" : (it.score + "/10");
+
+      parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] - 2).toFixed(1) + '" text-anchor="' + anchor + '" fill="#eaf5f1" font-size="' + fontSize + '" font-weight="650" font-family="system-ui,sans-serif">' + esc(shortName) + '</text>');
+      parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 11).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + it.color + '" font-size="' + (fontSize - 0.5) + '" font-weight="700" font-family="ui-monospace,monospace">' + scoreTag + (showTargets && it.target !== null ? " — " + it.target : "") + '</text>');
+    });
+
+    // Target contour polygon
+    if (showTargets && targetPts.length >= 3) {
+      const poly = targetPts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+      parts.push('<polygon points="' + poly + '" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2" stroke-dasharray="6 4"/>');
+      targetPts.forEach(function (p) {
+        parts.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#ffffff"/>');
+      });
+    }
+
+    // Center badge
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="36" fill="#0a1514" stroke="#73e5c3" stroke-width="2"/>');
+    parts.push('<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="ui-monospace,monospace">' + (res.avgScore === null ? "Без оценки" : res.avgScore.toFixed(1)) + '</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" fill="#9eb5af" font-size="9.5" font-family="system-ui,sans-serif">ИЗ 10</text>');
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      CATEGORIES: CATEGORIES,
+      SKILLS_CATALOG: SKILLS_CATALOG,
+      PRESETS: PRESETS,
+      computeSkillsWheel: computeSkillsWheel,
+      renderWheelSvg: renderWheelSvg
+    };
+  }
+
+  if (typeof document === "undefined") return;
+
+  const $ = function (id) { return document.getElementById(id); };
+  let customSkills = [];
+  let selectedIds = PRESETS.top21.slice();
+  let ratings = {};
+  let targets = {};
+  let wheelTitle = "";
+  let planText = "";
+  let activeCatFilter = "all";
+  let searchQuery = "";
+  let startedAt = Date.now();
+  let elapsedBeforeMs = 0;
+  let lastResult = null;
+
+  function readJson(key, fb) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function allSkills() {
+    return SKILLS_CATALOG.concat(customSkills);
+  }
+  function findSkill(id) {
+    return allSkills().find(function (s) { return s.id === id; });
+  }
+  function getElapsedMs() {
+    return elapsedBeforeMs + (Date.now() - startedAt);
+  }
+
+  function saveDraft() {
+    writeJson(DRAFT_KEY, {
+      selectedIds: selectedIds,
+      customSkills: customSkills,
+      ratings: ratings,
+      targets: targets,
+      wheelTitle: wheelTitle,
+      planText: planText,
+      elapsedMs: getElapsedMs()
+    });
+  }
+
+  // Restore draft if exists
+  const savedDraft = readJson(DRAFT_KEY, null);
+  if (savedDraft && Array.isArray(savedDraft.selectedIds) && savedDraft.selectedIds.length) {
+    selectedIds = savedDraft.selectedIds;
+    customSkills = Array.isArray(savedDraft.customSkills) ? savedDraft.customSkills : [];
+    ratings = savedDraft.ratings || {};
+    targets = savedDraft.targets || {};
+    wheelTitle = savedDraft.wheelTitle || "";
+    planText = savedDraft.planText || "";
+    elapsedBeforeMs = Number(savedDraft.elapsedMs) || 0;
+  }
+
+  // Populate custom category select
+  $("customCatSelect").innerHTML = CATEGORIES.map(function (c) {
+    return '<option value="' + c.id + '">' + esc(c.short) + '</option>';
+  }).join("");
+
+  $("wheelTitleInput").value = wheelTitle;
+  $("planInput").value = planText;
+
+  setInterval(function () {
+    const el = $("hudTime");
+    if (el) el.textContent = formatClock(getElapsedMs());
+  }, 500);
+
+  function updateCounters() {
+    $("selCounter").textContent = String(selectedIds.length);
+    $("tabCount").textContent = String(selectedIds.length);
+    const ok = selectedIds.length >= 3 && selectedIds.length <= 24;
+    $("goToWheelBtn").disabled = !ok;
+    $("selHint").textContent = selectedIds.length < 3
+      ? " · выберите минимум 3 навыка"
+      : (selectedIds.length > 24 ? " · максимум 24 навыка для читаемого колеса" : " · оптимально 6–14 лучей");
+  }
+
+  function renderCatChips() {
+    const chips = [{ id: "all", short: "Все 8 кластеров (" + allSkills().length + ")" }].concat(CATEGORIES);
+    $("catChips").innerHTML = chips.map(function (c) {
+      return '<button type="button" class="cat-chip' + (activeCatFilter === c.id ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.short) + '</button>';
+    }).join("");
+    $("catChips").querySelectorAll("[data-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCatFilter = btn.getAttribute("data-cat");
+        renderCatChips();
+        renderMatrix();
+      });
+    });
+  }
+
+  function renderMatrix() {
+    const q = searchQuery.trim().toLowerCase().replace(/ё/g, "е");
+    const selSet = new Set(selectedIds);
+    const skills = allSkills();
+    const cols = CATEGORIES.filter(function (c) {
+      return activeCatFilter === "all" || activeCatFilter === c.id;
+    }).map(function (cat) {
+      const inCat = skills.filter(function (s) {
+        if (s.cat !== cat.id) return false;
+        if (!q) return true;
+        const hay = (s.name + " " + cat.name + " " + cat.short).toLowerCase().replace(/ё/g, "е");
+        return hay.indexOf(q) !== -1;
+      });
+      if (!inCat.length) return "";
+      const selInCat = inCat.filter(function (s) { return selSet.has(s.id); }).length;
+      const pills = inCat.map(function (s) {
+        const isSel = selSet.has(s.id);
+        return '<button type="button" class="skill-pill' + (isSel ? " sel" : "") + '" data-skill="' + esc(s.id) + '" aria-pressed="' + (isSel ? "true" : "false") + '"><span class="chk">' + (isSel ? "✓" : "+") + '</span><span>' + esc(s.name) + '</span></button>';
+      }).join("");
+      return '<div class="cat-col"><div class="cat-col-head"><strong style="color:' + cat.color + '">' + esc(cat.name) + '</strong><span style="font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace">' + selInCat + '/' + inCat.length + '</span></div><div class="skill-grid">' + pills + '</div></div>';
+    }).filter(Boolean);
+
+    $("matrixGrid").innerHTML = cols.length
+      ? cols.join("")
+      : '<p style="color:var(--muted);margin:8px 0">По запросу ничего не найдено. Вы можете добавить свой навык в поле выше.</p>';
+
+    $("matrixGrid").querySelectorAll("[data-skill]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const id = btn.getAttribute("data-skill");
+        const idx = selectedIds.indexOf(id);
+        if (idx === -1) {
+          if (selectedIds.length >= 24) return;
+          selectedIds.push(id);
+        } else {
+          selectedIds.splice(idx, 1);
+        }
+        saveDraft();
+        updateCounters();
+        renderMatrix();
+      });
+    });
+    updateCounters();
+  }
+
+  function renderWheelView() {
+    const chosen = selectedIds.map(findSkill).filter(Boolean);
+    const showTargets = $("showTargetToggle").checked;
+    const res = computeSkillsWheel(chosen, ratings, targets, getElapsedMs());
+    lastResult = res;
+
+    $("wheelWrap").innerHTML = renderWheelSvg(res, showTargets);
+
+    $("kpiGrid").innerHTML = [
+      { label: "Средний балл (0–10)", val: res.avgScore === null ? "Остаток" : res.avgScore.toFixed(1) + " / 10" },
+      { label: "Индекс баланса", val: res.balancePct === null ? "—" : res.balancePct + "%" },
+      { label: "Оценено / Остаток", val: res.ratedCount + " / " + res.unkCount },
+      { label: "Время сессии", val: res.durationClock }
+    ].map(function (k) {
+      return '<div class="kpi"><small>' + esc(k.label) + '</small><strong>' + esc(k.val) + '</strong></div>';
+    }).join("");
+
+    // Rating cards
+    $("rateList").innerHTML = res.items.map(function (it, idx) {
+      const nums = [];
+      for (let v = 0; v <= 10; v++) {
+        nums.push('<button type="button" class="sc-btn' + (it.score === v ? " active" : "") + '" data-rate-id="' + esc(it.id) + '" data-rate-val="' + v + '">' + v + '</button>');
+      }
+      nums.push('<button type="button" class="sc-btn sc-unk' + (it.score === null ? " active" : "") + '" data-rate-id="' + esc(it.id) + '" data-rate-val="unk">Остаток</button>');
+      const targetVal = it.target !== null ? it.target : (it.score !== null ? Math.min(10, it.score + 2) : 8);
+      return '<div class="rate-card">' +
+        '<div class="rate-head">' +
+          '<div><strong>' + (idx + 1) + '. ' + esc(it.name) + '</strong> <span class="rate-cat" style="color:' + it.color + ';border-color:' + it.color + '">' + esc(it.catName) + '</span></div>' +
+          '<strong style="color:' + it.color + ';font-family:ui-monospace,monospace">' + (it.score === null ? "Остаток" : it.score + " / 10") + '</strong>' +
+        '</div>' +
+        '<div class="score-row">' + nums.join("") + '</div>' +
+        '<div class="target-row">' +
+          '<span>Цель (0–10):</span>' +
+          '<input type="range" min="0" max="10" step="1" value="' + targetVal + '" data-target-id="' + esc(it.id) + '">' +
+          '<strong style="color:var(--text);font-family:ui-monospace,monospace">' + (it.target !== null ? it.target + "/10" : "не задана") + '</strong>' +
+          (it.gap !== null && it.gap > 0 ? '<span style="color:var(--warn)">разрыв +' + it.gap + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    $("rateList").querySelectorAll("[data-rate-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const id = btn.getAttribute("data-rate-id");
+        const val = btn.getAttribute("data-rate-val");
+        ratings[id] = val === "unk" ? null : Number(val);
+        saveDraft();
+        renderWheelView();
+      });
+    });
+
+    $("rateList").querySelectorAll("[data-target-id]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        const id = inp.getAttribute("data-target-id");
+        targets[id] = Number(inp.value);
+        saveDraft();
+        renderWheelView();
+      });
+    });
+
+    // Summary boxes
+    const strHtml = res.strengths.length
+      ? res.strengths.map(function (s) { return '<div style="margin:4px 0"><strong>' + esc(s.name) + '</strong> — <span style="color:var(--accent);font-family:ui-monospace,monospace">' + s.score + '/10</span></div>'; }).join("")
+      : '<span style="color:var(--muted)">Оцените навыки выше, чтобы увидеть сильные опоры.</span>';
+    const growHtml = res.growthZones.length
+      ? res.growthZones.map(function (s) { return '<div style="margin:4px 0"><strong>' + esc(s.name) + '</strong> — <span style="color:var(--warn);font-family:ui-monospace,monospace">' + s.score + '/10</span>' + (s.target !== null ? ' → цель ' + s.target : '') + '</div>'; }).join("")
+      : '<span style="color:var(--muted)">Зоны роста появятся после оценки.</span>';
+    const catHtml = res.catStats.length
+      ? res.catStats.map(function (c) { return '<div style="margin:4px 0;display:flex;justify-content:space-between;gap:8px"><span style="color:' + c.color + '">' + esc(c.short) + ' (' + c.count + ')</span><strong style="font-family:ui-monospace,monospace">' + c.avg.toFixed(1) + '/10</strong></div>'; }).join("")
+      : '<span style="color:var(--muted)">Нет оценённых категорий.</span>';
+
+    $("summaryGrid").innerHTML =
+      '<div class="summary-box"><h3 style="color:var(--accent)">Сильные опоры (Топ-3)</h3>' + strHtml + '</div>' +
+      '<div class="summary-box"><h3 style="color:var(--warn)">Приоритетные зоны роста</h3>' + growHtml + '</div>' +
+      '<div class="summary-box"><h3 style="color:var(--info)">Средний балл по кластерам</h3>' + catHtml + '</div>';
+
+    renderHistory();
+  }
+
+  function saveToHistory() {
+    if (!lastResult) return;
+    const hist = readJson(HIST_KEY, []);
+    const valsObj = {};
+    lastResult.items.forEach(function (it) {
+      if (it.score !== null) valsObj[it.name] = it.score;
+    });
+    hist.unshift({
+      date: new Date().toISOString(),
+      title: wheelTitle.trim() || "Колесо навыков",
+      avgScore: lastResult.avgScore,
+      overallPct: lastResult.overallPct,
+      balancePct: lastResult.balancePct,
+      ratedCount: lastResult.ratedCount,
+      unkCount: lastResult.unkCount,
+      totalSelected: lastResult.totalSelected,
+      durationClock: lastResult.durationClock,
+      selectedIds: selectedIds.slice(),
+      customSkills: customSkills.slice(),
+      ratings: Object.assign({}, ratings),
+      targets: Object.assign({}, targets),
+      planText: planText,
+      values: valsObj
+    });
+    writeJson(HIST_KEY, hist.slice(0, 30));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histBox");
+    if (!hist.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = '<h3 style="margin:0 0 8px;font-size:16px">Сохранённые замеры колеса (' + hist.length + ')</h3><div class="hist-list">' +
+      hist.slice(0, 8).map(function (h, i) {
+        const dt = h.date ? new Date(h.date).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+        return '<div class="hist-row">' +
+          '<span><strong>' + esc(dt) + '</strong> · ' + esc(h.title || "Колесо навыков") + ' · ' + (h.totalSelected || 0) + ' лучей</span>' +
+          '<span>Среднее: <strong>' + (h.avgScore === null || h.avgScore === undefined ? "Остаток" : Number(h.avgScore).toFixed(1) + "/10") + '</strong> · Баланс: ' + (h.balancePct == null ? "—" : h.balancePct + "%") + ' <button type="button" class="btn sm" data-load-hist="' + i + '" style="margin-left:6px">Загрузить</button></span>' +
+        '</div>';
+      }).join("") + '</div>';
+
+    box.querySelectorAll("[data-load-hist]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-load-hist"))];
+        if (!h) return;
+        selectedIds = Array.isArray(h.selectedIds) ? h.selectedIds.slice() : selectedIds;
+        customSkills = Array.isArray(h.customSkills) ? h.customSkills.slice() : customSkills;
+        ratings = Object.assign({}, h.ratings || {});
+        targets = Object.assign({}, h.targets || {});
+        wheelTitle = h.title || "";
+        planText = h.planText || "";
+        $("wheelTitleInput").value = wheelTitle;
+        $("planInput").value = planText;
+        saveDraft();
+        renderWheelView();
+      });
+    });
+  }
+
+  function exportReport(format) {
+    if (!lastResult || !root.PsyExport) return;
+    const svgEl = document.getElementById("skillsWheelSvg");
+    const metrics = lastResult.items.map(function (it) {
+      return {
+        label: it.name + " (" + it.catName + ")",
+        value: it.score === null ? "Остаток" : (it.score + " / 10" + (it.target !== null ? " — цель " + it.target : "")),
+        pct: it.score === null ? 0 : it.score * 10
+      };
+    });
+    const notes = [
+      "Средний балл: " + (lastResult.avgScore === null ? "Остаток" : lastResult.avgScore.toFixed(1) + " / 10") +
+        " · Индекс баланса: " + (lastResult.balancePct === null ? "—" : lastResult.balancePct + "%") +
+        " · Оценено: " + lastResult.ratedCount + " из " + lastResult.totalSelected + " (Остаток: " + lastResult.unkCount + ") · Время: " + lastResult.durationClock,
+      "Сильные опоры: " + (lastResult.strengths.map(function (s) { return s.name + " (" + s.score + "/10)"; }).join(", ") || "—"),
+      "Зоны роста: " + (lastResult.growthZones.map(function (s) { return s.name + " (" + s.score + "/10" + (s.target !== null ? " — " + s.target : "") + ")"; }).join(", ") || "—")
+    ];
+    if (planText.trim()) notes.push("План на 30 дней: " + planText.trim());
+    notes.push("Принцип открытых границ модели: пропущенные пункты не приравниваются к нулю · 100% локально в браузере");
+
+    const cfg = {
+      title: wheelTitle.trim() || "Колесо баланса навыков (0–10)",
+      subtitle: "Матрица актуальных навыков · " + lastResult.totalSelected + " выбранных лучей · 10-балльная шкала",
+      charts: [{ el: svgEl, caption: "Колесо баланса навыков (шкала 0–10)" }],
+      metrics: metrics,
+      notes: notes,
+      filename: "skills-balance-wheel-" + new Date().toISOString().slice(0, 10)
+    };
+    if (format === "pdf") root.PsyExport.exportPdf(cfg);
+    else root.PsyExport.exportPng(cfg);
+  }
+
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 200);
+  }
+
+  function showTab(tab) {
+    const isWheel = tab === "wheel";
+    if (isWheel && selectedIds.length < 3) return;
+    $("stepMatrix").hidden = isWheel;
+    $("stepWheel").hidden = !isWheel;
+    $("tabMatrix").classList.toggle("active", !isWheel);
+    $("tabWheel").classList.toggle("active", isWheel);
+    $("tabMatrix").setAttribute("aria-selected", String(!isWheel));
+    $("tabWheel").setAttribute("aria-selected", String(isWheel));
+    if (isWheel) renderWheelView();
+    else renderMatrix();
+  }
+
+  // Wire events
+  $("tabMatrix").addEventListener("click", function () { showTab("matrix"); });
+  $("tabWheel").addEventListener("click", function () { showTab("wheel"); });
+  $("goToWheelBtn").addEventListener("click", function () { showTab("wheel"); });
+  $("backToMatrixBtn").addEventListener("click", function () { showTab("matrix"); });
+
+  $("matrixSearch").addEventListener("input", function (e) {
+    searchQuery = e.target.value || "";
+    renderMatrix();
+  });
+
+  $("clearSelBtn").addEventListener("click", function () {
+    selectedIds = [];
+    saveDraft();
+    renderMatrix();
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const p = PRESETS[btn.getAttribute("data-preset")];
+      if (!p) return;
+      selectedIds = p.filter(Boolean).slice();
+      saveDraft();
+      renderMatrix();
+    });
+  });
+
+  $("addCustomBtn").addEventListener("click", function () {
+    const name = ($("customSkillInput").value || "").trim();
+    if (!name) return;
+    const cat = $("customCatSelect").value || "life";
+    const id = "custom_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+    customSkills.push({ id: id, cat: cat, name: name });
+    if (selectedIds.length < 24) selectedIds.push(id);
+    $("customSkillInput").value = "";
+    saveDraft();
+    renderCatChips();
+    renderMatrix();
+  });
+
+  $("wheelTitleInput").addEventListener("input", function (e) {
+    wheelTitle = e.target.value || "";
+    saveDraft();
+  });
+  $("planInput").addEventListener("input", function (e) {
+    planText = e.target.value || "";
+    saveDraft();
+  });
+  $("showTargetToggle").addEventListener("change", function () { renderWheelView(); });
+
+  $("pdfBtn").addEventListener("click", function () { exportReport("pdf"); });
+  $("pdfBtnTop").addEventListener("click", function () { exportReport("pdf"); });
+  $("pngBtn").addEventListener("click", function () { exportReport("png"); });
+  $("svgBtn").addEventListener("click", function () {
+    if (root.PsyExport) root.PsyExport.exportSvg("#skillsWheelSvg", "skills-balance-wheel-" + new Date().toISOString().slice(0, 10));
+  });
+  $("saveHistBtn").addEventListener("click", saveToHistory);
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  $("csvBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const rows = [["Навык", "Категория", "Оценка (0-10)", "Цель (0-10)", "Разрыв"]];
+    lastResult.items.forEach(function (it) {
+      rows.push([it.name, it.catName, it.score === null ? "UNKNOWN" : it.score, it.target === null ? "" : it.target, it.gap === null ? "" : it.gap]);
+    });
+    rows.push(["Средний балл", "", lastResult.avgScore === null ? "UNKNOWN" : lastResult.avgScore, "", ""]);
+    const csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\n");
+    downloadFile("skills-balance-wheel-" + new Date().toISOString().slice(0, 10) + ".csv", csv, "text/csv;charset=utf-8");
+  });
+
+  $("jsonBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const payload = {
+      schema: "psy-skills-matrix-wheel-v1",
+      exportedAt: new Date().toISOString(),
+      title: wheelTitle,
+      planText: planText,
+      selectedIds: selectedIds,
+      customSkills: customSkills,
+      ratings: ratings,
+      targets: targets,
+      result: lastResult
+    };
+    downloadFile("skills-balance-wheel-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(payload, null, 2), "application/json");
+  });
+
+  $("importJsonInput").addEventListener("change", function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.schema !== "psy-skills-matrix-wheel-v1") return;
+        selectedIds = Array.isArray(parsed.selectedIds) ? parsed.selectedIds : selectedIds;
+        customSkills = Array.isArray(parsed.customSkills) ? parsed.customSkills : [];
+        ratings = parsed.ratings || {};
+        targets = parsed.targets || {};
+        wheelTitle = parsed.title || "";
+        planText = parsed.planText || "";
+        $("wheelTitleInput").value = wheelTitle;
+        $("planInput").value = planText;
+        saveDraft();
+        renderWheelView();
+      } catch (err) {}
+    };
+    reader.readAsText(file);
+  });
+
+  renderCatChips();
+  renderMatrix();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../wheel-nav.js?v=1"></script>
+</body>
+</html>

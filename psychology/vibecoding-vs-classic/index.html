@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<meta name="description" content="Методика SV-14 «Структура и Вайб»: раздельная диагностика навыков классического программирования (7 компетенций) и вайбкодинга (7 компетенций), 4-канальная оценка кандидата, двухполушарный радар, 2D-квадрант, сравнение До/После и экспорт в PDF/PNG.">
+<title>Структура и Вайб (SV-14): классическое программирование и вайбкодинг · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--classic:#60a5fa;--classic-bg:rgba(96,165,250,.14);--vibe:#f59e0b;--vibe-bg:rgba(245,158,11,.14);--danger:#f87171;--ok:#34d399;--purple:#c084fc}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8f6;--panel:#ffffff;--panel2:#eef4f1;--line:#cad9d3;--text:#10221f;--muted:#4d6862;--accent:#0f8c6c;--classic:#2563eb;--classic-bg:rgba(37,99,235,.10);--vibe:#d97706;--vibe-bg:rgba(217,119,6,.10);--danger:#dc2626;--ok:#059669;--purple:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 18% 0,rgba(59,130,246,.14) 0,transparent 44%),radial-gradient(ellipse at 82% 0,rgba(245,158,11,.14) 0,transparent 44%),var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:1080px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.2vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:84ch;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.5px;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.btn.active{border-color:var(--accent);background:rgba(115,229,195,.18);color:var(--text)}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:12px;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2)}
+.pill.classic{color:var(--classic);border-color:rgba(96,165,250,.45);background:var(--classic-bg)}
+.pill.vibe{color:var(--vibe);border-color:rgba(245,158,11,.45);background:var(--vibe-bg)}
+.pill.ok{color:var(--ok);border-color:rgba(52,211,153,.45)}
+.pill.warn{color:var(--vibe);border-color:rgba(245,158,11,.45)}
+.pill.danger{color:var(--danger);border-color:rgba(248,113,113,.45)}
+.notice{padding:11px 14px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:10px 0}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13.5px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.comp-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px}
+@media (max-width:520px){.comp-columns{grid-template-columns:1fr}}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+.group-head.classic{background:var(--classic-bg);border-color:rgba(96,165,250,.4)}
+.group-head.vibe{background:var(--vibe-bg);border-color:rgba(245,158,11,.4)}
+.group-head h2{margin:0;font-size:16px}
+.comp-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px;transition:border-color .15s}
+.comp-card.classic:hover{border-color:rgba(96,165,250,.6)}
+.comp-card.vibe:hover{border-color:rgba(245,158,11,.6)}
+.comp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
+.comp-code{font-family:ui-monospace,monospace;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px}
+.comp-code.classic{background:var(--classic-bg);color:var(--classic)}
+.comp-code.vibe{background:var(--vibe-bg);color:var(--vibe)}
+.comp-title{font-weight:700;font-size:14.5px}
+.comp-desc{font-size:12.8px;color:var(--muted);margin:0 0 9px}
+.score-badge{font-family:ui-monospace,monospace;font-weight:800;font-size:14px;min-width:54px;text-align:right;white-space:nowrap}
+.score-row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.sbtn{min-width:30px;height:30px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:ui-monospace,monospace;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .12s}
+.sbtn:hover{border-color:var(--accent)}
+.sbtn.sel-classic{background:var(--classic);border-color:var(--classic);color:#061325}
+.sbtn.sel-vibe{background:var(--vibe);border-color:var(--vibe);color:#1f1202}
+.sbtn.unk{min-width:auto;padding:0 9px;font-family:inherit;font-size:12px;border-style:dashed;color:var(--muted)}
+.sbtn.unk.sel-unk{border-color:var(--accent);color:var(--text);background:rgba(115,229,195,.14)}
+.comp-extra{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.comp-note{width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:12.5px}
+.channels-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}
+.ch-item{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}
+.ch-item select{width:76px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-family:ui-monospace,monospace;font-size:12px}
+details.markers{font-size:12.5px;color:var(--muted)}
+details.markers summary{cursor:pointer;color:var(--accent);font-weight:600;user-select:none}
+details.markers .m-body{margin-top:6px;padding:8px 10px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;gap:5px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;margin-top:2px;font-family:ui-monospace,monospace;color:var(--accent)}
+.kpi.classic strong{color:var(--classic)}
+.kpi.vibe strong{color:var(--vibe)}
+.charts-grid{display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(280px,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.charts-grid{grid-template-columns:1fr}}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.chart-box h3{margin:0 0 8px;font-size:14.5px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chart-box svg{width:100%;height:auto;max-width:560px;display:block;margin:auto}
+.legend-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--muted);margin-top:8px}
+.leg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.bias-wrap{margin:14px 0;padding:13px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.bias-labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.bias-track{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,rgba(96,165,250,.55) 0%,rgba(115,229,195,.3) 40%,rgba(115,229,195,.3) 60%,rgba(245,158,11,.55) 100%);border:1px solid var(--line)}
+.bias-zone{position:absolute;top:0;bottom:0;left:40%;width:20%;border-left:1px dashed var(--accent);border-right:1px dashed var(--accent);pointer-events:none}
+.bias-pin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--text);border:3px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--accent);transition:left .2s ease}
+.heat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin-top:10px}
+.heat-row{display:grid;grid-template-columns:36px 1fr 90px 56px;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12.8px}
+.heat-bar{height:8px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.heat-fill{height:100%;border-radius:999px}
+.profile-banner{padding:16px;border-radius:14px;border:1px solid var(--accent);background:linear-gradient(135deg,var(--classic-bg),var(--vibe-bg));margin:12px 0}
+.profile-banner h3{margin:0 0 6px;font-size:19px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:12px 0}
+.mini-list{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini-list h4{margin:0 0 8px;font-size:14px}
+.mini-list ul{margin:0;padding-left:18px;font-size:13.2px;color:var(--muted)}
+.mini-list li{margin-bottom:5px}
+.mini-list li strong{color:var(--text)}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px}
+.kit-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13.2px}
+.kit-card h4{margin:0 0 6px;font-size:14.5px}
+.kit-card p,.kit-card li{color:var(--muted)}
+.kit-card ul{margin:6px 0 0;padding-left:18px}
+.delta-pos{color:var(--ok);font-weight:700}
+.delta-neg{color:var(--danger);font-weight:700}
+@media print{
+  .top-nav,.no-print,#psyMethodMenu{display:none!important}
+  body{background:#fff;color:#111;padding:0}
+  .card,.chart-box,.kpi,.mini-list{border-color:#ccc;background:#fff;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Единый профиль</a>
+    <a href="../../wheel/skills-matrix/">Матрица навыков (0–10)</a>
+  </nav>
+
+  <header>
+    <div class="controls" style="margin-bottom:6px">
+      <span class="pill classic">Классика · C1–C7</span>
+      <span class="pill vibe">Вайбкодинг · V1–V7</span>
+      <span class="pill">SV-14 · 0–10 + Остаток</span>
+    </div>
+    <h1>Структура и Вайб (SV-14): классическое программирование и вайбкодинг</h1>
+    <p class="lead">Раздельная оценка двух контуров разработки: инженерной фундаментальности (архитектура, алгоритмы, тесты, надёжность) и вайбкодинга (темп прототипирования, AI-оркестрация, продуктовое чутьё и чувство формы). Подходит для самооценки, найма и балансировки команд.</p>
+  </header>
+
+  <section class="card no-print" aria-label="Настройки сессии">
+    <div class="hud">
+      <span>Режим: <strong id="hudMode">Самооценка</strong></span>
+      <span>Оценено: <strong id="hudRated">0 / 14</strong> · Остаток: <strong id="hudUnk">14</strong></span>
+      <span>Время: <strong id="hudClock">00:00</strong></span>
+    </div>
+
+    <div class="controls" style="margin-bottom:10px">
+      <button type="button" class="btn active" id="modeSelfBtn">Самооценка (14 осей)</button>
+      <button type="button" class="btn" id="modeHireBtn">Оценка кандидата / 4 канала</button>
+      <button type="button" class="btn" id="toggleKitBtn">Справочник: задания, вопросы и аудит кода ▾</button>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="subjectInput">Кого оцениваем (имя, команда или контекст)</label>
+        <input id="subjectInput" type="text" maxlength="80" placeholder="Например: Мой профиль Q4 / Кандидат на Product Frontend">
+      </div>
+      <div class="field">
+        <label for="roleTargetSelect">Целевой профиль роли (пунктир на диаграмме)</label>
+        <select id="roleTargetSelect">
+          <option value="none">Без целевого профиля</option>
+          <option value="startup01">Стартап 0 — 1 / R&amp;D-прототипы (C 5.5 · V 8.5)</option>
+          <option value="product_fs">Product Frontend / Fullstack (C 6.8 · V 7.8)</option>
+          <option value="core_be">Core Backend / Финтех / Инфра (C 8.5 · V 5.0)</option>
+          <option value="tech_lead">Tech Lead / Staff Product Engineer (C 8.2 · V 7.8)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="demoPresetSelect">Быстро заполнить пример профиля</label>
+        <select id="demoPresetSelect">
+          <option value="">— выбрать шаблон для теста —</option>
+          <option value="pure_engineer">Пример: «Чистый инженер»</option>
+          <option value="vibe_coder">Пример: «Вайб-кодер»</option>
+          <option value="strong_hybrid">Пример: «Сильный гибрид»</option>
+          <option value="balanced">Пример: «Сбалансированный практик»</option>
+          <option value="clear">Сбросить всё в «Остаток» (Н/Д)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Принцип честной диагностики (пропущенные пункты не приравниваются к нулю):</strong> <code>0</code> — подтверждённое отсутствие навыка на практике; <strong>«Остаток (Н/Д)»</strong> — компетенция не проверялась и <em>исключается</em> из знаменателя средних. Если оценено менее 70% осей, профиль помечается как предварительный.
+    </div>
+  </section>
+
+  <!-- Diagnostic Reference Toolkit -->
+  <section class="card no-print" id="kitSection" hidden aria-label="Инструменты диагностики">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:18px">Инструментарий диагностики (задания · интервью · аудит кода)</h2>
+      <button type="button" class="btn sm" id="closeKitBtn">Скрыть</button>
+    </div>
+    <p class="lead" style="margin:6px 0 10px;font-size:13.5px">Используй эти три модуля при найме или калибровке самооценки. Веса в 4-канальном режиме: Практические задания 45% · Аудит кода 25% · Интервью 20% · Самооценка 10%.</p>
+
+    <h3 style="margin:10px 0 6px;font-size:15px">1. Три практических задания (70 минут суммарно)</h3>
+    <div class="kit-grid">
+      <div class="kit-card">
+        <span class="pill classic">Классика · 25 мин (без AI-ядра)</span>
+        <h4 style="margin-top:8px">Надёжный Limiter / Дедупликатор событий</h4>
+        <p>Принимает поток <code>(userId, eventId, timestamp)</code>: игнорирует повтор <code>eventId</code> за 60с, ограничивает частоту <code>N</code> событий в скользящем окне <code>W</code>, очищает устаревшие записи без утечки памяти + 4–5 тестов на граничные случаи.</p>
+        <p><strong>Оси:</strong> C1, C2, C3, C4, C5, C6.</p>
+      </div>
+      <div class="kit-card">
+        <span class="pill vibe">Вайбкодинг · 25 мин (любые AI)</span>
+        <h4 style="margin-top:8px">Живой микропродукт из размытого брифа</h4>
+        <p>Бриф: <em>«Мини-приложение для утренней фокусировки на 3 главные задачи дня: без перегруза, с ощущением спокойствия и завершённости»</em>. На 18-й минуте внезапная правка: <em>«Добавь таймер на 15 минут»</em>.</p>
+        <p><strong>Оси:</strong> V1, V2, V3, V4, V5, V6, V7.</p>
+      </div>
+      <div class="kit-card">
+        <span class="pill ok">Стык Вайб — Прод · 20 мин</span>
+        <h4 style="margin-top:8px">Спасение AI-прототипа</h4>
+        <p>Даётся красивый AI-модуль (150–250 строк) с 3 спрятанными проблемами: race condition при быстрых кликах, XSS/отсутствие валидации и пустой <code>catch {}</code>. Найти, исправить без поломки UX и объяснить план перед релизом.</p>
+        <p><strong>Оси:</strong> C3, C4, C5 + V2, V7.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:12px">
+      <div class="kit-card">
+        <h4>2. Вопросы для собеседования — Классика</h4>
+        <ul>
+          <li><strong>C1/C6:</strong> Самый неочевидный баг производительности/памяти — как доказали первопричину?</li>
+          <li><strong>C2:</strong> Когда старая архитектура мешала росту и как перестроили её без остановки разработки?</li>
+          <li><strong>C3:</strong> Признак «плохого кода», даже если он работает и проходит тесты?</li>
+          <li><strong>C4:</strong> Граница между полезными тестами и хрупкими тестами, тормозящими рефакторинг?</li>
+          <li><strong>C5:</strong> Пошаговый план поиска «плавающего» падения в проде без внятного стектрейса?</li>
+          <li><strong>C7:</strong> Что на code review — безусловный блокер, а что лишь пожелание?</li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <h4>3. Вопросы для собеседования — Вайбкодинг</h4>
+        <ul>
+          <li><strong>V1/V5:</strong> Размытая идея без ТЗ, вечером демо — ваши первые 3 шага за первый час?</li>
+          <li><strong>V2:</strong> Реальный цикл работы с AI: когда понимаете, что модель «поплыла» и правите руками?</li>
+          <li><strong>V3:</strong> Когда отклонились от буквального ТЗ ради ощущения пользователя — что вышло?</li>
+          <li><strong>V4:</strong> 3–5 мелочей, из которых складывается «дорогой и живой» продукт?</li>
+          <li><strong>V6:</strong> Как решаете: писать с нуля или собрать из готовых API/SDK?</li>
+          <li><strong>V7:</strong> Когда в последний раз без сожаления выбросили код дня и начали заново?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="kit-card">
+        <h4>4. Аудит существующего кода — Классика</h4>
+        <ul>
+          <li>Отделена ли бизнес-логика от UI/фреймворка и транспорта?</li>
+          <li>Читаемая история Git и атомарные PR (без <code>fix final 2</code>)?</li>
+          <li>Явная валидация внешних входов, нет «немых» <code>catch</code>?</li>
+          <li>Тесты запускаются одной командой и проверяют крайние случаи?</li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <h4>5. Аудит существующего кода — Вайбкодинг</h4>
+        <ul>
+          <li>Эффект первых 5 секунд: живое демо/GIF сразу передаёт суть продукта?</li>
+          <li>Темп от первого коммита до работающей v1?</li>
+          <li>Полировка: пустые состояния, мобильная адаптация, микроинтеракции, понятные тексты?</li>
+          <li>Осознанный AI: нет мусорных комментариев LLM и лишних зависимостей?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Competencies Interactive Assessment -->
+  <section class="card" aria-label="Оценка 14 компетенций">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <h2 style="margin:0;font-size:19px">Оценка компетенций (шкала 0–10 + «Остаток»)</h2>
+      <div class="controls no-print">
+        <button type="button" class="btn primary" id="saveSnapshotBtn">Сохранить замер и обновить итог</button>
+        <button type="button" class="btn sm" id="expandMarkersBtn">Раскрыть все маркеры</button>
+      </div>
+    </div>
+
+    <div class="comp-columns">
+      <div>
+        <div class="group-head classic">
+          <h2>Группа A · Классическое программирование</h2>
+          <span class="pill classic" id="classicLivePill">C: Остаток</span>
+        </div>
+        <div id="classicList"></div>
+      </div>
+
+      <div>
+        <div class="group-head vibe">
+          <h2>Группа B · Вайбкодинг и продуктовый поток</h2>
+          <span class="pill vibe" id="vibeLivePill">V: Остаток</span>
+        </div>
+        <div id="vibeList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Visualizations & Profile Interpretation -->
+  <section class="card" id="resultSection" aria-label="Диаграммы и интерпретация профиля">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0;font-size:20px">Визуальный профиль SV-14 и интерпретация</h2>
+      <div class="controls no-print">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" id="comparePrevChk" checked> Показать прошлый замер («До»)
+        </label>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3>
+          <span>Двухполушарный радар «Бабочка SV-14»</span>
+          <span class="pill" id="coveragePill">Покрытие: 0%</span>
+        </h3>
+        <div id="radarWrap"></div>
+        <div class="legend-row">
+          <span><i class="leg-dot" style="background:var(--classic)"></i>Классика (C1–C7)</span>
+          <span><i class="leg-dot" style="background:var(--vibe)"></i>Вайбкодинг (V1–V7)</span>
+          <span><i class="leg-dot" style="background:#94a3b8;border:1px dashed #fff"></i>Цель роли</span>
+          <span><i class="leg-dot" style="background:var(--purple)"></i>Прошлый замер (До)</span>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>
+          <span>2D-квадрант «Классика × Вайб»</span>
+          <span class="pill" id="biasPill">B: —</span>
+        </h3>
+        <div id="quadWrap"></div>
+        <div class="legend-row">
+          <span><i class="leg-dot" style="background:var(--accent)"></i>Текущий профиль</span>
+          <span><i class="leg-dot" style="background:#94a3b8"></i>Цель роли</span>
+          <span><i class="leg-dot" style="background:var(--purple)"></i>До и после</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bias-wrap">
+      <div class="bias-labels">
+        <span style="color:var(--classic)">← СТРУКТУРА (-10)</span>
+        <span id="biasText" style="color:var(--accent)">Ось смещения индекс смещения между интуитивным и классическим контуром</span>
+        <span style="color:var(--vibe)">ВАЙБ (+10) →</span>
+      </div>
+      <div class="bias-track">
+        <div class="bias-zone" title="Зона баланса (-2 .. +2)"></div>
+        <div class="bias-pin" id="biasPin" style="left:50%"></div>
+      </div>
+    </div>
+
+    <div id="profileBanner" class="profile-banner"></div>
+    <div id="compareBox"></div>
+
+    <div class="two-col" id="strengthsGrowthBox"></div>
+
+    <h3 style="margin:14px 0 6px;font-size:15.5px">Тепловая карта компетенций и разрывы (0–10)</h3>
+    <div class="heat-grid" id="heatGrid"></div>
+
+    <div class="field" style="margin-top:14px">
+      <label for="planNotes">Личный план развития на 30–90 дней / резюме интервьюера (попадёт в PDF)</label>
+      <textarea id="planNotes" rows="3" placeholder="Например: 1) Внедрить правило 3 тестов на критический путь (C4); 2) Раз в 2 недели делать 2-часовой прототип с AI (V1, V2)..."></textarea>
+    </div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-отчёт</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG (радар)</button>
+      <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <label class="btn" style="cursor:pointer">Импорт JSON<input id="importJsonInput" type="file" accept="application/json" hidden></label>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+  </section>
+
+  <section class="card no-print" id="historySection" aria-label="История замеров">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:17px">Сохранённые замеры SV-14 (До / После и кандидаты)</h2>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div id="histBox" style="margin-top:8px"></div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_vibecoding_classic_v1";
+  const DRAFT_KEY = "psy_vibecoding_classic_draft_v1";
+
+  const CHANNEL_WEIGHTS = {
+    tasks: 0.45,
+    audit: 0.25,
+    interview: 0.20,
+    self: 0.10
+  };
+
+  const COMPETENCIES = [
+    // Classic Programming (C1–C7)
+    {
+      id: "C1", group: "classic", short: "Алгоритмы и края",
+      name: "Алгоритмы, структуры данных и граничные случаи",
+      desc: "Оценка сложности (время/память), выбор структур данных, инварианты и обработка крайних входов (пустые данные, дубликаты, гонки).",
+      high: "Заранее видит краевые условия, выбирает адекватную структуру данных, обосновывает сложность.",
+      low: "Проверяет только «счастливый путь», ломается на пустых/битых данных и больших объёмах.",
+      question: "Какой самый неочевидный баг производительности или граничного случая вы находили и как доказали причину?",
+      audit: "Смотреть: обработка null/пустых коллекций, сложность циклов, очистка памяти/таймеров."
+    },
+    {
+      id: "C2", group: "classic", short: "Архитектура",
+      name: "Архитектура и декомпозиция",
+      desc: "Разделение на слабосвязанные модули с ясными контрактами, управление зависимостями и точки расширения без оверинжиниринга.",
+      high: "Отделяет предметную логику от UI/сети, держит контракты компактными и понятными.",
+      low: "Смешивает UI, запросы и бизнес-правила в «божественных» файлах и функциях.",
+      question: "Когда старая архитектура мешала росту продукта и как вы перестроили её без остановки разработки?",
+      audit: "Смотреть: дерево папок, направление зависимостей, размер и связность модулей."
+    },
+    {
+      id: "C3", group: "classic", short: "Чистота кода",
+      name: "Чистота, читаемость и поддерживаемость кода",
+      desc: "Точное именование, предсказуемый поток управления, минимум скрытых побочных эффектов, единый стиль без дублирования.",
+      high: "Код читается сверху вниз как ясный текст, маленькие чистые диффы, нет мёртвого кода.",
+      low: "Запутанные флаги, магические числа, копипаста, трудно понять последствия правки.",
+      question: "Что вы считаете «плохим кодом», даже если он работает и проходит тесты?",
+      audit: "Смотреть: именование, длину функций, дублирование логики, наличие мусорного кода."
+    },
+    {
+      id: "C4", group: "classic", short: "Тестирование",
+      name: "Тестирование и верификация",
+      desc: "Проектирование проверяемого кода, осмысленные unit/integration/e2e-тесты поведения, воспроизведение багов тестом.",
+      high: "Внедряет clock/dependency injection, тестирует поведение и границы, а не приватные детали.",
+      low: "Тестирует только руками, либо пишет хрупкие моки, ломающиеся при каждом рефакторинге.",
+      question: "Где для вас граница между полезными тестами и тестами, которые только тормозят рефакторинг?",
+      audit: "Смотреть: запуск тестов одной командой, покрытие граничных случаев, стабильность."
+    },
+    {
+      id: "C5", group: "classic", short: "Надёжность",
+      name: "Надёжность, отладка и обработка отказов",
+      desc: "Системный поиск первопричины (root cause), валидация внешних данных, таймауты/ретраи, безопасность и наблюдаемость.",
+      high: "Читает ошибки целиком, ставит гипотезы, не глотает исключения, защищает ввод от XSS/инъекций.",
+      low: "Чинит баги «методом тыка», оставляет пустые catch {}, игнорирует сетевые сбои.",
+      question: "В проде «иногда» падает запрос без внятного стектрейса — ваш пошаговый план локализации?",
+      audit: "Смотреть: обработка ошибок, валидация входа, отсутствие тихих catch и race conditions."
+    },
+    {
+      id: "C6", group: "classic", short: "Масштаб",
+      name: "Производительность и масштабируемость",
+      desc: "Опора на профилирование, а не догадки; понимание памяти, сети, индексов БД, кэширования и узких мест под нагрузкой.",
+      high: "Сначала измеряет профайлером, находит реальное узкое место, оценивает цену оптимизации.",
+      low: "Либо не замечает N+1 и утечек памяти, либо оптимизирует вслепую некритичные места.",
+      question: "Как вы находили и устраняли узкое место под нагрузкой? Какие метрики подтвердили эффект?",
+      audit: "Смотреть: кэширование, индексы, батчинг, отсутствие лишних перерисовок и утечек."
+    },
+    {
+      id: "C7", group: "classic", short: "Культура / Git",
+      name: "Инженерная культура и процессы",
+      desc: "Атомарная история Git, содержательные PR и конструктивный code review, воспроизводимые сборки (CI/CD), документация и ADR.",
+      high: "Чистые коммиты, понятный README, предметное ревью с разделением блокеров и пожеланий.",
+      low: "Коммиты «fix final 2», огромные неревьюемые PR, проект невозможно поднять с нуля.",
+      question: "Что для вас на code review — безусловный блокер, а что — лишь рекомендация?",
+      audit: "Смотреть: историю коммитов, README, CI-конфиги, фиксацию архитектурных решений."
+    },
+
+    // Vibecoding (V1–V7)
+    {
+      id: "V1", group: "vibe", short: "Скорость 0 — 1",
+      name: "Скорость прототипирования и итераций",
+      desc: "Способность довести сырую идею до кликабельного работающего прототипа за часы, без паралича анализа и лишней обвязки.",
+      high: "Через 10 минут уже есть рабочий экран, быстрый цикл «сделал — покликал — улучшил».",
+      low: "Часами настраивает сборщик и структуру папок, к концу сессии нечего показать.",
+      question: "Размытая идея без ТЗ, вечером демо заказчику — какие первые 3 шага вы сделаете за час?",
+      audit: "Смотреть: время от первого коммита до работающей v1 и частоту осмысленных итераций."
+    },
+    {
+      id: "V2", group: "vibe", short: "AI-оркестрация",
+      name: "AI-оркестрация и управление контекстом",
+      desc: "Работа с LLM/агентами как с рычагом: точные рамки, релевантный контекст, итеративное направление и быстрый отлов галлюцинаций.",
+      high: "Даёт агенту чёткие контракты и малые шаги, проверяет дифф, вовремя перехватывает управление.",
+      low: "Копирует простыни кода вслепую, застревает в бесконечном цикле «почини ошибку».",
+      question: "Как устроен ваш цикл работы с AI? В какой момент понимаете, что модель «поплыла»?",
+      audit: "Смотреть: отсутствие мусорных комментариев LLM, лишних пакетов и дублированных утилит."
+    },
+    {
+      id: "V3", group: "vibe", short: "Продукт / Чутьё",
+      name: "Продуктовое чутьё («попадание в ощущение»)",
+      desc: "Эмпатия к пользователю, способность уловить невысказанный замысел, отсечь лишнее и сделать продукт «правильным» с первых 5 секунд.",
+      high: "Задаёт вопрос «зачем это пользователю?», упрощает сценарий, сам закрывает очевидные боли UX.",
+      low: "Механически реализует буквальное ТЗ, даже если итоговым экраном неудобно пользоваться.",
+      question: "Когда вы отклонились от буквального ТЗ ради ощущения пользователя — и чем это закончилось?",
+      audit: "Смотреть: эффект первых 5 секунд в демо, ясность сценария, отсутствие лишнего шума."
+    },
+    {
+      id: "V4", group: "vibe", short: "Эстетика / Форма",
+      name: "Эстетика кода и интерфейса (чувство формы)",
+      desc: "Внимание к визуальному ритму, отступам, микроинтеракциям, пустым состояниям и выразительной лаконичности самого кода.",
+      high: "Сам шлифует пустые состояния, фокус, отклик кнопок, мобильную сетку и чистоту API.",
+      low: "Сдаёт «голое» техническое поле без подсказок, выравнивания и обратной связи на клик.",
+      question: "Из каких 3–5 мелочей для вас складывается ощущение «дорогого и живого» продукта?",
+      audit: "Смотреть: пустые состояния, адаптив, темы, микроанимации, лаконичность и вкус."
+    },
+    {
+      id: "V5", group: "vibe", short: "Интуиция / Хаос",
+      name: "Интуитивные решения в неопределённости",
+      desc: "Способность действовать при неполном или противоречивом брифе: фиксировать разумные допущения и проверять их живым артефактом.",
+      high: "Не блокируется отсутствием макетов, предлагает 2 разумных варианта на живом экране.",
+      low: "Останавливает работу до получения исчерпывающей спецификации на каждую кнопку.",
+      question: "Как вы действуете, когда заказчик говорит «сам не знаю чего хочу, покажи варианты»?",
+      audit: "Смотреть: способность самостоятельно достроить недостающие детали и зафиксировать допущения."
+    },
+    {
+      id: "V6", group: "vibe", short: "Композиция / API",
+      name: "Композиционность и экосистемная смекалка",
+      desc: "Умение быстро собрать сильное решение из готовых кирпичиков (API, SDK, библиотек, сервисов), не изобретая велосипед.",
+      high: "Точно знает, что взять готовым, а где написать своё ядро; быстро стыкует сервисы.",
+      low: "Пишет с нуля то, что решается стандартным API, либо тянет тяжёлый фреймворк ради одной функции.",
+      question: "Как вы принимаете решение: писать компонент с нуля или собрать из готовых библиотек/API?",
+      audit: "Смотреть: адекватность зависимостей, грамотное использование платформенных и экосистемных API."
+    },
+    {
+      id: "V7", group: "vibe", short: "Поток и пивот",
+      name: "Поток, адаптивность и смелость пивота",
+      desc: "Лёгкое отношение к одноразовому коду: готовность без сожаления выбросить слабый прототип и мгновенно перестроиться по фидбэку.",
+      high: "Спокойно принимает смену вводных на лету, удерживает темп, не привязывается к неудачному коду.",
+      low: "Болезненно защищает написанный за час прототип, теряет ритм при неожиданной правке.",
+      question: "Когда вы в последний раз целиком выбросили код дня и начали с чистого листа?",
+      audit: "Смотреть: способность быстро менять подход на итерациях, отсутствие «костылей поверх старого»."
+    }
+  ];
+
+  const ROLE_TARGETS = {
+    none: null,
+    startup01: {
+      id: "startup01", name: "Стартап 0 — 1 / R&D",
+      classicTarget: 5.5, vibeTarget: 8.5,
+      scores: { C1:5, C2:6, C3:6, C4:5, C5:6, C6:5, C7:5, V1:9, V2:9, V3:9, V4:8, V5:9, V6:8, V7:8 }
+    },
+    product_fs: {
+      id: "product_fs", name: "Product Frontend / Fullstack",
+      classicTarget: 6.8, vibeTarget: 7.8,
+      scores: { C1:6, C2:7, C3:8, C4:7, C5:7, C6:6, C7:7, V1:8, V2:8, V3:8, V4:9, V5:7, V6:8, V7:7 }
+    },
+    core_be: {
+      id: "core_be", name: "Core Backend / Финтех / Инфра",
+      classicTarget: 8.5, vibeTarget: 5.0,
+      scores: { C1:9, C2:9, C3:8, C4:9, C5:9, C6:9, C7:8, V1:5, V2:6, V3:5, V4:4, V5:5, V6:6, V7:5 }
+    },
+    tech_lead: {
+      id: "tech_lead", name: "Tech Lead / Staff Product Engineer",
+      classicTarget: 8.2, vibeTarget: 7.8,
+      scores: { C1:8, C2:9, C3:8, C4:8, C5:9, C6:8, C7:9, V1:8, V2:8, V3:8, V4:7, V5:8, V6:8, V7:8 }
+    }
+  };
+
+  const PROFILES = {
+    strong_hybrid: {
+      id: "strong_hybrid",
+      title: "Сильный гибрид (Product Engineer / Архитектор-визионер)",
+      badge: "Высокая классика + высокий вайб",
+      summary: "Умеет осознанно переключать режимы: быстро проверить гипотезу в потоке с AI и без потерь перевести подтверждённый прототип в чистый, протестированный продакшн.",
+      risks: "Риск перегрузки и выгорания (на гибридов часто вешают всё сразу), нетерпимость к узкоспециализированным коллегам.",
+      recs: [
+        "Фиксировать режим до старта задачи: сейчас одноразовая «вайб-разведка» или «инженерный фундамент».",
+        "Масштабировать свой подход через команду: стартовые шаблоны, ADR и гайдлайны осознанной работы с AI (C7).",
+        "Делегировать рутинную стабилизацию, сохраняя фокус на ключевых развилках продукта и архитектуры."
+      ]
+    },
+    pure_engineer: {
+      id: "pure_engineer",
+      title: "Чистый инженер",
+      badge: "Выраженный уклон в структуру",
+      summary: "Сильная архитектурная база, надёжный и читаемый код, системная отладка и предсказуемость под нагрузкой. Вайб-контур выражен заметно слабее.",
+      risks: "Оверинжиниринг на стадии сырой гипотезы, долгий разгон, скепсис к AI-ускорению, «технически идеально, но пользователю неудобно».",
+      recs: [
+        "Таймбокс-прототипирование (V1, V7): раз в 2 недели собирать кликабельный прототип строго за 2 часа с показом демо.",
+        "AI-рычаг (V2): делегировать LLM бойлерплейт, UI-черновики и генерацию тест-кейсов, оставляя себе контракты и ревью.",
+        "Продуктовая оптика (V3, V4): смотреть 5–10 минут реального использования интерфейса конечными пользователями."
+      ]
+    },
+    vibe_coder: {
+      id: "vibe_coder",
+      title: "Вайб-кодер / Прототипировщик",
+      badge: "Выраженный уклон в вайб",
+      summary: "Высочайший темп 0 — 1, сильное чувство формы и продукта, уверенное владение AI и готовыми API. Инженерный фундамент пока отстаёт от скорости генерации.",
+      risks: "Хрупкий «карточный домик» после 1000+ строк, скрытые race conditions/утечки, страх менять собственный код через месяц.",
+      recs: [
+        "Минимум верификации (C4): внедрить правило «3 ключевых теста на критический сценарий» перед каждым релизом.",
+        "Границы и контракты (C2, C5): отделять бизнес-логику от UI, валидировать внешние входы и убрать пустые catch {}.",
+        "Осознанный AI-аудит (V2 + C3): не принимать сгенерированный блок, пока не можешь за 2 фразы объяснить его поведение при сбое."
+      ]
+    },
+    balanced: {
+      id: "balanced",
+      title: "Сбалансированный практик",
+      badge: "Гармония структуры и потока",
+      summary: "Устойчивый универсальный профиль без опасных перекосов: понимает язык и архитекторов, и продактов/дизайнеров, надёжно закрывает большинство задач.",
+      risks: "«Потолок мидла» — если все оси ровные на 5–6, не хватает 2–3 прорывных суперсил на уровне 8+ для выхода на Senior/Staff-влияние.",
+      recs: [
+        "Сначала подтянуть 1–2 самые слабые оси (узкое горлышко) до уверенных 6/10.",
+        "Выбрать ведущее крыло на ближайшие 6 месяцев и прокачать 2–3 опоры до 8+ (C2+C5 для Tech Lead или V2+V3+V4 для Product Engineer).",
+        "Регулярно перепроходить SV-14 раз в квартал и отслеживать сдвиг на 2D-квадранте «До и после»."
+      ]
+    },
+    starter: {
+      id: "starter",
+      title: "Стартовый / Зона базового роста",
+      badge: "Фундамент в процессе сборки",
+      summary: "Оба контура находятся на этапе становления. Это удобная точка: высокая пластичность и быстрый заметный прогресс при верной последовательности шагов.",
+      risks: "Попытка выучить всё одновременно или полная подмена понимания кода слепым копированием из AI.",
+      recs: [
+        "Собрать минимальный инженерный скелет (C3, C5, C1): научиться читать стектрейсы, отлаживать по шагам и писать чистые функции без AI.",
+        "Довести до публикации 3 мини-проекта «от идеи до рабочей ссылки» (V1, V3), уделяя внимание пустым состояниям и текстам.",
+        "Использовать AI в режиме наставника («объясни, почему эта строка работает и где сломается»), а не автопилота (V2)."
+      ]
+    },
+    residual_insufficient: {
+      id: "residual_insufficient",
+      title: "Остаток (недостаточно оценённых осей)",
+      badge: "пропущенные пункты не приравниваются к нулю",
+      summary: "Оцените хотя бы по одной компетенции в группе Классики и Вайбкодинга (желательно ≥ 10 из 14), чтобы построить достоверный профиль.",
+      risks: "По неполным данным нельзя делать выводы о перекосе или уровне.",
+      recs: [
+        "Выставьте баллы 0–10 по тем компетенциям, для которых есть наблюдаемые примеры.",
+        "Непроверенные оси оставьте в статусе «Остаток (Н/Д)» — методика честно исключит их из расчёта."
+      ]
+    }
+  };
+
+  const DEMO_PRESETS = {
+    pure_engineer: {
+      subject: "Пример: Чистый инженер", role: "core_be",
+      scores: { C1:9, C2:9, C3:8, C4:8, C5:9, C6:8, C7:8, V1:4, V2:5, V3:4, V4:3, V5:4, V6:5, V7:3 }
+    },
+    vibe_coder: {
+      subject: "Пример: Вайб-кодер", role: "startup01",
+      scores: { C1:4, C2:3, C3:4, C4:2, C5:3, C6:3, C7:4, V1:9, V2:9, V3:9, V4:9, V5:8, V6:8, V7:9 }
+    },
+    strong_hybrid: {
+      subject: "Пример: Сильный гибрид", role: "tech_lead",
+      scores: { C1:8, C2:9, C3:8, C4:8, C5:9, C6:8, C7:8, V1:9, V2:9, V3:8, V4:8, V5:8, V6:8, V7:8 }
+    },
+    balanced: {
+      subject: "Пример: Сбалансированный практик", role: "product_fs",
+      scores: { C1:6, C2:6, C3:7, C4:5, C5:6, C6:5, C7:6, V1:7, V2:7, V3:6, V4:6, V5:6, V6:7, V7:6 }
+    }
+  };
+
+  function isRatedVal(v) {
+    return v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+  }
+
+  function clamp10(v) {
+    return Math.max(0, Math.min(10, Number(v)));
+  }
+
+  function round1(n) {
+    return Math.round(n * 10) / 10;
+  }
+
+  function computeWeightedScore(channelMap) {
+    if (!channelMap || typeof channelMap !== "object") return null;
+    let wSum = 0;
+    let vSum = 0;
+    Object.keys(CHANNEL_WEIGHTS).forEach(function (k) {
+      const val = channelMap[k];
+      if (isRatedVal(val)) {
+        const w = CHANNEL_WEIGHTS[k];
+        wSum += w;
+        vSum += w * clamp10(val);
+      }
+    });
+    if (!wSum) return null;
+    return round1(vSum / wSum);
+  }
+
+  function classifyProfile(classicAvg, vibeAvg) {
+    if (classicAvg === null && vibeAvg === null) return PROFILES.residual_insufficient;
+    if (classicAvg === null || vibeAvg === null) return PROFILES.residual_insufficient;
+    const bias = round1(vibeAvg - classicAvg);
+    if (classicAvg >= 7.5 && vibeAvg >= 7.5) return PROFILES.strong_hybrid;
+    if (classicAvg < 4.5 && vibeAvg < 4.5) return PROFILES.starter;
+    if ((classicAvg >= 7.0 && vibeAvg <= 4.5) || (bias <= -2.5 && classicAvg >= 6.0)) return PROFILES.pure_engineer;
+    if ((vibeAvg >= 7.0 && classicAvg <= 4.5) || (bias >= 2.5 && vibeAvg >= 6.0)) return PROFILES.vibe_coder;
+    return PROFILES.balanced;
+  }
+
+  function computeSv14Result(scoresMap, opts) {
+    const options = opts || {};
+    const roleId = options.roleTarget || "none";
+    const roleObj = ROLE_TARGETS[roleId] || null;
+    const mode = options.mode || "self";
+    const channelsMap = options.channels || {};
+
+    const items = COMPETENCIES.map(function (c) {
+      let score = null;
+      if (mode === "hire" && channelsMap[c.id]) {
+        const wScore = computeWeightedScore(channelsMap[c.id]);
+        if (wScore !== null) score = wScore;
+      }
+      if (score === null && scoresMap && Object.prototype.hasOwnProperty.call(scoresMap, c.id) && isRatedVal(scoresMap[c.id])) {
+        score = round1(clamp10(scoresMap[c.id]));
+      }
+      const target = roleObj && roleObj.scores ? roleObj.scores[c.id] : null;
+      const gap = (score !== null && target !== null) ? round1(score - target) : null;
+      return {
+        id: c.id,
+        group: c.group,
+        short: c.short,
+        name: c.name,
+        score: score,
+        target: target,
+        gap: gap
+      };
+    });
+
+    const classicItems = items.filter(function (x) { return x.group === "classic"; });
+    const vibeItems = items.filter(function (x) { return x.group === "vibe"; });
+    const classicRated = classicItems.filter(function (x) { return x.score !== null; });
+    const vibeRated = vibeItems.filter(function (x) { return x.score !== null; });
+    const allRated = items.filter(function (x) { return x.score !== null; });
+
+    const classicAvg = classicRated.length
+      ? round1(classicRated.reduce(function (a, b) { return a + b.score; }, 0) / classicRated.length)
+      : null;
+    const vibeAvg = vibeRated.length
+      ? round1(vibeRated.reduce(function (a, b) { return a + b.score; }, 0) / vibeRated.length)
+      : null;
+
+    const powerAvg = (classicAvg !== null && vibeAvg !== null)
+      ? round1((classicAvg + vibeAvg) / 2)
+      : (classicAvg !== null ? classicAvg : vibeAvg);
+
+    const bias = (classicAvg !== null && vibeAvg !== null)
+      ? round1(vibeAvg - classicAvg)
+      : null;
+
+    const balancePct = (classicAvg !== null && vibeAvg !== null)
+      ? Math.max(0, Math.round(100 * (1 - Math.abs(classicAvg - vibeAvg) / 10)))
+      : null;
+
+    const ratedCount = allRated.length;
+    const unkCount = items.length - ratedCount;
+    const coveragePct = Math.round((ratedCount / items.length) * 100);
+    const preliminary = coveragePct < 70;
+
+    const minClassic = classicRated.length
+      ? classicRated.reduce(function (m, x) { return x.score < m.score ? x : m; }, classicRated[0])
+      : null;
+    const minVibe = vibeRated.length
+      ? vibeRated.reduce(function (m, x) { return x.score < m.score ? x : m; }, vibeRated[0])
+      : null;
+
+    const sortedDesc = allRated.slice().sort(function (a, b) { return b.score - a.score; });
+    const sortedAsc = allRated.slice().sort(function (a, b) { return a.score - b.score; });
+    const topStrengths = sortedDesc.slice(0, 3);
+    const topGrowth = sortedAsc.slice(0, 3);
+
+    const profile = classifyProfile(classicAvg, vibeAvg);
+
+    return {
+      mode: mode,
+      roleTarget: roleId,
+      roleName: roleObj ? roleObj.name : "",
+      items: items,
+      classicItems: classicItems,
+      vibeItems: vibeItems,
+      classicAvg: classicAvg,
+      vibeAvg: vibeAvg,
+      powerAvg: powerAvg,
+      bias: bias,
+      balancePct: balancePct,
+      ratedCount: ratedCount,
+      unkCount: unkCount,
+      coveragePct: coveragePct,
+      preliminary: preliminary,
+      minClassic: minClassic,
+      minVibe: minVibe,
+      topStrengths: topStrengths,
+      topGrowth: topGrowth,
+      profile: profile
+    };
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      document.documentElement &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  // Two-hemisphere 14-ray Butterfly Radar SVG:
+  // Right hemisphere (angles -77.14° .. +77.14°): Vibe V1..V7
+  // Left hemisphere (angles +102.86° .. +257.14°): Classic C7..C1 (so C1 is top-left, V1 is top-right!)
+  function renderRadarSvg(result, prevSnapshot) {
+    const light = isLightTheme();
+    const W = 560, H = 470, cx = 280, cy = 238, R = 152;
+    const gridStroke = light ? "#cbd5e1" : "#27443e";
+    const textCol = light ? "#10221f" : "#e5f2ee";
+    const mutedCol = light ? "#526c66" : "#8fb0a8";
+    const classicCol = light ? "#2563eb" : "#60a5fa";
+    const vibeCol = light ? "#d97706" : "#f59e0b";
+    const targetCol = light ? "#475569" : "#cbd5e1";
+    const prevCol = light ? "#7c3aed" : "#c084fc";
+
+    // Order rays clockwise starting just right of top (12 o'clock):
+    // V1..V7 on right hemisphere, C7..C1 on left hemisphere (so C1 is top-left mirror of V1)
+    const ordered = [
+      result.vibeItems[0], result.vibeItems[1], result.vibeItems[2], result.vibeItems[3],
+      result.vibeItems[4], result.vibeItems[5], result.vibeItems[6],
+      result.classicItems[6], result.classicItems[5], result.classicItems[4], result.classicItems[3],
+      result.classicItems[2], result.classicItems[1], result.classicItems[0]
+    ];
+    const N = ordered.length; // 14
+    const step = (Math.PI * 2) / N;
+    const startAngle = -Math.PI / 2 + step / 2;
+
+    function pt(idx, val10) {
+      const a = startAngle + idx * step;
+      const r = (Math.max(0, Math.min(10, val10)) / 10) * R;
+      return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, a: a };
+    }
+
+    let out = '<svg id="sv14RadarSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="14-лучевой двухполушарный радар Структура и Вайб">';
+    out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + (light ? "#ffffff" : "#0b1716") + '"/>';
+
+    // Hemisphere header banners
+    out += '<text x="' + (cx - 110) + '" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + classicCol + '">КЛАССИКА (C)</text>';
+    out += '<text x="' + (cx + 110) + '" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + vibeCol + '">ВАЙБКОДИНГ (V)</text>';
+
+    // Concentric rings (2, 4, 6, 8, 10)
+    [2, 4, 6, 8, 10].forEach(function (lv) {
+      const r = (lv / 10) * R;
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" stroke="' + gridStroke + '" stroke-width="' + (lv === 10 ? "1.3" : "0.9") + '" stroke-dasharray="' + (lv === 10 ? "none" : "3 3") + '"/>';
+      out += '<text x="' + (cx + 4) + '" y="' + (cy - r + 11).toFixed(1) + '" font-size="9.5" fill="' + mutedCol + '">' + lv + '</text>';
+    });
+
+    // Vertical symmetry divider
+    out += '<line x1="' + cx + '" y1="' + (cy - R - 20) + '" x2="' + cx + '" y2="' + (cy + R + 20) + '" stroke="' + mutedCol + '" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65"/>';
+
+    // Spokes + labels
+    ordered.forEach(function (it, idx) {
+      const end = pt(idx, 10);
+      const lbl = pt(idx, 11.75);
+      const isRight = Math.cos(end.a) >= 0;
+      const anchor = Math.abs(Math.cos(end.a)) < 0.15 ? "middle" : (isRight ? "start" : "end");
+      const col = it.group === "classic" ? classicCol : vibeCol;
+      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + end.x.toFixed(1) + '" y2="' + end.y.toFixed(1) + '" stroke="' + gridStroke + '" stroke-width="0.9"/>';
+      const valStr = it.score === null ? "нет данных" : String(it.score);
+      out += '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y - 2).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="' + col + '">' + esc(it.id) + ' · ' + esc(valStr) + '</text>';
+      out += '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y + 11).toFixed(1) + '" text-anchor="' + anchor + '" font-size="9.8" fill="' + textCol + '">' + esc(it.short) + '</text>';
+    });
+
+    // Target role dashed polygon
+    const targetPts = ordered.map(function (it, idx) {
+      return it.target !== null ? pt(idx, it.target) : null;
+    });
+    if (targetPts.every(Boolean)) {
+      const d = targetPts.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + " Z";
+      out += '<path d="' + d + '" fill="none" stroke="' + targetCol + '" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.8"/>';
+    }
+
+    // Previous snapshot ("Before") dashed polygon
+    if (prevSnapshot && prevSnapshot.scores) {
+      const prevRated = [];
+      ordered.forEach(function (it, idx) {
+        const pv = prevSnapshot.scores[it.id];
+        if (isRatedVal(pv)) prevRated.push(pt(idx, Number(pv)));
+      });
+      if (prevRated.length >= 3) {
+        const pd = prevRated.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + " Z";
+        out += '<path d="' + pd + '" fill="' + prevCol + '" fill-opacity="0.08" stroke="' + prevCol + '" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      }
+    }
+
+    // Separate Classic (left wing) & Vibe (right wing) polygons anchored at center for crystal-clear asymmetry!
+    function buildWing(groupName, strokeCol) {
+      const wingPts = [];
+      ordered.forEach(function (it, idx) {
+        if (it.group === groupName && it.score !== null) {
+          wingPts.push(pt(idx, it.score));
+        }
+      });
+      if (wingPts.length >= 2) {
+        const d = "M" + cx + "," + cy + " " +
+          wingPts.map(function (p) { return "L" + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + " Z";
+        out += '<path d="' + d + '" fill="' + strokeCol + '" fill-opacity="0.24" stroke="' + strokeCol + '" stroke-width="2.4" stroke-linejoin="round"/>';
+      }
+      ordered.forEach(function (it, idx) {
+        if (it.group !== groupName) return;
+        if (it.score !== null) {
+          const p = pt(idx, it.score);
+          out += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.2" fill="' + strokeCol + '" stroke="' + (light ? "#ffffff" : "#07100f") + '" stroke-width="1.5"/>';
+        } else {
+          const p0 = pt(idx, 0.8);
+          out += '<circle cx="' + p0.x.toFixed(1) + '" cy="' + p0.y.toFixed(1) + '" r="3.4" fill="none" stroke="' + mutedCol + '" stroke-width="1.2" stroke-dasharray="2 2"/>';
+        }
+      });
+    }
+
+    buildWing("classic", classicCol);
+    buildWing("vibe", vibeCol);
+
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + textCol + '"/>';
+    out += '</svg>';
+    return out;
+  }
+
+  function renderQuadrantSvg(result, prevSnapshot) {
+    const light = isLightTheme();
+    const W = 420, H = 400;
+    const padL = 52, padR = 24, padT = 26, padB = 46;
+    const pw = W - padL - padR;
+    const ph = H - padT - padB;
+    const gridCol = light ? "#cbd5e1" : "#27443e";
+    const textCol = light ? "#10221f" : "#e5f2ee";
+    const mutedCol = light ? "#526c66" : "#8fb0a8";
+    const classicCol = light ? "#2563eb" : "#60a5fa";
+    const vibeCol = light ? "#d97706" : "#f59e0b";
+    const accentCol = light ? "#0f8c6c" : "#73e5c3";
+    const prevCol = light ? "#7c3aed" : "#c084fc";
+
+    function sx(v) { return padL + (Math.max(0, Math.min(10, v)) / 10) * pw; }
+    function sy(c) { return padT + ph - (Math.max(0, Math.min(10, c)) / 10) * ph; }
+
+    let out = '<svg id="sv14QuadSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2D-квадрант Классика против Вайбкодинга">';
+    out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + (light ? "#ffffff" : "#0b1716") + '"/>';
+
+    // Quadrant tint zones
+    const midX = sx(5), midY = sy(5);
+    out += '<rect x="' + padL + '" y="' + padT + '" width="' + (midX - padL) + '" height="' + (midY - padT) + '" fill="' + classicCol + '" fill-opacity="0.08"/>';
+    out += '<rect x="' + midX + '" y="' + padT + '" width="' + (padL + pw - midX) + '" height="' + (midY - padT) + '" fill="' + accentCol + '" fill-opacity="0.09"/>';
+    out += '<rect x="' + midX + '" y="' + midY + '" width="' + (padL + pw - midX) + '" height="' + (padT + ph - midY) + '" fill="' + vibeCol + '" fill-opacity="0.08"/>';
+
+    // Grid lines
+    [0, 2, 4, 5, 6, 8, 10].forEach(function (v) {
+      const x = sx(v), y = sy(v);
+      const isMid = v === 5;
+      out += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (padT + ph) + '" stroke="' + gridCol + '" stroke-width="' + (isMid ? "1.3" : "0.75") + '" stroke-dasharray="' + (isMid ? "4 3" : "none") + '"/>';
+      out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + y.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="' + (isMid ? "1.3" : "0.75") + '" stroke-dasharray="' + (isMid ? "4 3" : "none") + '"/>';
+      if (v % 2 === 0) {
+        out += '<text x="' + x.toFixed(1) + '" y="' + (padT + ph + 16) + '" text-anchor="middle" font-size="10" fill="' + mutedCol + '">' + v + '</text>';
+        out += '<text x="' + (padL - 9) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + mutedCol + '">' + v + '</text>';
+      }
+    });
+
+    // Balance diagonal C = V
+    out += '<line x1="' + sx(0) + '" y1="' + sy(0) + '" x2="' + sx(10) + '" y2="' + sy(10) + '" stroke="' + accentCol + '" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.55"/>';
+
+    // Quadrant labels
+    out += '<text x="' + (padL + 8) + '" y="' + (padT + 18) + '" font-size="10.5" font-weight="700" fill="' + classicCol + '">ЧИСТЫЙ ИНЖЕНЕР</text>';
+    out += '<text x="' + (padL + pw - 8) + '" y="' + (padT + 18) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + accentCol + '">СИЛЬНЫЙ ГИБРИД</text>';
+    out += '<text x="' + (padL + 8) + '" y="' + (padT + ph - 10) + '" font-size="10.5" font-weight="700" fill="' + mutedCol + '">СТАРТОВЫЙ РОСТ</text>';
+    out += '<text x="' + (padL + pw - 8) + '" y="' + (padT + ph - 10) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + vibeCol + '">ВАЙБ-КОДЕР</text>';
+
+    // Axis titles
+    out += '<text x="' + (padL + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + vibeCol + '">Индекс вайбкодинга (V) →</text>';
+    out += '<text x="15" y="' + (padT + ph / 2) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + classicCol + '" transform="rotate(-90 15 ' + (padT + ph / 2) + ')">Индекс классики (C) →</text>';
+
+    const hasCur = result.classicAvg !== null && result.vibeAvg !== null;
+    const roleObj = ROLE_TARGETS[result.roleTarget] || null;
+
+    // Target role dot + vector
+    if (roleObj) {
+      const tx = sx(roleObj.vibeTarget), ty = sy(roleObj.classicTarget);
+      if (hasCur) {
+        out += '<line x1="' + sx(result.vibeAvg).toFixed(1) + '" y1="' + sy(result.classicAvg).toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      }
+      out += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/>';
+      out += '<text x="' + tx.toFixed(1) + '" y="' + (ty - 10).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#94a3b8">Цель</text>';
+    }
+
+    // Previous snapshot ("Before -> After")
+    if (prevSnapshot && isRatedVal(prevSnapshot.classicAvg) && isRatedVal(prevSnapshot.vibeAvg)) {
+      const px = sx(Number(prevSnapshot.vibeAvg)), py = sy(Number(prevSnapshot.classicAvg));
+      if (hasCur) {
+        out += '<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + sx(result.vibeAvg).toFixed(1) + '" y2="' + sy(result.classicAvg).toFixed(1) + '" stroke="' + prevCol + '" stroke-width="2" stroke-dasharray="3 2"/>';
+      }
+      out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5" fill="' + prevCol + '" opacity="0.85"/>';
+      out += '<text x="' + px.toFixed(1) + '" y="' + (py + 15).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="' + prevCol + '">До</text>';
+    }
+
+    // Current profile marker
+    if (hasCur) {
+      const cxp = sx(result.vibeAvg), cyp = sy(result.classicAvg);
+      out += '<circle cx="' + cxp.toFixed(1) + '" cy="' + cyp.toFixed(1) + '" r="11" fill="' + accentCol + '" fill-opacity="0.22"/>';
+      out += '<circle cx="' + cxp.toFixed(1) + '" cy="' + cyp.toFixed(1) + '" r="6.5" fill="' + accentCol + '" stroke="' + (light ? "#ffffff" : "#07100f") + '" stroke-width="2"/>';
+      out += '<text x="' + cxp.toFixed(1) + '" y="' + (cyp - 12).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textCol + '">C ' + result.classicAvg.toFixed(1) + ' · V ' + result.vibeAvg.toFixed(1) + '</text>';
+    } else {
+      out += '<text x="' + (padL + pw / 2) + '" y="' + (padT + ph / 2) + '" text-anchor="middle" font-size="12" fill="' + mutedCol + '">Оцените оси Классики и Вайбкодинга</text>';
+    }
+
+    out += '</svg>';
+    return out;
+  }
+
+  // Export for Node unit tests
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      HIST_KEY: HIST_KEY,
+      DRAFT_KEY: DRAFT_KEY,
+      CHANNEL_WEIGHTS: CHANNEL_WEIGHTS,
+      COMPETENCIES: COMPETENCIES,
+      ROLE_TARGETS: ROLE_TARGETS,
+      PROFILES: PROFILES,
+      computeWeightedScore: computeWeightedScore,
+      classifyProfile: classifyProfile,
+      computeSv14Result: computeSv14Result,
+      renderRadarSvg: renderRadarSvg,
+      renderQuadrantSvg: renderQuadrantSvg
+    };
+  }
+
+  if (typeof document === "undefined") return;
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  function readJson(key, fb) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fb;
+    } catch (_) { return fb; }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  // State
+  let mode = "self"; // "self" | "hire"
+  let subject = "";
+  let roleTarget = "none";
+  let scores = {};   // { C1: 8, V1: null, ... }
+  let channels = {}; // { C1: { tasks: 8, audit: 7, interview: null, self: 8 } }
+  let notes = {};    // { C1: "PR #142 ..." }
+  let planText = "";
+  let lastResult = null;
+  let allMarkersOpen = false;
+
+  // Stopwatch
+  const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
+    onTick: function (ms) {
+      const el = $("hudClock");
+      if (el) el.textContent = root.PsyTimer.formatClock(ms);
+    }
+  }) : null;
+  if (timer) timer.start();
+
+  function loadDraft() {
+    const d = readJson(DRAFT_KEY, null);
+    if (!d || typeof d !== "object") return;
+    mode = d.mode === "hire" ? "hire" : "self";
+    subject = typeof d.subject === "string" ? d.subject : "";
+    roleTarget = ROLE_TARGETS[d.roleTarget] !== undefined ? d.roleTarget : "none";
+    scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
+    channels = (d.channels && typeof d.channels === "object") ? d.channels : {};
+    notes = (d.notes && typeof d.notes === "object") ? d.notes : {};
+    planText = typeof d.planText === "string" ? d.planText : "";
+  }
+
+  function saveDraft() {
+    writeJson(DRAFT_KEY, {
+      mode: mode,
+      subject: subject,
+      roleTarget: roleTarget,
+      scores: scores,
+      channels: channels,
+      notes: notes,
+      planText: planText,
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  function getPrevSnapshot() {
+    if (!$("comparePrevChk") || !$("comparePrevChk").checked) return null;
+    const hist = readJson(HIST_KEY, []);
+    if (!hist.length) return null;
+    // If latest saved matches current exact scores, compare against hist[1]
+    if (hist.length >= 2) {
+      const h0 = hist[0];
+      const same = COMPETENCIES.every(function (c) {
+        const cur = lastResult && lastResult.items.find(function (x) { return x.id === c.id; });
+        const curVal = cur ? cur.score : null;
+        const hVal = h0.scores && Object.prototype.hasOwnProperty.call(h0.scores, c.id) ? h0.scores[c.id] : null;
+        return curVal === hVal;
+      });
+      return same ? hist[1] : hist[0];
+    }
+    return hist[0];
+  }
+
+  function buildChannelSelect(compId, chKey, label, curVal) {
+    let opts = '<option value="">Н/Д</option>';
+    for (let v = 0; v <= 10; v++) {
+      opts += '<option value="' + v + '"' + (isRatedVal(curVal) && Number(curVal) === v ? " selected" : "") + '>' + v + '</option>';
+    }
+    return '<div class="ch-item"><span>' + label + '</span><select data-ch-comp="' + compId + '" data-ch-key="' + chKey + '">' + opts + '</select></div>';
+  }
+
+  function renderCompetencyLists() {
+    const cList = $("classicList");
+    const vList = $("vibeList");
+    cList.innerHTML = "";
+    vList.innerHTML = "";
+
+    COMPETENCIES.forEach(function (c) {
+      const grp = c.group;
+      const effScore = (mode === "hire" && channels[c.id] && computeWeightedScore(channels[c.id]) !== null)
+        ? computeWeightedScore(channels[c.id])
+        : (isRatedVal(scores[c.id]) ? round1(clamp10(scores[c.id])) : null);
+
+      let btns = "";
+      for (let v = 0; v <= 10; v++) {
+        const isSel = effScore !== null && Math.round(effScore) === v && !(mode === "hire" && channels[c.id] && computeWeightedScore(channels[c.id]) !== null);
+        const cls = isSel ? (" sel-" + grp) : "";
+        btns += '<button type="button" class="sbtn' + cls + '" data-score-id="' + c.id + '" data-score-val="' + v + '">' + v + '</button>';
+      }
+      const isUnk = effScore === null;
+      btns += '<button type="button" class="sbtn unk' + (isUnk ? " sel-unk" : "") + '" data-score-id="' + c.id + '" data-score-val="unk">Остаток</button>';
+
+      const ch = channels[c.id] || {};
+      const chHtml = mode === "hire"
+        ? '<div class="channels-box">' +
+            buildChannelSelect(c.id, "tasks", "Задания (45%)", ch.tasks) +
+            buildChannelSelect(c.id, "audit", "Код/PR (25%)", ch.audit) +
+            buildChannelSelect(c.id, "interview", "Интервью (20%)", ch.interview) +
+            buildChannelSelect(c.id, "self", "Самооц. (10%)", ch.self) +
+          '</div>'
+        : "";
+
+      const card = document.createElement("div");
+      card.className = "comp-card " + grp;
+      card.innerHTML =
+        '<div class="comp-top">' +
+          '<div><span class="comp-code ' + grp + '">' + c.id + '</span><span class="comp-title">' + esc(c.name) + '</span></div>' +
+          '<div class="score-badge" id="badge_' + c.id + '" style="color:' + (effScore === null ? "var(--muted)" : (grp === "classic" ? "var(--classic)" : "var(--vibe)")) + '">' +
+            (effScore === null ? "нет данных" : effScore.toFixed(effScore % 1 ? 1 : 0) + " / 10") +
+          '</div>' +
+        '</div>' +
+        '<p class="comp-desc">' + esc(c.desc) + '</p>' +
+        '<div class="score-row">' + btns + '</div>' +
+        '<div class="comp-extra">' +
+          chHtml +
+          '<input class="comp-note" type="text" maxlength="160" data-note-id="' + c.id + '" value="' + esc(notes[c.id] || "") + '" placeholder="Пример / артефакт / ссылка на PR (для доказательности оценки)...">' +
+          '<details class="markers"' + (allMarkersOpen ? " open" : "") + '>' +
+            '<summary>Маркеры, вопрос и что смотреть в коде</summary>' +
+            '<div class="m-body">' +
+              '<div><strong style="color:var(--ok)">Сильный (7–10):</strong> ' + esc(c.high) + '</div>' +
+              '<div><strong style="color:var(--danger)">Риск (0–4):</strong> ' + esc(c.low) + '</div>' +
+              '<div><strong style="color:var(--text)">Вопрос:</strong> ' + esc(c.question) + '</div>' +
+              '<div><strong style="color:var(--accent)">Аудит кода:</strong> ' + esc(c.audit) + '</div>' +
+            '</div>' +
+          '</details>' +
+        '</div>';
+
+      (grp === "classic" ? cList : vList).appendChild(card);
+    });
+
+    // Attach listeners
+    document.querySelectorAll("[data-score-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cid = btn.getAttribute("data-score-id");
+        const val = btn.getAttribute("data-score-val");
+        if (val === "unk") {
+          scores[cid] = null;
+          if (channels[cid]) delete channels[cid];
+        } else {
+          scores[cid] = Number(val);
+          if (mode === "hire" && channels[cid]) delete channels[cid];
+        }
+        saveDraft();
+        renderCompetencyLists();
+        updateVisuals();
+      });
+    });
+
+    document.querySelectorAll("[data-ch-comp]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        const cid = sel.getAttribute("data-ch-comp");
+        const ckey = sel.getAttribute("data-ch-key");
+        if (!channels[cid]) channels[cid] = {};
+        channels[cid][ckey] = sel.value === "" ? null : Number(sel.value);
+        const w = computeWeightedScore(channels[cid]);
+        scores[cid] = w;
+        saveDraft();
+        const badge = $("badge_" + cid);
+        if (badge) {
+          const comp = COMPETENCIES.find(function (x) { return x.id === cid; });
+          badge.textContent = w === null ? "нет данных" : (w.toFixed(w % 1 ? 1 : 0) + " / 10");
+          badge.style.color = w === null ? "var(--muted)" : (comp.group === "classic" ? "var(--classic)" : "var(--vibe)");
+        }
+        updateVisuals();
+      });
+    });
+
+    document.querySelectorAll("[data-note-id]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        notes[inp.getAttribute("data-note-id")] = inp.value;
+        saveDraft();
+      });
+    });
+  }
+
+  function updateVisuals() {
+    lastResult = computeSv14Result(scores, {
+      mode: mode,
+      roleTarget: roleTarget,
+      channels: channels
+    });
+    const prev = getPrevSnapshot();
+
+    $("hudMode").textContent = mode === "hire" ? "Оценка кандидата (4 канала)" : "Самооценка";
+    $("hudRated").textContent = lastResult.ratedCount + " / 14";
+    $("hudUnk").textContent = String(lastResult.unkCount);
+    $("classicLivePill").textContent = "C: " + (lastResult.classicAvg === null ? "Остаток" : lastResult.classicAvg.toFixed(1) + "/10");
+    $("vibeLivePill").textContent = "V: " + (lastResult.vibeAvg === null ? "Остаток" : lastResult.vibeAvg.toFixed(1) + "/10");
+
+    const covPill = $("coveragePill");
+    covPill.textContent = "Покрытие: " + lastResult.coveragePct + "%" + (lastResult.preliminary ? " (предвар.)" : "");
+    covPill.className = "pill " + (lastResult.preliminary ? "warn" : "ok");
+
+    const biasStr = lastResult.bias === null ? "—" : ((lastResult.bias > 0 ? "+" : "") + lastResult.bias.toFixed(1));
+    $("biasPill").textContent = "Смещение B: " + biasStr;
+
+    // KPIs
+    $("kpiGrid").innerHTML =
+      '<div class="kpi classic"><small>Классика (C1–C7)</small><strong>' + (lastResult.classicAvg === null ? "нет данных" : lastResult.classicAvg.toFixed(1) + "/10") + '</strong></div>' +
+      '<div class="kpi vibe"><small>Вайбкодинг (V1–V7)</small><strong>' + (lastResult.vibeAvg === null ? "нет данных" : lastResult.vibeAvg.toFixed(1) + "/10") + '</strong></div>' +
+      '<div class="kpi"><small>Общая мощность (M)</small><strong>' + (lastResult.powerAvg === null ? "нет данных" : lastResult.powerAvg.toFixed(1) + "/10") + '</strong></div>' +
+      '<div class="kpi"><small>Индекс баланса (H)</small><strong>' + (lastResult.balancePct === null ? "—" : lastResult.balancePct + "%") + '</strong></div>' +
+      '<div class="kpi"><small>Смещение (индекс смещения между интуитивным и классическим контуром)</small><strong>' + biasStr + '</strong></div>';
+
+    // Charts
+    $("radarWrap").innerHTML = renderRadarSvg(lastResult, prev);
+    $("quadWrap").innerHTML = renderQuadrantSvg(lastResult, prev);
+
+    // Balance bar
+    const pinPct = lastResult.bias === null ? 50 : Math.max(2, Math.min(98, ((lastResult.bias + 10) / 20) * 100));
+    $("biasPin").style.left = pinPct.toFixed(1) + "%";
+    $("biasText").textContent = lastResult.bias === null
+      ? "Ось смещения индекс смещения между интуитивным и классическим контуром (оцените обе группы)"
+      : ("B = " + biasStr + " · " + (lastResult.bias <= -2 ? "уклон в структуру" : lastResult.bias >= 2 ? "уклон в вайб" : "зона баланса"));
+
+    // Profile banner
+    const pr = lastResult.profile;
+    let bottleneckHtml = "";
+    if (lastResult.minClassic && lastResult.minClassic.score <= 3) {
+      bottleneckHtml += '<div style="margin-top:6px;font-size:13px;color:var(--danger)"><strong>Узкое горлышко Классики:</strong> ' + esc(lastResult.minClassic.id + " " + lastResult.minClassic.name) + ' (' + lastResult.minClassic.score + '/10)</div>';
+    }
+    if (lastResult.minVibe && lastResult.minVibe.score <= 3) {
+      bottleneckHtml += '<div style="margin-top:4px;font-size:13px;color:var(--vibe)"><strong>Узкое горлышко Вайба:</strong> ' + esc(lastResult.minVibe.id + " " + lastResult.minVibe.name) + ' (' + lastResult.minVibe.score + '/10)</div>';
+    }
+    $("profileBanner").innerHTML =
+      '<div class="controls" style="margin-bottom:6px">' +
+        '<span class="pill ok">' + esc(pr.badge) + '</span>' +
+        (lastResult.preliminary ? '<span class="pill warn">Предварительный профиль (&lt;70% покрытия)</span>' : '') +
+        (lastResult.roleName ? '<span class="pill">Роль: ' + esc(lastResult.roleName) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + esc(pr.title) + '</h3>' +
+      '<p style="margin:0 0 8px">' + esc(pr.summary) + '</p>' +
+      '<p style="margin:0;font-size:13px;color:var(--muted)"><strong>Типичные риски:</strong> ' + esc(pr.risks) + '</p>' +
+      bottleneckHtml;
+
+    // Before / After delta box
+    if (prev && isRatedVal(prev.classicAvg) && isRatedVal(prev.vibeAvg) && lastResult.classicAvg !== null && lastResult.vibeAvg !== null) {
+      const dC = round1(lastResult.classicAvg - Number(prev.classicAvg));
+      const dV = round1(lastResult.vibeAvg - Number(prev.vibeAvg));
+      const fmtD = function (d) {
+        const cls = d > 0 ? "delta-pos" : d < 0 ? "delta-neg" : "";
+        return '<span class="' + cls + '">' + (d > 0 ? "+" : "") + d.toFixed(1) + '</span>';
+      };
+      const dt = prev.date ? new Date(prev.date).toLocaleDateString("ru-RU") : "прошлый замер";
+      $("compareBox").innerHTML = '<div class="notice"><strong>Сравнение «До и после»</strong> (база от ' + esc(dt) + (prev.subject ? " · " + esc(prev.subject) : "") + '): Классика ' + fmtD(dC) + ' · Вайбкодинг ' + fmtD(dV) + '</div>';
+    } else {
+      $("compareBox").innerHTML = "";
+    }
+
+    // Recommendations + Strengths / Growth
+    const recsHtml = pr.recs.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+    const strHtml = lastResult.topStrengths.length
+      ? lastResult.topStrengths.map(function (x) { return '<li><strong>' + esc(x.id + " " + x.name) + '</strong> — ' + x.score + '/10</li>'; }).join("")
+      : "<li>Оцените компетенции, чтобы выявить опоры</li>";
+    const grwHtml = lastResult.topGrowth.length
+      ? lastResult.topGrowth.map(function (x) {
+          const gapTxt = x.gap !== null ? (' (к цели: ' + (x.gap > 0 ? '+' : '') + x.gap + ')') : "";
+          return '<li><strong>' + esc(x.id + " " + x.name) + '</strong> — ' + x.score + '/10' + esc(gapTxt) + '</li>';
+        }).join("")
+      : "<li>Оцените компетенции, чтобы выявить зоны роста</li>";
+
+    $("strengthsGrowthBox").innerHTML =
+      '<div class="mini-list"><h4>Топ-3 опоры и зоны роста</h4><ul>' +
+        '<li><strong>Опоры:</strong></li>' + strHtml +
+        '<li style="margin-top:8px"><strong>Приоритеты роста:</strong></li>' + grwHtml +
+      '</ul></div>' +
+      '<div class="mini-list"><h4>Рекомендации для профиля</h4><ul>' + recsHtml + '</ul></div>';
+
+    // Heatmap / Gap bars
+    const sortedHeat = lastResult.items.slice().sort(function (a, b) {
+      if (a.score === null && b.score === null) return 0;
+      if (a.score === null) return 1;
+      if (b.score === null) return -1;
+      return b.score - a.score;
+    });
+    $("heatGrid").innerHTML = sortedHeat.map(function (it) {
+      const col = it.score === null ? "var(--muted)" : (it.score <= 3 ? "var(--danger)" : it.score <= 6 ? "var(--vibe)" : "var(--ok)");
+      const pct = it.score === null ? 0 : (it.score * 10);
+      const gapTag = it.gap !== null ? (' <small style="color:' + (it.gap >= 0 ? "var(--ok)" : "var(--danger)") + '">(' + (it.gap > 0 ? "+" : "") + it.gap + ')</small>') : "";
+      return '<div class="heat-row">' +
+        '<span class="comp-code ' + it.group + '" style="margin:0;text-align:center">' + it.id + '</span>' +
+        '<span>' + esc(it.short) + gapTag + '</span>' +
+        '<div class="heat-bar"><div class="heat-fill" style="width:' + pct + '%;background:' + col + '"></div></div>' +
+        '<strong style="text-align:right;font-family:ui-monospace,monospace;color:' + col + '">' + (it.score === null ? "нет данных" : it.score + "/10") + '</strong>' +
+      '</div>';
+    }).join("");
+  }
+
+  function saveSnapshot() {
+    if (!lastResult) updateVisuals();
+    const scoreObj = {};
+    lastResult.items.forEach(function (it) { scoreObj[it.id] = it.score; });
+    const durMs = timer ? timer.getElapsedMs() : 0;
+    const durClock = (root.PsyTimer && root.PsyTimer.formatClock) ? root.PsyTimer.formatClock(durMs) : "00:00";
+
+    const entry = {
+      date: new Date().toISOString(),
+      subject: subject.trim() || "Профиль SV-14",
+      mode: mode,
+      roleTarget: roleTarget,
+      classicAvg: lastResult.classicAvg,
+      vibeAvg: lastResult.vibeAvg,
+      powerAvg: lastResult.powerAvg,
+      bias: lastResult.bias,
+      balancePct: lastResult.balancePct,
+      coveragePct: lastResult.coveragePct,
+      ratedCount: lastResult.ratedCount,
+      unkCount: lastResult.unkCount,
+      profileId: lastResult.profile.id,
+      profileTitle: lastResult.profile.title,
+      durationClock: durClock,
+      scores: scoreObj,
+      channels: JSON.parse(JSON.stringify(channels)),
+      notes: Object.assign({}, notes),
+      planText: planText
+    };
+    const hist = readJson(HIST_KEY, []);
+    hist.unshift(entry);
+    writeJson(HIST_KEY, hist.slice(0, 30));
+    renderHistory();
+    updateVisuals();
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histBox");
+    if (!hist.length) {
+      box.innerHTML = '<p style="margin:0;color:var(--muted);font-size:13.5px">Пока нет сохранённых замеров. Нажмите «Сохранить замер», чтобы зафиксировать точку «До» или профиль кандидата.</p>';
+      return;
+    }
+    box.innerHTML = '<div class="hist-list">' + hist.slice(0, 10).map(function (h, i) {
+      const dt = h.date ? new Date(h.date).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+      const cStr = isRatedVal(h.classicAvg) ? Number(h.classicAvg).toFixed(1) : "нет данных";
+      const vStr = isRatedVal(h.vibeAvg) ? Number(h.vibeAvg).toFixed(1) : "нет данных";
+      return '<div class="hist-row">' +
+        '<span><strong>' + esc(dt) + '</strong> · ' + esc(h.subject || "SV-14") + ' · <span style="color:var(--muted)">' + esc(h.profileTitle || "") + '</span></span>' +
+        '<span>C: <strong style="color:var(--classic)">' + cStr + '</strong> · V: <strong style="color:var(--vibe)">' + vStr + '</strong> · Баланс: ' + (h.balancePct == null ? "—" : h.balancePct + "%") +
+          ' <button type="button" class="btn sm" data-load-idx="' + i + '" style="margin-left:6px">Загрузить</button></span>' +
+      '</div>';
+    }).join("") + '</div>';
+
+    box.querySelectorAll("[data-load-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-load-idx"))];
+        if (!h) return;
+        mode = h.mode === "hire" ? "hire" : "self";
+        subject = h.subject || "";
+        roleTarget = ROLE_TARGETS[h.roleTarget] !== undefined ? h.roleTarget : "none";
+        scores = h.scores ? Object.assign({}, h.scores) : {};
+        channels = h.channels ? JSON.parse(JSON.stringify(h.channels)) : {};
+        notes = h.notes ? Object.assign({}, h.notes) : {};
+        planText = h.planText || "";
+        syncControlsFromState();
+        saveDraft();
+        renderCompetencyLists();
+        updateVisuals();
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    if (!lastResult) updateVisuals();
+    const durClock = (timer && root.PsyTimer) ? root.PsyTimer.formatClock(timer.getElapsedMs()) : "00:00";
+    const biasStr = lastResult.bias === null ? "нет данных" : ((lastResult.bias > 0 ? "+" : "") + lastResult.bias.toFixed(1));
+    const notesLines = [
+      "Профиль: " + lastResult.profile.title + " (" + lastResult.profile.badge + ")",
+      lastResult.profile.summary,
+      "Рекомендации: " + lastResult.profile.recs.join(" | ")
+    ];
+    if (planText.trim()) notesLines.push("План развития / заметки: " + planText.trim());
+
+    return {
+      title: "SV-14 · Структура и Вайб: " + (subject.trim() || "Профиль разработчика"),
+      subtitle: "Режим: " + (mode === "hire" ? "4 канала" : "Самооценка") +
+        (lastResult.roleName ? " · Роль: " + lastResult.roleName : "") +
+        " · Покрытие: " + lastResult.coveragePct + "% · Время: " + durClock,
+      charts: [
+        { el: "#sv14RadarSvg", caption: "Двухполушарный радар SV-14 (Классика C1–C7 vs Вайбкодинг V1–V7)" },
+        { el: "#sv14QuadSvg", caption: "2D-квадрант позиционирования «Классика × Вайб»" }
+      ],
+      metrics: [
+        { label: "Классика (C)", value: lastResult.classicAvg === null ? "нет данных" : lastResult.classicAvg.toFixed(1) + "/10" },
+        { label: "Вайбкодинг (V)", value: lastResult.vibeAvg === null ? "нет данных" : lastResult.vibeAvg.toFixed(1) + "/10" },
+        { label: "Мощность (M)", value: lastResult.powerAvg === null ? "нет данных" : lastResult.powerAvg.toFixed(1) + "/10" },
+        { label: "Смещение (B)", value: biasStr },
+        { label: "Баланс (H)", value: lastResult.balancePct === null ? "—" : lastResult.balancePct + "%" },
+        { label: "Оценено / Остаток", value: lastResult.ratedCount + " / " + lastResult.unkCount }
+      ],
+      notes: notesLines,
+      filename: "sv14-vibecoding-vs-classic-" + new Date().toISOString().slice(0, 10)
+    };
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 300);
+  }
+
+  function syncControlsFromState() {
+    $("subjectInput").value = subject;
+    $("roleTargetSelect").value = roleTarget;
+    $("planNotes").value = planText;
+    $("modeSelfBtn").classList.toggle("active", mode === "self");
+    $("modeHireBtn").classList.toggle("active", mode === "hire");
+  }
+
+  // Wire controls
+  $("modeSelfBtn").addEventListener("click", function () {
+    mode = "self";
+    syncControlsFromState();
+    saveDraft();
+    renderCompetencyLists();
+    updateVisuals();
+  });
+  $("modeHireBtn").addEventListener("click", function () {
+    mode = "hire";
+    syncControlsFromState();
+    saveDraft();
+    renderCompetencyLists();
+    updateVisuals();
+  });
+  $("toggleKitBtn").addEventListener("click", function () {
+    const sec = $("kitSection");
+    sec.hidden = !sec.hidden;
+  });
+  $("closeKitBtn").addEventListener("click", function () {
+    $("kitSection").hidden = true;
+  });
+  $("subjectInput").addEventListener("input", function () {
+    subject = this.value;
+    saveDraft();
+  });
+  $("roleTargetSelect").addEventListener("change", function () {
+    roleTarget = this.value;
+    saveDraft();
+    updateVisuals();
+  });
+  $("planNotes").addEventListener("input", function () {
+    planText = this.value;
+    saveDraft();
+  });
+  $("comparePrevChk").addEventListener("change", updateVisuals);
+  $("expandMarkersBtn").addEventListener("click", function () {
+    allMarkersOpen = !allMarkersOpen;
+    this.textContent = allMarkersOpen ? "Свернуть маркеры" : "Раскрыть все маркеры";
+    document.querySelectorAll("details.markers").forEach(function (d) { d.open = allMarkersOpen; });
+  });
+  $("demoPresetSelect").addEventListener("change", function () {
+    const key = this.value;
+    this.value = "";
+    if (!key) return;
+    if (key === "clear") {
+      scores = {};
+      channels = {};
+      notes = {};
+    } else if (DEMO_PRESETS[key]) {
+      const p = DEMO_PRESETS[key];
+      subject = p.subject;
+      roleTarget = p.role;
+      scores = Object.assign({}, p.scores);
+      channels = {};
+    }
+    syncControlsFromState();
+    saveDraft();
+    renderCompetencyLists();
+    updateVisuals();
+  });
+
+  $("saveSnapshotBtn").addEventListener("click", saveSnapshot);
+  $("clearHistBtn").addEventListener("click", function () {
+    writeJson(HIST_KEY, []);
+    renderHistory();
+    updateVisuals();
+  });
+
+  $("exportPdfBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPdf) {
+      root.PsyExport.exportPdf(buildExportPayload());
+    }
+  });
+  $("exportPngBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPng) {
+      root.PsyExport.exportPng(buildExportPayload());
+    }
+  });
+  $("exportSvgBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportSvg) {
+      root.PsyExport.exportSvg("#sv14RadarSvg", "sv14-radar-" + new Date().toISOString().slice(0, 10) + ".svg");
+    }
+  });
+  $("exportCsvBtn").addEventListener("click", function () {
+    if (!lastResult) updateVisuals();
+    const lines = ["code,group,competency,score,target,gap,note"];
+    lastResult.items.forEach(function (it) {
+      const note = String(notes[it.id] || "").replace(/"/g, '""');
+      lines.push([
+        it.id,
+        it.group,
+        '"' + it.name.replace(/"/g, '""') + '"',
+        it.score === null ? "UNKNOWN" : it.score,
+        it.target === null ? "" : it.target,
+        it.gap === null ? "" : it.gap,
+        '"' + note + '"'
+      ].join(","));
+    });
+    downloadBlob(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" }), "sv14-vibecoding-vs-classic.csv");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    if (!lastResult) updateVisuals();
+    const payload = {
+      schema: "psy-vibecoding-classic-v1",
+      exportedAt: new Date().toISOString(),
+      subject: subject,
+      mode: mode,
+      roleTarget: roleTarget,
+      scores: scores,
+      channels: channels,
+      notes: notes,
+      planText: planText,
+      result: {
+        classicAvg: lastResult.classicAvg,
+        vibeAvg: lastResult.vibeAvg,
+        powerAvg: lastResult.powerAvg,
+        bias: lastResult.bias,
+        balancePct: lastResult.balancePct,
+        coveragePct: lastResult.coveragePct,
+        profileId: lastResult.profile.id,
+        profileTitle: lastResult.profile.title
+      }
+    };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), "sv14-vibecoding-vs-classic.json");
+  });
+  $("importJsonInput").addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.schema !== "psy-vibecoding-classic-v1") return;
+        subject = typeof parsed.subject === "string" ? parsed.subject : "";
+        mode = parsed.mode === "hire" ? "hire" : "self";
+        roleTarget = ROLE_TARGETS[parsed.roleTarget] !== undefined ? parsed.roleTarget : "none";
+        scores = (parsed.scores && typeof parsed.scores === "object") ? parsed.scores : {};
+        channels = (parsed.channels && typeof parsed.channels === "object") ? parsed.channels : {};
+        notes = (parsed.notes && typeof parsed.notes === "object") ? parsed.notes : {};
+        planText = typeof parsed.planText === "string" ? parsed.planText : "";
+        syncControlsFromState();
+        saveDraft();
+        renderCompetencyLists();
+        updateVisuals();
+      } catch (_) {}
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+
+  // React to theme changes from psy-shell.js
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () { updateVisuals(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  // Init
+  loadDraft();
+  syncControlsFromState();
+  renderCompetencyLists();
+  renderHistory();
+  updateVisuals();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

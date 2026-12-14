@@ -60,7 +60,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / RESILIENCE &amp; ADAPTABILITY</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </nav>
@@ -72,7 +72,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Как устроена методика</h2>
     <p>Устойчивость (resilience) — это не «неуязвимость» и не подавление эмоций, а способность восстанавливаться, адаптироваться и сохранять опоры в условиях неопределённости. Вы оцените 24 утверждения по 5-балльной шкале или отметите <strong>«Не применимо (Остаток)»</strong>, если пункт сейчас не относится к вашему опыту.</p>
     <div class="notice">
-      <strong>Методологическая честность (Модель ≠ Реальность):</strong> цифровая саморефлексия на основе концепций устойчивости и чувства связности; не является валидированным тестом CD-RISC®/BRS и не заменяет профессиональную психологическую или медицинскую помощь. Все расчёты локальны, данные не отправляются в сеть.
+      <strong>Методологическая честность (Методика является ориентировочной моделью, а не исчерпывающим описанием личности):</strong> цифровая саморефлексия на основе концепций устойчивости и чувства связности; не является валидированным тестом CD-RISC®/BRS и не заменяет профессиональную психологическую или медицинскую помощь. Все расчёты локальны, данные не отправляются в сеть.
     </div>
     <div id="resumeBox" class="notice" hidden>
       Найден незавершённый черновик.
@@ -97,8 +97,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
     <div class="row">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
       <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
     </div>
   </section>
@@ -337,7 +337,7 @@ function renderQuestion(){
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === undefined;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль" : "Далее";
 }
 
 function loadProtocol(){

@@ -64,7 +64,7 @@ footer a{color:var(--accent)}
 <header>
   <span>PSY-TOOLS / CONFLICT STYLES LAB · 1.0</span>
   <div class="row">
-    <a href="../">← Каталог методик</a>
+    <a href="../">Каталог методик</a>
     <a href="../../">PSY-TOOLS</a>
   </div>
 </header>
@@ -110,8 +110,8 @@ footer a{color:var(--accent)}
     </button>
   </div>
   <div class="row between">
-    <button id="prevBtn" type="button">← Назад</button>
-    <button id="nextBtn" class="primary" type="button">Далее →</button>
+    <button id="prevBtn" type="button">Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее</button>
   </div>
 </section>
 
@@ -140,7 +140,7 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h2>Вопросы для рефлексии и остаток модели</h2>
     <div class="notice">
-      <strong>Модель ≠ Реальность (Остаток):</strong> принудительный выбор пары показывает относительное предпочтение одних реакций перед другими, но не измеряет силу эмоций, неравенство власти в реальной ситуации и поведение конкретного собеседника.
+      <strong>Методика является ориентировочной моделью, а не исчерпывающим описанием личности (Остаток):</strong> принудительный выбор пары показывает относительное предпочтение одних реакций перед другими, но не измеряет силу эмоций, неравенство власти в реальной ситуации и поведение конкретного собеседника.
     </div>
     <ol class="reflect" id="reflectList"></ol>
   </div>
@@ -260,7 +260,7 @@ function renderQuestion(){
   $("optA").setAttribute("aria-pressed", String(picks[idx] === "a"));
   $("optB").setAttribute("aria-pressed", String(picks[idx] === "b"));
   $("prevBtn").disabled = idx === 0;
-  $("nextBtn").textContent = idx === PAIRS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").textContent = idx === PAIRS.length - 1 ? "Показать карту — " : "Далее";
   $("nextBtn").disabled = picks[idx] === null;
 }
 

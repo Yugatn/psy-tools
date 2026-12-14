@@ -79,6 +79,7 @@ h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:re
 <div class="grid" data-sec="thematic">
 <a href="./dependencies/" data-cat="thematic" data-key="psyToolsHabitFrequencyV1"><div class="name">Привычки и возможные зависимости</div><div class="desc">14 вариантов частоты и статуса опыта, включая право не отвечать; вопросы о контроле без диагнозов.</div></a>
 <a href="./virtues/" data-cat="thematic" data-key="wheelBalanceVirtuesV1"><div class="name">Колесо добродетелей · этика и VIA</div><div class="desc">Сократ, Платон, Аристотель, современная этика добродетелей и 24 сильные стороны VIA.</div></a>
+<a href="./skills-matrix/" data-cat="thematic" data-key="psy_skills_matrix_wheel_v1"><div class="name">Колесо баланса навыков · Матрица (0–10)</div><div class="desc">Матрица из 88 актуальных навыков в 8 кластерах + свои навыки, оценка по 10-балльной шкале, цели и экспорт в PDF/PNG.</div></a>
 <a href="./soft-skills/" data-cat="thematic" data-key="psyToolsSoftSkillsV1"><div class="name">Гибкие навыки детей · 6–16 лет</div><div class="desc">Возрастные программы на основе открытых материалов Ukids, 4 или 12 направлений и история наблюдений.</div></a>
 <a href="./fear/" data-cat="thematic" data-key="wheelFearV3Values"><div class="name">Страхи</div><div class="desc">Исследование отношений со страхами: что за ними стоит и как вернуть себе выбор.</div></a>
 <a href="./sexuality/" data-cat="thematic" data-key="wheelSexualityV3Values"><div class="name">Сексуальность</div><div class="desc">Влечение, желание, близость, взаимность, удовлетворённость и безопасность.</div></a>
@@ -108,12 +109,14 @@ h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:re
 <li><a href="./fear/">Страхи</a> — исследование отношений со страхами</li>
 <li><a href="./sexuality/">Сексуальность</a> — влечение, близость, взаимность и безопасность</li>
 <li><a href="./destructiveness/">Деструктивность</a> — наблюдение за деструктивными мыслями и импульсами</li>
+<li><a href="./skills-matrix/">Колесо баланса навыков (Матрица 0–10)</a> — выбор из 88 актуальных навыков, оценка по 10-балльной шкале и PDF</li>
 <li><a href="./soft-skills/">Гибкие навыки детей</a> — возрастные колёса от 6 до 16 лет</li>
 <li><a href="./virtues/">Колесо добродетелей</a> — пять философских и исследовательских моделей</li>
 <li><a href="./dependencies/">Частота привычек</a> — отдельные частотные и статусные ответы</li>
 </ul></section>
 <div class="note">Принцип использования: сначала фиксировать текущее состояние, затем определить желаемое направление и повторять оценку через время, чтобы видеть изменения. Все колёса поддерживают экспорт PNG и PDF. Результаты доступны в <a href="./cabinet.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">личном кабинете колёс</a> и <a href="../psychology/profile-hub.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">едином кабинете PSY-TOOLS</a>. <a href="./qa.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">Проверить публикацию всех колёс (22 страницы)</a>.</div>
 </main>
+<script src="../assets/psy-search.js?v=1"></script>
 <script>
 "use strict";
 (function(){
@@ -164,20 +167,26 @@ h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:re
   });
 
   function applyFilter(){
-    const q = (input.value || "").trim().toLowerCase();
+    const q = (input.value || "").trim();
+    const isSearching = q.length > 0;
     let shown = 0;
     cards.forEach(a => {
       const cat = a.getAttribute("data-cat");
-      const ok = (activeCat === "all" || cat === activeCat) && (!q || a.textContent.toLowerCase().includes(q));
+      const catOk = isSearching || activeCat === "all" || cat === activeCat;
+      const qOk = !isSearching || (window.PsySearch
+        ? window.PsySearch.matches(q, { title: a.textContent || "", path: a.getAttribute("href") || "" })
+        : (a.textContent || "").toLowerCase().replace(/ё/g, "е").includes(q.toLowerCase().replace(/ё/g, "е")));
+      const ok = catOk && qOk;
       a.hidden = !ok;
       if(ok) shown++;
     });
-    meta.textContent = "Показано: " + shown + " из " + cards.length + " · Заполнено локально: " + filledCount + " колёс";
+    meta.textContent = (isSearching ? ("Найдено: " + shown) : ("Показано: " + shown)) + " из " + cards.length + " · Заполнено локально: " + filledCount + " колёс";
   }
 
   chips.forEach(btn => {
     btn.addEventListener("click", () => {
       activeCat = btn.getAttribute("data-cat") || "all";
+      if(input.value) input.value = "";
       chips.forEach(c => c.setAttribute("aria-pressed", String(c === btn)));
       applyFilter();
     });

@@ -74,7 +74,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / STRESS TRIGGERS &amp; SOMATIC SIGNALS MAP</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
@@ -87,7 +87,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Как работает карта 4 каналов стресса</h2>
     <p>Перегрузка редко начинается внезапно — обычно сначала подаёт сигнал один ведущий канал: <strong>Когнитивный</strong> (руминация и потеря фокуса), <strong>Эмоциональный</strong> (вспышки раздражения или тревожный фон), <strong>Телесный</strong> (зажимы шеи/челюсти, поверхностное дыхание, спазм в животе) или <strong>Поведенческий</strong> (бегство в скролл, импульсивность, изоляция). Зная свой ведущий канал, легче заметить стресс до истощения.</p>
     <div class="notice">
-      <strong>Принцип «Остатка» (UNKNOWN ≠ ABSENT):</strong> если сигнал вам незнаком или его трудно отследить, отметьте «? Остаток». Методика предназначена для самонаблюдения, а не для медицинской диагностики; при стойких телесных симптомах важно обращаться к врачу.
+      <strong>Принцип «Остатка» (пропущенные пункты не приравниваются к нулю):</strong> если сигнал вам незнаком или его трудно отследить, отметьте «? Остаток». Методика предназначена для самонаблюдения, а не для медицинской диагностики; при стойких телесных симптомах важно обращаться к врачу.
     </div>
     <div id="resumeBox" class="notice" hidden>
       <strong>Найден черновик.</strong> Можно продолжить с последнего пункта.
@@ -113,8 +113,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices"></div>
     <div class="row" style="justify-content:space-between">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
     </div>
     <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — ответ, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация.</p>
   </section>
@@ -185,7 +185,7 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    <strong>Методическая рамка:</strong> самонаблюдение ранних каналов стрессовой реакции (когнитивного, эмоционального, соматического и поведенческого). Не является медицинской или клинической диагностикой. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+    <strong>Методическая рамка:</strong> самонаблюдение ранних каналов стрессовой реакции (когнитивного, эмоционального, соматического и поведенческого). Не является медицинской или клинической диагностикой. Принцип открытых границ модели: пропущенные пункты фиксируются отдельно и не приравниваются к нулю. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
   </footer>
 </main>
 
@@ -379,7 +379,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту — " : "Далее";
 }
 
 function polar(cx, cy, r, deg) {
@@ -416,7 +416,7 @@ function renderPieSvg(res) {
       cursor += sweep;
     });
     parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn - 2}" fill="#0d1410"/>`);
-    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.loadPct === null ? "Ост." : res.loadPct + "%"}</text>`);
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.loadPct === null ? "Без оценки" : res.loadPct + "%"}</text>`);
     parts.push(`<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#9da9bb" font-size="11" font-family="system-ui,sans-serif">НАГРУЗКА</text>`);
   }
   svg.innerHTML = parts.join("");
@@ -443,7 +443,7 @@ function renderRadarSvg(res) {
     const anc = Math.abs(tx - cx) < 16 ? "middle" : (tx > cx ? "start" : "end");
     const cxLabel = Math.max(10, Math.min(370, tx));
     parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="${sc.color}" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${esc(sc.short)}</text>`);
-    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Ост." : sc.intensity + "%"}</text>`);
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Без оценки" : sc.intensity + "%"}</text>`);
   });
   const polyPts = res.scales.map((sc, i) => polar(cx, cy, (R * (sc.intensity || 0)) / 100, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
   parts.push(`<polygon points="${polyPts}" fill="rgba(255,143,143,.22)" stroke="#ff8f8f" stroke-width="2.5" stroke-linejoin="round"/>`);
@@ -525,7 +525,7 @@ function renderHistory() {
   if (!hist.length) { root.innerHTML = `<p style="font-size:13.5px">История пока пуста.</p>`; return; }
   root.innerHTML = hist.slice(0, 10).map((h, i) => `
     <div class="hist-item">
-      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Нагрузка: ${h.loadPct === null ? "Ост." : h.loadPct + "%"} · ${esc(h.top)}</span>
+      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Нагрузка: ${h.loadPct === null ? "Без оценки" : h.loadPct + "%"} · ${esc(h.top)}</span>
       <button type="button" data-open="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>
     </div>`).join("");
   root.querySelectorAll("button[data-open]").forEach((btn) => {
@@ -563,7 +563,7 @@ function exportVisual(mode) {
     })),
     notes: [
       $("formulaBox").textContent,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
       ...planLines
     ],
     disclaimer: "PSY-TOOLS · Карта ранних сигналов стресса для самонаблюдения; не является медицинской диагностикой."

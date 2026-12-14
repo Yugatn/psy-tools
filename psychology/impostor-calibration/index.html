@@ -74,7 +74,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / IMPOSTOR PHENOMENON &amp; COMPETENCE CALIBRATION</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
@@ -87,7 +87,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Зачем калибровать самооценку компетентности</h2>
     <p>Феномен самозванца (П. Клэнс, С. Аймс) — не клиническое расстройство, а когнитивный сбой присвоения опыта: реальные результаты объясняются везением, а малейший пробел — собственной «несостоятельностью». Методика раскладывает паттерн на 4 оси: <strong>Обесценивание достижений</strong>, <strong>Страх разоблачения</strong>, <strong>Перфекционистская планка</strong> и <strong>Внешняя атрибуция успеха</strong>.</p>
     <div class="notice">
-      <strong>Принцип «Остатка» (UNKNOWN ≠ ABSENT):</strong> если утверждение не относится к вашему текущему этапу жизни или работы, выберите «? Остаток». Пункт не искажает среднее. Все записи остаются локально.
+      <strong>Принцип «Остатка» (пропущенные пункты не приравниваются к нулю):</strong> если утверждение не относится к вашему текущему этапу жизни или работы, выберите «? Остаток». Пункт не искажает среднее. Все записи остаются локально.
     </div>
     <div id="resumeBox" class="notice" hidden>
       <strong>Найден черновик.</strong> Можно продолжить с последнего вопроса.
@@ -113,8 +113,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices"></div>
     <div class="row" style="justify-content:space-between">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
     </div>
     <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — ответ, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация.</p>
   </section>
@@ -185,7 +185,7 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    <strong>Методическая рамка:</strong> самонаблюдение феномена самозванца и реалистичной калибровки компетентности (без клинических ярлыков и без искусственного «позитивного мышления»). <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+    <strong>Методическая рамка:</strong> самонаблюдение феномена самозванца и реалистичной калибровки компетентности (без клинических ярлыков и без искусственного «позитивного мышления»). Принцип открытых границ модели: пропущенные пункты фиксируются отдельно и не приравниваются к нулю. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
   </footer>
 </main>
 
@@ -393,7 +393,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль" : "Далее";
 }
 
 function polar(cx, cy, r, deg) {
@@ -430,7 +430,7 @@ function renderPieSvg(res) {
       cursor += sweep;
     });
     parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn - 2}" fill="#0d1410"/>`);
-    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.impostorPct === null ? "Ост." : res.impostorPct + "%"}</text>`);
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.impostorPct === null ? "Без оценки" : res.impostorPct + "%"}</text>`);
     parts.push(`<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#9da9bb" font-size="11" font-family="system-ui,sans-serif">ИНДЕКС</text>`);
   }
   svg.innerHTML = parts.join("");
@@ -457,7 +457,7 @@ function renderRadarSvg(res) {
     const anc = Math.abs(tx - cx) < 16 ? "middle" : (tx > cx ? "start" : "end");
     const cxLabel = Math.max(10, Math.min(370, tx));
     parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="${sc.color}" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${esc(sc.short)}</text>`);
-    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Ост." : sc.intensity + "%"}</text>`);
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Без оценки" : sc.intensity + "%"}</text>`);
   });
   const polyPts = res.scales.map((sc, i) => polar(cx, cy, (R * (sc.intensity || 0)) / 100, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
   parts.push(`<polygon points="${polyPts}" fill="rgba(124,200,248,.22)" stroke="#7cc8f8" stroke-width="2.5" stroke-linejoin="round"/>`);
@@ -539,7 +539,7 @@ function renderHistory() {
   if (!hist.length) { root.innerHTML = `<p style="font-size:13.5px">История пока пуста.</p>`; return; }
   root.innerHTML = hist.slice(0, 10).map((h, i) => `
     <div class="hist-item">
-      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Индекс: ${h.impostorPct === null ? "Ост." : h.impostorPct + "%"} · ${esc(h.top)}</span>
+      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Индекс: ${h.impostorPct === null ? "Без оценки" : h.impostorPct + "%"} · ${esc(h.top)}</span>
       <button type="button" data-open="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>
     </div>`).join("");
   root.querySelectorAll("button[data-open]").forEach((btn) => {
@@ -573,10 +573,10 @@ function exportVisual(mode) {
     })),
     notes: [
       $("formulaBox").textContent,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
       ...facts
     ],
-    disclaimer: "PSY-TOOLS · Феномен самозванца — когнитивный паттерн самооценки, а не диагноз. Reality = Model + Residual."
+    disclaimer: "PSY-TOOLS · Феномен самозванца — когнитивный паттерн самооценки, а не диагноз. Методический принцип открытых границ модели."
   };
   return mode === "pdf" ? window.PsyExport.exportPdf(cfg) : window.PsyExport.exportPng(cfg);
 }

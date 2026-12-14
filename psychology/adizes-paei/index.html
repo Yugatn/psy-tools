@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091118">
+<meta name="description" content="Управленческий код PAEI по И. Адизесу: 24 современных рабочих ситуации, точная 4-буквенная формула (P/p/-, A/a/-, E/e/-, I/i/-), круговая диаграмма в процентах, диагностика комплементарной команды и экспорт PDF/PNG/CSV/JSON.">
+<title>Управленческий код PAEI (И. Адизес) · Организационная психодиагностика · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#081018;--panel:#101d28;--panel2:#152736;--line:#274258;--text:#eef5fa;--muted:#9fb6c7;--accent:#60a5fa;--pCol:#f59e0b;--aCol:#60a5fa;--eCol:#c084fc;--iCol:#34d399;--warm:#f6be62}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#edf3f9;--line:#c4d5e5;--text:#102130;--muted:#4c6578;--accent:#2563eb;--pCol:#d97706;--aCol:#2563eb;--eCol:#7c3aed;--iCol:#059669;--warm:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(96,165,250,.11) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(192,132,252,.11) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:12px 0;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.q-item{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin:10px 0}
+.q-item .qt{font-weight:650;margin-bottom:9px;font-size:15px}
+.scale-row{display:flex;gap:6px;flex-wrap:wrap}
+.sc-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:12.8px;font-weight:600;cursor:pointer}
+.sc-btn.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sc-btn.res.sel{background:var(--warm);color:#1d1202;border-color:var(--warm)}
+.formula-hero{font-family:ui-monospace,monospace;font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:.14em;text-align:center;padding:16px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);margin:10px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px}
+.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.viz-card{padding:14px;border-radius:15px;background:var(--panel2);border:1px solid var(--line)}
+.viz-card h3{margin:0 0 8px;font-size:15px}
+.viz-card svg{width:100%;height:auto;display:block;border-radius:10px}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}body{background:#fff;color:#111;padding:0}.card,.q-item,.viz-card{border-color:#ccc;background:#fff}}
+</style>
+<script defer src="../../assets/psy-timer.js?v=1"></script>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../ocai-culture/">Культура OCAI</a>
+    <a href="../lencioni-dysfunctions/">5 пороков команды</a>
+    <a href="../gallup-q12-engagement/">Вовлечённость Q12</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Организационная психодиагностика</span>
+      <span class="pill">PAEI · Ицхак Адизес</span>
+      <span class="pill">24 вопроса · Формула + % диаграмма · PDF/PNG</span>
+    </div>
+    <h1>Управленческий код PAEI (И. Адизес)</h1>
+    <p class="lead">Диагностика баланса 4 управленческих функций — <strong>P</strong> (Производитель результатов), <strong>A</strong> (Администратор), <strong>E</strong> (Предприниматель) и <strong>I</strong> (Интегратор). Определяет точную 4-буквенную формулу, архетип стиля управления и подсказывает, какие роли нужны в комплементарную команду.</p>
+  </header>
+
+  <div class="hud no-print">
+    <span>Отвечено: <strong id="hudAns">0/24</strong></span>
+    <span>Текущий код: <strong id="hudCode">????</strong></span>
+    <span>Время: <strong id="hudClock">00:00</strong></span>
+  </div>
+
+  <section class="card" id="quizSection">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">24 рабочих утверждения (0–4 или «Остаток»)</h2>
+      <button type="button" class="btn sm no-print" id="resetBtn">Сбросить ответы</button>
+    </div>
+    <div id="questionsHost"></div>
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="finishBtn">Рассчитать управленческий код PAEI →</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultSection" hidden>
+    <h2 style="margin-top:0">Ваш управленческий код PAEI</h2>
+    <div class="formula-hero" id="formulaHero">????</div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="viz-grid">
+      <div class="viz-card">
+        <h3>Доли функций PAEI (% от 100%)</h3>
+        <div id="pieSvgHost"></div>
+      </div>
+      <div class="viz-card">
+        <h3>Выраженность 4 ролей (0–100%)</h3>
+        <div id="barsSvgHost"></div>
+      </div>
+    </div>
+
+    <div id="archetypeBox" class="card" style="background:var(--panel2);margin:12px 0"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-отчёт</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
+      <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <button type="button" class="btn" id="backToQuizBtn">Вернуться к ответам</button>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px">Сохранённые профили PAEI</h3>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_adizes_paei_v1";
+  const DRAFT_KEY = "psy_adizes_paei_draft_v1";
+
+  const ROLES = [
+    { key: "P", name: "Производитель (P)", short: "P · Результат", color: "#f59e0b", desc: "Доводит задачи до измеримого результата, закрывает сделки и решает проблемы клиентов здесь и сейчас." },
+    { key: "A", name: "Администратор (A)", short: "A · Порядок", color: "#60a5fa", desc: "Систематизирует процессы, следит за бюджетом, сроками, регламентами, качеством и снижением рисков." },
+    { key: "E", name: "Предприниматель (E)", short: "E · Стратегия", color: "#c084fc", desc: "Видит тренды, генерирует прорывные идеи, запускает изменения и не боится неопределённости." },
+    { key: "I", name: "Интегратор (I)", short: "I · Команда", color: "#34d399", desc: "Объединяет разных людей, строит доверие, снимает конфликты и создаёт культуру взаимопомощи." }
+  ];
+
+  const ITEMS = [
+    { id: 1, role: "P", text: "Мне важно видеть конкретный, измеримый результат своей работы уже к концу дня или недели." },
+    { id: 2, role: "A", text: "Перед стартом проекта я выстраиваю понятный план, чек-листы, зоны ответственности и контрольные точки." },
+    { id: 3, role: "E", text: "Я быстро замечаю новые рыночные возможности и люблю запускать смелые эксперименты." },
+    { id: 4, role: "I", text: "В споре я помогаю разным участникам услышать друг друга и прийти к общему решению." },
+    { id: 5, role: "P", text: "Если задача буксует, я предпочитаю лично включиться и быстро довести её до финала." },
+    { id: 6, role: "A", text: "Я легко замечаю нестыковки в цифрах, документах, договорённостях и бизнес-процессах." },
+    { id: 7, role: "E", text: "Меня вдохновляет работа в условиях перемен и пересмотр привычных способов ведения дел." },
+    { id: 8, role: "I", text: "Люди часто обращаются ко мне за советом или поддержкой, когда в команде растёт напряжение." },
+    { id: 9, role: "P", text: "Клиентская польза и выполнение обещаний в срок для меня важнее идеальной теории." },
+    { id: 10, role: "A", text: "Я ценю воспроизводимость: хорошо настроенный процесс должен работать стабильно без ручного героизма." },
+    { id: 11, role: "E", text: "Я мыслю на 2–5 лет вперёд и часто предлагаю идеи, которые поначалу кажутся команде слишком смелыми." },
+    { id: 12, role: "I", text: "Я забочусь о том, чтобы каждый участник команды чувствовал вклад, уважение и сопричастность." },
+    { id: 13, role: "P", text: "Долгие совещания без чёткого списка действий и ответственных меня заметно утомляют." },
+    { id: 14, role: "A", text: "Мне комфортно наводить порядок в хаотичных проектах: структурировать задачи, сроки и бюджеты." },
+    { id: 15, role: "E", text: "Рутинная работа по одному и тому же шаблону быстро снижает мой интерес и энергию." },
+    { id: 16, role: "I", text: "Я чувствую эмоциональный климат в коллективе и вовремя замечаю скрытые недомолвки." },
+    { id: 17, role: "P", text: "Я хорошо знаю предметную суть дела и ценю профессиональную компетентность выше формального статуса." },
+    { id: 18, role: "A", text: "Перед принятием важного решения я проверяю риски, ограничения и ресурсную обеспеченность." },
+    { id: 19, role: "E", text: "Мне легко связывать идеи из разных отраслей и придумывать нестандартные продуктовые ходы." },
+    { id: 20, role: "I", text: "Общий успех команды и здоровая культура для меня важнее личного первенства." },
+    { id: 21, role: "P", text: "В кризисной ситуации я первым перехожу к конкретным действиям, чтобы закрыть срочную задачу." },
+    { id: 22, role: "A", text: "Я аккуратно фиксирую договорённости и проверяю, чтобы правила соблюдались одинаково для всех." },
+    { id: 23, role: "E", text: "Я готов(а) защищать перспективную идею, даже если она нарушает привычный статус-кво." },
+    { id: 24, role: "I", text: "Я умею объединять «непохожих» специалистов так, чтобы их различия усиливали команду, а не разрушали её." }
+  ];
+
+  const SCALE_OPTS = [
+    { v: 0, l: "0 · Почти нет" },
+    { v: 1, l: "1 · Редко" },
+    { v: 2, l: "2 · Иногда" },
+    { v: 3, l: "3 · Часто" },
+    { v: 4, l: "4 · Всегда" },
+    { v: null, l: "Остаток" }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function letterFor(roleKey, pct) {
+    if (pct === null || pct === undefined) return "?";
+    if (pct >= 65) return roleKey.toUpperCase();
+    if (pct >= 35) return roleKey.toLowerCase();
+    return "-";
+  }
+
+  function classifyArchetype(code, intensities) {
+    const strong = ROLES.filter(function (r) { return intensities[r.key] !== null && intensities[r.key] >= 65; }).map(function (r) { return r.key; });
+    const weak = ROLES.filter(function (r) { return intensities[r.key] !== null && intensities[r.key] < 35; }).map(function (r) { return r.key; });
+    if (strong.length === 0) {
+      return { title: "Ровный / переходный профиль", desc: "Ни одна роль пока не выражена резко (или часть шкал в Остатке). Хорошая база для осознанного выбора ведущей управленческой специализации.", partner: "Выбирайте партнёров под конкретную стадию жизненного цикла проекта." };
+    }
+    if (strong.length >= 3) {
+      return { title: "Многопрофильный системный лидер", desc: "Вы уверенно закрываете сразу несколько управленческих функций. Главный риск — перегрузка из-за желания тянуть всё самостоятельно.", partner: weak.length ? ("Усильте команду специалистом с сильной ролью: " + weak.join(", ")) : "Делегируйте операционку, чтобы беречь стратегический ресурс." };
+    }
+    const key = strong.join("");
+    const map = {
+      P: { title: "Производитель-практик («Одинокий рейнджер» в крайности)", desc: "Высокая скорость исполнения и фокус на результате. Риск — микроменеджмент и нехватка системности.", partner: "В пару идеально подходят сильный Администратор (A) и Интегратор (I)." },
+      A: { title: "Системный администратор (риск бюрократизации)", desc: "Опора на порядок, качество, регламенты и управляемость рисков. Риск — торможение быстрых экспериментов.", partner: "В пару идеально подходят Предприниматель (E) и Производитель (P)." },
+      E: { title: "Визионер-предприниматель (риск «поджигателя»)", desc: "Генератор прорывных идей и перемен. Риск — смена приоритетов раньше завершения прошлых инициатив.", partner: "В пару критически важен сильный Администратор (A) и Производитель (P)." },
+      I: { title: "Интегратор и хранитель культуры", desc: "Мастер доверия, командной синергии и разрешения конфликтов. Риск — затягивание непопулярных решений.", partner: "В пару отлично подходят Производитель (P) и Предприниматель (E)." },
+      PA: { title: "Операционный лидер (Исполнение + Система)", desc: "Надёжно строит и исполняет процессы с предсказуемым результатом.", partner: "Для прорывного роста добавьте в команду Предпринимателя (E) и Интегратора (I)." },
+      PE: { title: "Драйвер роста и запуска (Стартап-лидер)", desc: "Быстро придумывает и сам реализует новые продукты.", partner: "На этапе масштабирования необходим сильный Администратор (A)." },
+      PI: { title: "Играющий тренер (Результат через людей)", desc: "Личным примером ведёт команду к целям и сохраняет теплоту контакта.", partner: "Усильте систему с помощью Администратора (A) и стратега (E)." },
+      AE: { title: "Архитектор изменений (Стратегия + Порядок)", desc: "Умеет переводить смелые замыслы в структурированные дорожные карты.", partner: "В пару полезен сильный Производитель (P) для ускорения вывода на рынок." },
+      AI: { title: "Хранитель устойчивой организации", desc: "Соединяет порядок процессов с уважением к людям и культуре.", partner: "Добавьте Предпринимателя (E) для обновления стратегии." },
+      EI: { title: "Вдохновляющий лидер перемен", desc: "Зажигает команду смелым видением и объединяет вокруг миссии.", partner: "Для надёжного исполнения необходим тандем Производитель (P) + Администратор (A)." }
+    };
+    return map[key] || { title: "Комбинированный управленческий профиль (" + code + ")", desc: "Сочетает сильные стороны ролей " + strong.join(" + ") + ".", partner: weak.length ? ("Комплементарная зона найма: " + weak.join(", ")) : "Поддерживайте баланс всех 4 ролей через диалог в команде." };
+  }
+
+  function computePaei(answers) {
+    const intensities = {};
+    const rawSums = {};
+    let answeredCount = 0;
+
+    ROLES.forEach(function (r) {
+      const roleItems = ITEMS.filter(function (it) { return it.role === r.key; });
+      const rated = roleItems.filter(function (it) { return answers[it.id] !== undefined && answers[it.id] !== null; });
+      answeredCount += rated.length;
+      if (!rated.length) {
+        intensities[r.key] = null;
+        rawSums[r.key] = 0;
+      } else {
+        const sum = rated.reduce(function (a, it) { return a + Number(answers[it.id]); }, 0);
+        rawSums[r.key] = sum;
+        intensities[r.key] = Math.round((sum / (rated.length * 4)) * 100);
+      }
+    });
+
+    const totalInt = ROLES.reduce(function (acc, r) { return acc + (intensities[r.key] || 0); }, 0);
+    const shares = {};
+    if (totalInt > 0) {
+      let rem = 100;
+      const ratedRoles = ROLES.filter(function (r) { return intensities[r.key] !== null; });
+      ratedRoles.forEach(function (r, idx) {
+        if (idx === ratedRoles.length - 1) {
+          shares[r.key] = Math.max(0, rem);
+        } else {
+          const p = Math.round((intensities[r.key] / totalInt) * 100);
+          shares[r.key] = p;
+          rem -= p;
+        }
+      });
+      ROLES.forEach(function (r) { if (shares[r.key] === undefined) shares[r.key] = 0; });
+    } else {
+      ROLES.forEach(function (r) { shares[r.key] = null; });
+    }
+
+    const code = ROLES.map(function (r) { return letterFor(r.key, intensities[r.key]); }).join("");
+    const archetype = classifyArchetype(code, intensities);
+
+    return {
+      answeredCount: answeredCount,
+      residualCount: ITEMS.length - answeredCount,
+      intensities: intensities,
+      shares: shares,
+      code: code,
+      archetype: archetype
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderPieSvg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fafd" : "#0b151f";
+    const text = light ? "#102130" : "#eef5fa";
+    const muted = light ? "#4c6578" : "#97b0c2";
+    const W = 420, H = 260, cx = 128, cy = 130, r = 84, ir = 46;
+    let svg = '<svg id="paeiChartSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Круговая диаграмма PAEI в процентах">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+
+    const hasShares = ROLES.some(function (ro) { return res.shares[ro.key] > 0; });
+    if (!hasShares) {
+      svg += '<text x="210" y="130" text-anchor="middle" fill="' + muted + '" font-size="13" font-family="system-ui,sans-serif">Недостаточно ответов (Остаток)</text></svg>';
+      return svg;
+    }
+
+    let startDeg = -90;
+    ROLES.forEach(function (ro) {
+      const pct = res.shares[ro.key] || 0;
+      if (pct <= 0) return;
+      const sweep = (pct / 100) * 360;
+      const endDeg = startDeg + sweep;
+      const a1 = startDeg * Math.PI / 180, a2 = endDeg * Math.PI / 180;
+      const large = sweep > 180 ? 1 : 0;
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      const ix2 = cx + ir * Math.cos(a2), iy2 = cy + ir * Math.sin(a2);
+      const ix1 = cx + ir * Math.cos(a1), iy1 = cy + ir * Math.sin(a1);
+      if (pct >= 99.5) {
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((r + ir) / 2) + '" fill="none" stroke="' + ro.color + '" stroke-width="' + (r - ir) + '"/>';
+      } else {
+        const d = "M" + x1.toFixed(1) + "," + y1.toFixed(1) + " A" + r + "," + r + " 0 " + large + ",1 " + x2.toFixed(1) + "," + y2.toFixed(1) +
+          " L" + ix2.toFixed(1) + "," + iy2.toFixed(1) + " A" + ir + "," + ir + " 0 " + large + ",0 " + ix1.toFixed(1) + "," + iy1.toFixed(1) + " Z";
+        svg += '<path d="' + d + '" fill="' + ro.color + '" stroke="' + bg + '" stroke-width="2"/>';
+      }
+      startDeg = endDeg;
+    });
+
+    svg += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="' + text + '" font-size="19" font-weight="900" font-family="ui-monospace,monospace">' + esc(res.code) + '</text>';
+
+    ROLES.forEach(function (ro, idx) {
+      const y = 66 + idx * 42;
+      const pct = res.shares[ro.key] ?? 0;
+      svg += '<rect x="236" y="' + (y - 11) + '" width="12" height="12" rx="3" fill="' + ro.color + '"/>';
+      svg += '<text x="256" y="' + y + '" fill="' + text + '" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">' + esc(ro.short) + '</text>';
+      svg += '<text x="404" y="' + y + '" text-anchor="end" fill="' + text + '" font-size="13" font-weight="800" font-family="ui-monospace,monospace">' + pct + '%</text>';
+    });
+    svg += "</svg>";
+    return svg;
+  }
+
+  function renderBarsSvg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fafd" : "#0b151f";
+    const track = light ? "#d2e0ed" : "#22394d";
+    const text = light ? "#102130" : "#eef5fa";
+    const muted = light ? "#4c6578" : "#97b0c2";
+    const W = 420, H = 220;
+    let svg = '<svg id="paeiBarsSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Выраженность 4 функций PAEI">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+    /* Threshold lines 35% and 65% */
+    const bx = 132, bw = 226;
+    svg += '<line x1="' + (bx + bw * 0.35).toFixed(1) + '" y1="18" x2="' + (bx + bw * 0.35).toFixed(1) + '" y2="195" stroke="' + track + '" stroke-dasharray="4 3"/>';
+    svg += '<line x1="' + (bx + bw * 0.65).toFixed(1) + '" y1="18" x2="' + (bx + bw * 0.65).toFixed(1) + '" y2="195" stroke="' + track + '" stroke-dasharray="4 3"/>';
+    ROLES.forEach(function (ro, idx) {
+      const y = 46 + idx * 42;
+      const val = res.intensities[ro.key];
+      svg += '<text x="14" y="' + (y + 4) + '" fill="' + text + '" font-size="12" font-weight="700" font-family="system-ui,sans-serif">' + esc(ro.short) + '</text>';
+      svg += '<rect x="' + bx + '" y="' + (y - 9) + '" width="' + bw + '" height="18" rx="5" fill="' + track + '"/>';
+      if (val !== null) {
+        svg += '<rect x="' + bx + '" y="' + (y - 9) + '" width="' + ((val / 100) * bw).toFixed(1) + '" height="18" rx="5" fill="' + ro.color + '"/>';
+      }
+      svg += '<text x="406" y="' + (y + 4) + '" text-anchor="end" fill="' + (val === null ? muted : text) + '" font-size="12" font-weight="800" font-family="ui-monospace,monospace">' + (val === null ? "нет данных" : (val + "%")) + '</text>';
+    });
+    svg += '<text x="' + (bx + bw * 0.65).toFixed(1) + '" y="210" text-anchor="middle" fill="' + muted + '" font-size="10" font-family="system-ui,sans-serif">65% (заглавная буква)</text>';
+    svg += "</svg>";
+    return svg;
+  }
+
+  root.__ADIZES_PAEI__ = {
+    HIST_KEY: HIST_KEY,
+    ROLES: ROLES,
+    ITEMS: ITEMS,
+    computePaei: computePaei,
+    renderPieSvg: renderPieSvg,
+    renderBarsSvg: renderBarsSvg
+  };
+
+  if (typeof document === "undefined") return;
+  const $ = function (id) { return document.getElementById(id); };
+  let answers = {};
+
+  function readJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
+    onTick: function (ms) { if ($("hudClock")) $("hudClock").textContent = root.PsyTimer.formatClock(ms); }
+  }) : null;
+  if (timer) timer.start();
+
+  const d = readJson(DRAFT_KEY, null);
+  if (d && d.answers) answers = d.answers;
+
+  function updateHud() {
+    const res = computePaei(answers);
+    $("hudAns").textContent = res.answeredCount + "/" + ITEMS.length;
+    $("hudCode").textContent = res.code;
+  }
+
+  function renderQuestions() {
+    $("questionsHost").innerHTML = ITEMS.map(function (it) {
+      const cur = answers[it.id];
+      return '<div class="q-item">' +
+        '<div class="qt">' + it.id + ". " + esc(it.text) + '</div>' +
+        '<div class="scale-row">' +
+          SCALE_OPTS.map(function (o) {
+            const isSel = (o.v === null && cur === null) || (o.v !== null && cur === o.v);
+            return '<button type="button" class="sc-btn' + (o.v === null ? " res" : "") + (isSel ? " sel" : "") + '" data-qid="' + it.id + '" data-val="' + (o.v === null ? "null" : o.v) + '">' + esc(o.l) + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    $("questionsHost").querySelectorAll("[data-qid]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const qid = Number(btn.getAttribute("data-qid"));
+        const raw = btn.getAttribute("data-val");
+        answers[qid] = raw === "null" ? null : Number(raw);
+        writeJson(DRAFT_KEY, { answers: answers });
+        btn.parentElement.querySelectorAll(".sc-btn").forEach(function (b) { b.classList.remove("sel"); });
+        btn.classList.add("sel");
+        updateHud();
+      });
+    });
+    updateHud();
+  }
+
+  function showResults(save) {
+    const res = computePaei(answers);
+    $("quizSection").hidden = true;
+    $("resultSection").hidden = false;
+    $("formulaHero").textContent = res.code;
+
+    $("kpiGrid").innerHTML = ROLES.map(function (ro) {
+      const iv = res.intensities[ro.key];
+      const sh = res.shares[ro.key];
+      return '<div class="kpi"><div class="label">' + esc(ro.name) + '</div><div class="val" style="color:' + ro.color + '">' + (iv === null ? "Остаток" : (iv + "% (" + sh + "% доли)")) + "</div></div>";
+    }).join("");
+
+    $("pieSvgHost").innerHTML = renderPieSvg(res);
+    $("barsSvgHost").innerHTML = renderBarsSvg(res);
+
+    $("archetypeBox").innerHTML =
+      '<h3 style="margin:0 0 6px;font-size:16px">' + esc(res.archetype.title) + '</h3>' +
+      '<p style="margin:4px 0">' + esc(res.archetype.desc) + '</p>' +
+      '<p style="margin:6px 0"><strong>Комплементарная команда:</strong> ' + esc(res.archetype.partner) + '</p>' +
+      '<p style="margin:4px 0;font-size:13px;color:var(--muted)">Отвечено: ' + res.answeredCount + '/' + ITEMS.length + ' · Остаток: ' + res.residualCount + '</p>';
+
+    if (save && res.answeredCount > 0) {
+      const hist = readJson(HIST_KEY, []);
+      hist.unshift({ ts: new Date().toISOString(), code: res.code, archetype: res.archetype.title, intensities: res.intensities, shares: res.shares, answers: Object.assign({}, answers) });
+      writeJson(HIST_KEY, hist.slice(0, 25));
+      renderHistory();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histList");
+    if (!hist.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока нет сохранённых профилей PAEI.</div>';
+      return;
+    }
+    box.innerHTML = hist.slice(0, 10).map(function (h, i) {
+      return '<div class="hist-row">' +
+        '<span><strong>' + esc(h.code) + '</strong> · ' + esc(h.archetype || "") + ' (' + new Date(h.ts).toLocaleDateString("ru-RU") + ')</span>' +
+        '<button type="button" class="btn sm" data-hidx="' + i + '">Открыть</button>' +
+      "</div>";
+    }).join("");
+    box.querySelectorAll("[data-hidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-hidx"))];
+        if (!h || !h.answers) return;
+        answers = Object.assign({}, h.answers);
+        renderQuestions();
+        showResults(false);
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    const res = computePaei(answers);
+    return {
+      title: "Управленческий код PAEI (И. Адизес): " + res.code,
+      subtitle: res.archetype.title + " · " + new Date().toLocaleDateString("ru-RU"),
+      filename: "adizes-paei-" + res.code.replace(/[^A-Za-z0-9]/g, "_"),
+      chartSelector: "#paeiChartSvg",
+      extraCharts: ["#paeiBarsSvg"],
+      metrics: ROLES.map(function (ro) {
+        return { label: ro.name, value: res.intensities[ro.key] === null ? "Остаток" : (res.intensities[ro.key] + "% (доля " + res.shares[ro.key] + "%)") };
+      }),
+      notes: [res.archetype.desc, "Комплементарная команда: " + res.archetype.partner],
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement("a"); const u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 200);
+  }
+
+  $("finishBtn").addEventListener("click", function () { if (timer) timer.stop(); showResults(true); });
+  $("backToQuizBtn").addEventListener("click", function () { $("resultSection").hidden = true; $("quizSection").hidden = false; });
+  $("resetBtn").addEventListener("click", function () { answers = {}; writeJson(DRAFT_KEY, { answers: {} }); renderQuestions(); });
+  $("clearHistBtn").addEventListener("click", function () { writeJson(HIST_KEY, []); renderHistory(); });
+  $("exportPdfBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPdf(buildExportPayload()); });
+  $("exportPngBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPng(buildExportPayload()); });
+  $("exportSvgBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportSvg("#paeiChartSvg", "adizes-paei.svg"); });
+  $("exportCsvBtn").addEventListener("click", function () {
+    const res = computePaei(answers);
+    const rows = [["Функция", "Выраженность %", "Доля %"]].concat(ROLES.map(function (r) { return [r.name, res.intensities[r.key] ?? "", res.shares[r.key] ?? ""]; }));
+    downloadBlob(new Blob(["\uFEFF" + rows.map(function (r) { return r.join(";"); }).join("\n")], { type: "text/csv;charset=utf-8" }), "adizes-paei.csv");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    downloadBlob(new Blob([JSON.stringify({ schema: "psy-adizes-paei-v1", answers: answers, summary: computePaei(answers) }, null, 2)], { type: "application/json" }), "adizes-paei.json");
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () {
+      if (!$("resultSection").hidden) {
+        const res = computePaei(answers);
+        $("pieSvgHost").innerHTML = renderPieSvg(res);
+        $("barsSvgHost").innerHTML = renderBarsSvg(res);
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  renderQuestions();
+  renderHistory();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1216">
+<meta name="description" content="Разветвлённый коучингово-психотерапевтический мини-ап «Зеркало убеждений и автопилота»: 32 вопроса «Если — То» для разобуславливания от автоматических мыслей, чужих сценариев и страха оценки, запись на бумаге, 2D-траектория сдвига и экспорт в PDF/PNG.">
+<title>Зеркало убеждений и автопилота · Если — То · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#081014;--panel:#101d24;--panel2:#152630;--line:#274252;--text:#eef5f9;--muted:#9fb6c4;--accent:#38d39f;--warm:#f6be62;--sky:#60a5fa;--violet:#c084fc;--rose:#f472b6;--amber:#fbbf24}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f7fa;--panel:#ffffff;--panel2:#edf3f7;--line:#c8d8e3;--text:#102029;--muted:#4d6575;--accent:#0d8a63;--warm:#b45309;--sky:#2563eb;--violet:#7c3aed;--rose:#db2777;--amber:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(56,211,159,.11) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(96,165,250,.11) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:940px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#052218;border-color:var(--accent)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.paper-box{display:flex;gap:13px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--warm);background:rgba(246,190,98,.08);margin:14px 0}
+.paper-icon{font-size:24px;line-height:1;flex-shrink:0}
+.paper-box p{margin:0;font-size:14.2px;color:var(--text)}
+.paper-box small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.breath-bar{margin-top:9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.breath-status{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--accent);font-weight:700}
+.ground-box{padding:12px 15px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 12px 12px 0;color:var(--muted);font-size:13.6px;margin:12px 0}
+.q-stage{margin:14px 0 10px}
+.q-layer{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.03em;margin-bottom:10px;border:1px solid var(--line)}
+.q-text{font-size:clamp(21px,3.6vw,30px);line-height:1.28;font-weight:720;margin:0 0 10px;letter-spacing:-.015em}
+.q-sub{color:var(--muted);font-size:14.8px;margin:0 0 14px}
+.reframe-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:12px 0}
+.reframe-card{padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.2px}
+.reframe-card strong{display:block;color:var(--warm);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.choices{display:grid;gap:9px;margin:14px 0}
+.choice-btn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.choice-btn:hover{border-color:var(--accent);background:rgba(56,211,159,.1);transform:translateY(-1px)}
+.choice-btn .if-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.choice-btn strong{font-size:15.5px;line-height:1.35}
+.choice-btn small{color:var(--muted);font-size:13px}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin:12px 0}
+.dir-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.dir-card:hover{border-color:var(--accent);background:rgba(56,211,159,.1)}
+.dir-card strong{font-size:14.2px}
+.dir-card small{font-size:12.5px;color:var(--muted)}
+.dir-card.visited{border-style:dashed;opacity:.85}
+.crumb-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;font-size:12.5px;color:var(--muted)}
+.crumb{padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.note-details{margin:10px 0 14px;font-size:13.5px;color:var(--muted)}
+.note-details summary{cursor:pointer;color:var(--accent);font-weight:600;user-select:none}
+.note-details textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px;min-height:72px}
+.scale-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.scale-btn{min-width:34px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.scale-btn.sel{background:var(--accent);color:#052218;border-color:var(--accent)}
+.scale-btn.res.sel{background:var(--warm);color:#1d1404;border-color:var(--warm)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px;color:var(--text)}
+.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.viz-card{padding:14px;border-radius:15px;background:var(--panel2);border:1px solid var(--line)}
+.viz-card h3{margin:0 0 8px;font-size:15px}
+.viz-card svg{width:100%;height:auto;display:block;border-radius:10px}
+.log-list{display:grid;gap:8px;margin-top:10px}
+.log-item{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.8px}
+.log-item .q{font-weight:700;margin-bottom:4px}
+.log-item .a{color:var(--accent);font-size:13.2px}
+.log-item .n{color:var(--muted);font-size:13px;margin-top:4px;font-style:italic}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.pair-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(96,165,250,.08);margin:14px 0;font-size:13.8px}
+.pair-banner a{color:var(--accent);font-weight:700;text-decoration:none}
+.pair-banner a:hover{text-decoration:underline}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{
+  .top-nav,.controls,.hud,.breath-bar,.no-print{display:none!important}
+  body{background:#fff;color:#111;padding:0}
+  .card,.viz-card,.log-item{border-color:#ccc;background:#fff}
+}
+</style>
+<script defer src="../../assets/psy-timer.js?v=1"></script>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../subject-deconditioning/">Шаг 1 · Кто Я? (роль и тело)</a>
+    <a href="../reality-coauthor/">Шаг 3 · Соавтор реальности</a>
+    <a href="../deconditioning-hub/">Центр трилогии (PDF)</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Шаг 2 · Разветвлённый коучинг «Если — То»</span>
+      <span class="pill">32 вопроса · 6 ветвей</span>
+      <span class="pill">Запись на бумаге + 2D-карта сдвига</span>
+    </div>
+    <h1>Зеркало убеждений и автопилота · Если — То</h1>
+    <p class="lead">Парная психотерапевтическая и коучинговая практика для бережного разобуславливания от автоматических мыслей, навязанных правил «должен», чужих сценариев и страха оценки. Каждый Ваш ответ выстраивает дальнейшую ветку вопросов — от наблюдения автопилота к спокойному авторству выбора и созиданию.</p>
+
+    <div class="pair-banner">
+      <span><strong>Маршрут разобуславливания:</strong> Шаг 1 отделяет субъект от имени, социальной роли и тела; Шаг 2 (эта практика) — от автоматических убеждений и реакций.</span>
+      <a href="../subject-deconditioning/">Открыть Шаг 1: «Кто Я?» →</a>
+    </div>
+  </header>
+
+  <section id="introSection" class="card">
+    <h2 style="margin-top:0">Инструкция перед началом практики</h2>
+    <div class="paper-box">
+      <div class="paper-icon" aria-hidden="true">📝</div>
+      <div>
+        <p><strong>Возьмите чистый лист бумаги и ручку перед началом.</strong> Все ответы на вопросы записывайте от руки прямо на бумаге — так мозг переключается из автоматического внутреннего монолога в ясное наблюдение.</p>
+        <small>На экране Вы выбираете вариант ответа по принципу «Если…» — он определяет всю следующую цепочку вопросов. Сами глубокие формулировки остаются на Вашем листе бумаги (при желании можно добавлять краткую пометку в спойлере для PDF-карты).</small>
+      </div>
+    </div>
+
+    <div class="ground-box">
+      <strong>Бережная рамка (Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю):</strong> это инструмент мягкого самоисследования, а не клиническая терапия и не борьба с мыслями. Убеждение не нужно «ломать» — достаточно увидеть его как модель, а не как саму реальность. Любую оценку можно оставить в поле «Остаток (Н/Д)», а направление вопросов сменить в любой момент.
+    </div>
+
+    <div style="margin:14px 0">
+      <div style="font-weight:650;font-size:14.5px;margin-bottom:4px">1. Сила хватки автопилота прямо сейчас (до практики)</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">0 — полная лёгкость и свобода выбора · 10 — автоматическая мысль или сценарий очень сильно тянет внимание · «Остаток» — трудно оценить</div>
+      <div class="scale-row" id="beforeScale" role="group" aria-label="Сила хватки до практики"></div>
+    </div>
+
+    <div style="margin:14px 0">
+      <div style="font-weight:650;font-size:14.5px;margin-bottom:4px">2. Выберите точку входа или направление исследования</div>
+      <div class="dir-grid" id="introDirections"></div>
+    </div>
+
+    <div class="controls" style="margin-top:14px">
+      <button type="button" class="btn primary" id="startRootBtn">Начать с главного вопроса: какая мысль управляет состоянием? →</button>
+      <button type="button" class="btn" id="resumeDraftBtn" hidden>Продолжить прошлый маршрут</button>
+    </div>
+  </section>
+
+  <section id="playSection" class="card" hidden>
+    <div class="hud">
+      <span>Шаг <strong id="hudStep">1</strong> · <span id="hudLayer">Точка входа</span></span>
+      <span>Пройдено узлов: <strong id="hudVisited">0</strong></span>
+      <span>Время практики: <strong id="hudClock">00:00</strong></span>
+    </div>
+
+    <div class="crumb-bar" id="crumbBar" aria-label="Пройденный путь"></div>
+
+    <div class="paper-box">
+      <div class="paper-icon" aria-hidden="true">✍️</div>
+      <div>
+        <p id="paperPrompt">Запишите на листе бумаги первый честный ответ — без цензуры, ровно теми словами, которые пришли.</p>
+        <small>Не торопитесь: дайте себе тихую паузу, выдохните, запишите 2–4 строки от руки и затем выберите ветку «Если…» ниже.</small>
+        <div class="breath-bar">
+          <button type="button" class="btn sm" id="breathBtn">Тихая пауза 45 сек (подышать и записать)</button>
+          <span class="breath-status" id="breathStatus" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-stage">
+      <span class="q-layer" id="qLayerBadge">Ветка</span>
+      <h2 class="q-text" id="qText">Вопрос</h2>
+      <p class="q-sub" id="qSub"></p>
+      <div class="reframe-strip" id="reframeStrip" hidden></div>
+    </div>
+
+    <details class="note-details" id="noteDetails">
+      <summary>Добавить короткую заметку для личного PDF (необязательно — основной ответ на бумаге)</summary>
+      <textarea id="stepNoteInput" placeholder="1–2 ключевые фразы с Вашего листа бумаги, которые хочется сохранить в итоговой карте..."></textarea>
+    </details>
+
+    <div class="choices" id="choicesBox"></div>
+
+    <div class="controls" style="margin-top:14px">
+      <button type="button" class="btn sm" id="backBtn">Назад</button>
+      <button type="button" class="btn sm" id="toggleDirBtn">Сменить направление ▾</button>
+      <button type="button" class="btn sm primary" id="finishNowBtn">Завершить и открыть карту сдвига</button>
+      <button type="button" class="btn sm" id="restartBtn">Начать заново</button>
+    </div>
+
+    <div id="switchDirPanel" class="card" style="margin-top:12px;background:var(--panel2)" hidden>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px">Выберите любое направление развития вопросов:</div>
+      <div class="dir-grid" id="switchDirGrid"></div>
+    </div>
+  </section>
+
+  <section id="summarySection" class="card" hidden>
+    <h2 style="margin-top:0">Карта разобуславливания убеждений и сдвига</h2>
+    <p class="lead" id="summaryLead">Ваш маршрут собран. Сверьте ключевые повороты с записями на листе бумаги — то, что не поместилось в формулировки, остаётся живым Остатком Вашего опыта.</p>
+
+    <div style="margin:12px 0">
+      <div style="font-weight:650;font-size:14.2px;margin-bottom:4px">Сила хватки автопилота после практики (0–10 или «Остаток»)</div>
+      <div class="scale-row" id="afterScale" role="group" aria-label="Сила хватки после практики"></div>
+    </div>
+
+    <div class="kpi-grid" id="summaryKpis"></div>
+
+    <div class="viz-grid">
+      <div class="viz-card">
+        <h3>2D-траектория: Автопилот и авторство выбора</h3>
+        <div id="trajectorySvgHost"></div>
+      </div>
+      <div class="viz-card">
+        <h3>Граф ветвления «Если — То»</h3>
+        <div id="pathSvgHost"></div>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--panel2);margin:14px 0">
+      <h3 style="margin:0 0 6px;font-size:16px">Инсайты и опора на ближайшие 24 часа</h3>
+      <div id="insightsBox" style="font-size:14.2px;color:var(--text)"></div>
+    </div>
+
+    <div class="controls no-print" style="margin:14px 0">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-карту</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG (траектория)</button>
+      <button type="button" class="btn" id="exportTxtBtn">Скачать бланк для бумаги (TXT)</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <label class="btn" style="display:inline-flex;align-items:center;gap:6px">
+        Импорт JSON
+        <input type="file" id="importJsonInput" accept="application/json" style="display:none">
+      </label>
+      <button type="button" class="btn" onclick="window.print()">Печать листа</button>
+    </div>
+
+    <div class="controls no-print">
+      <button type="button" class="btn" id="continueOtherBranchBtn">Исследовать ещё одну ветку</button>
+      <button type="button" class="btn" id="newSessionBtn">Новая сессия</button>
+      <a class="btn" href="../subject-deconditioning/" style="text-decoration:none">Шаг 1: «Кто Я?»</a>
+      <a class="btn primary" href="../reality-coauthor/" style="text-decoration:none">Шаг 3: Соавтор реальности →</a>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3 style="margin:0 0 8px;font-size:16px">Дневник шагов (для сверки с листом бумаги)</h3>
+      <div class="log-list" id="logList"></div>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px">Сохранённые сессии практики</h3>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение в браузере · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_belief_decond_v1";
+  const DRAFT_KEY = "psy_belief_decond_draft_v1";
+
+  const LAYERS = [
+    { id: "entry", name: "Точка входа", short: "Старт", color: "#38d39f", x: 18, y: 24, startNode: "b_root", desc: "Выявление мысли или правила, которое сейчас держит внимание" },
+    { id: "thoughts", name: "Мысли и «должен»", short: "Мысли", color: "#60a5fa", x: 38, y: 34, startNode: "b_thought_dictator", desc: "Отделение наблюдателя от внутреннего диктора и смена «должен» на выбор" },
+    { id: "scripts", name: "Чужие сценарии", short: "Сценарии", color: "#c084fc", x: 52, y: 54, startNode: "b_script_voice", desc: "Распознавание унаследованных правил и возвращение чужих ожиданий" },
+    { id: "impulse", name: "Импульс и пауза", short: "Пауза", color: "#f6be62", x: 64, y: 38, startNode: "b_impulse_wave", desc: "3-секундный зазор между стимулом и реакцией, опора в теле" },
+    { id: "freedom", name: "Свобода от оценки", short: "Свобода", color: "#f472b6", x: 76, y: 66, startNode: "b_fear_judge", desc: "Снятие перфекционизма, право на эксперимент и внутренняя опора" },
+    { id: "positive", name: "Авторство и мир", short: "Созидание", color: "#34d399", x: 90, y: 86, startNode: "b_pos_day", desc: "Позитивные коучинговые вопросы: свободный выбор, семья, работа и мир будущего" }
+  ];
+  const LAYER_BY_ID = {};
+  LAYERS.forEach(function (l) { LAYER_BY_ID[l.id] = l; });
+
+  const NODES = {
+    b_root: {
+      id: "b_root",
+      layer: "entry",
+      q: "Какая автоматическая мысль, правило или эмоция прямо сейчас сильнее всего тянет Ваше внимание?",
+      sub: "Не анализируйте — просто запишите на листе бумаги первую фразу, которая прозвучала внутри («я должен…», «а вдруг…», «со мной что-то не так…», «успеть всё…»).",
+      paper: "Выпишите эту фразу в верхней строке листа бумаги и обведите её тонкой рамкой — так она становится объектом наблюдения, а не Вами.",
+      reframe: [
+        { k: "Факт наблюдения", v: "Мысль, которую Вы смогли записать на лист, уже не равна Вам целиком." },
+        { k: "Принцип ветвления", v: "Выберите наиболее точное «Если…» — следующий вопрос подстроится под Ваш ответ." }
+      ],
+      choices: [
+        { ifLabel: "Если внутри давит строгое «я должен / так правильно / нельзя ошибиться»", title: "Исследовать внутреннего диктора и слово «должен»", sub: "Перейдём к отделению факта от жёсткого правила", next: "b_thought_dictator" },
+        { ifLabel: "Если кажется, что Вы живёте по чужим ожиданиям или старому сценарию", title: "Разобрать унаследованные сценарии и чьи это стандарты", sub: "Проверим, чьим голосом говорит это требование", next: "b_script_voice" },
+        { ifLabel: "Если накрывает эмоциональный импульс (тревога, спешка, злость, избегание)", title: "Войти через телесную паузу и наблюдение волны", sub: "Найдём пространство тишины между стимулом и реакцией", next: "b_impulse_wave" },
+        { ifLabel: "Если останавливает страх оценки, критики или желание выглядеть идеальным", title: "Разобусловиться от страха оценки и перфекционизма", sub: "Откроем свободу живого эксперимента", next: "b_fear_judge" },
+        { ifLabel: "Если сейчас спокойно и хочется сразу исследовать созидательный выбор", title: "Перейти в ветку авторства и позитивного мира", sub: "Спроектируем завтрашний день и вклад из ясности", next: "b_pos_day" }
+      ]
+    },
+
+    /* --- LAYER: THOUGHTS (6 nodes) --- */
+    b_thought_dictator: {
+      id: "b_thought_dictator",
+      layer: "thoughts",
+      q: "Когда внутри звучит «я должен / так нельзя» — Вы сами это произносите, или Вы тот, кто это слышит?",
+      sub: "Обратите внимание на саму геометрию переживания: есть текст мысли, и есть тот, кто этот текст замечает.",
+      paper: "Запишите на бумаге в два столбика: слева — «Что говорит голос», справа — «Кто это замечает».",
+      choices: [
+        { ifLabel: "Если я замечаю голос как будто чуть со стороны", title: "Отделить чистый факт от истории вокруг него", sub: "Проверим, что реально происходит без домыслов", next: "b_thought_fact" },
+        { ifLabel: "Если голос кажется полностью моим и очень срочным", title: "Заменить слово «должен» на «я выбираю»", sub: "Проверим телесную реакцию на смену формулировки", next: "b_thought_must" },
+        { ifLabel: "Если этот голос подозрительно похож на кого-то из прошлого", title: "Перейти к разбору унаследованных сценариев", sub: "Узнаем, кому изначально принадлежало это правило", next: "b_script_voice" }
+      ]
+    },
+    b_thought_fact: {
+      id: "b_thought_fact",
+      layer: "thoughts",
+      q: "Если разделить Вашу мысль на «проверяемый факт» и «интерпретацию», что останется в колонке фактов?",
+      sub: "Факт — это то, что зафиксировала бы видеокамера без комментариев. Всё остальное («это провал», «они подумают», «навсегда») — модель ума.",
+      paper: "Выпишите на лист отдельно 1–2 сухих факта и отдельно всё, что достроил ум.",
+      reframe: [
+        { k: "Методика является ориентировочной моделью, а не исчерпывающим описанием личности", v: "Ум всегда дорисовывает прогноз, чтобы снизить неопределённость." },
+        { k: "Остаток (Residual)", v: "То, чего мы пока не знаем, не равно катастрофе (пропущенные пункты не приравниваются к нулю)." }
+      ],
+      choices: [
+        { ifLabel: "Если в колонке фактов всё оказалось гораздо спокойнее", title: "Посмотреть, сколько раз эта мысль повторялась за год", sub: "Увидим механику привычной пластинки", next: "b_thought_repeat" },
+        { ifLabel: "Если даже после разделения тело всё ещё напряжено", title: "Перейти к 3-секундной паузе и телесному якорю", sub: "Снимем напряжение через мягкое наблюдение", next: "b_impulse_pause" },
+        { ifLabel: "Если появилось ощущение свежести и ясности", title: "Заметить тишину между мыслями", sub: "Углубим контакт со спокойным наблюдателем", next: "b_thought_space" }
+      ]
+    },
+    b_thought_must: {
+      id: "b_thought_must",
+      layer: "thoughts",
+      q: "Если переписать эту фразу без слова «должен» — через «я выбираю…» или «я пока не выбираю…» — что меняется в дыхании?",
+      sub: "Слово «должен» включает режим принуждения и скрытого сопротивления. Слово «выбираю» возвращает агентность и честность.",
+      paper: "Перепишите исходную фразу на бумаге в новом виде: «Я выбираю _____, потому что для меня ценно _____».",
+      choices: [
+        { ifLabel: "Если с новой фразой плечи опустились и стало легче", title: "Проверить, что Вы сказали бы близкому другу в этой ситуации", sub: "Включим голос доброжелательной ясности", next: "b_thought_friend" },
+        { ifLabel: "Если выяснилось, что я на самом деле НЕ хочу это выбирать", title: "Узнать, ради чьего одобрения я держу это обязательство", sub: "Перейдём к чужим сценариям и лояльности", next: "b_script_loyalty" },
+        { ifLabel: "Если возник страх, что без жёсткого «должен» я перестану действовать", title: "Исследовать страх оценки и перфекционизм", sub: "Проверим, что движет лучше: страх или живой интерес", next: "b_fear_perfect" }
+      ]
+    },
+    b_thought_repeat: {
+      id: "b_thought_repeat",
+      layer: "thoughts",
+      q: "Сколько раз за последний год эта же мысль приходила в похожей обёртке — и помогла ли она решить ситуацию?",
+      sub: "Автоматические мысли маскируются под срочную мудрость, но чаще всего просто крутят один и тот же сценарий.",
+      paper: "Поставьте на листе примерное число повторов и рядом напишите: «Дала решение» или «Забрала энергию».",
+      choices: [
+        { ifLabel: "Если мысль повторялась десятки раз, но почти не помогала", title: "Придумать для этой пластинки доброе ироничное название", sub: "А затем переключиться на голос мудрого друга", next: "b_thought_friend" },
+        { ifLabel: "Если она когда-то реально выручала меня в сложном периоде", title: "Поблагодарить старый защитный механизм и проверить его актуальность", sub: "Перейдём к обновлению сценария", next: "b_script_gift" },
+        { ifLabel: "Если хочется просто выдохнуть и отпустить эту петлю", title: "Войти в короткую тишину между мыслями", sub: "Ощутим опору вне внутреннего комментатора", next: "b_thought_space" }
+      ]
+    },
+    b_thought_friend: {
+      id: "b_thought_friend",
+      layer: "thoughts",
+      q: "Если бы близкий человек пришёл к Вам с точно такой же мыслью о себе, какие три трезвых и тёплых слова Вы бы ему сказали?",
+      sub: "К другим мы почти всегда относимся яснее и гуманнее, чем к себе — значит, эта мудрость уже есть внутри Вас.",
+      paper: "Запишите эти слова на листе бумаги и затем прочтите их, обращаясь к себе по имени (или просто как живому человеку).",
+      choices: [
+        { ifLabel: "Если эти слова отозвались теплом и облегчением", title: "Заметить пространство тишины, из которого пришла эта мудрость", sub: "Укрепим позицию ясного наблюдателя", next: "b_thought_space" },
+        { ifLabel: "Если к себе оказалось сложнее проявить ту же доброту", title: "Проверить, где прячется запрет на ошибку и страх оценки", sub: "Перейдём в ветку свободы от оценки", next: "b_fear_judge" },
+        { ifLabel: "Если сразу захотелось перенести эту теплоту в реальный шаг", title: "Перейти в ветку авторства и завтрашнего дня", sub: "Воплотим ясность в действие", next: "b_pos_day" }
+      ]
+    },
+    b_thought_space: {
+      id: "b_thought_space",
+      layer: "thoughts",
+      q: "Между окончанием одной мысли и началом следующей есть короткая пауза тишины. Кто присутствует в этой тишине?",
+      sub: "Сделайте спокойный выдох и просто посмотрите на лист бумаги 5 секунд. Мыслей может не быть — а Вы никуда не исчезли.",
+      paper: "Оставьте на листе пустую строку и под ней напишите одним словом ощущение этой паузы.",
+      choices: [
+        { ifLabel: "Если в этой тишине чувствуется простор и устойчивость", title: "Перейти к созидательному дню и позитивному миру", sub: "Посмотрим, как из этой тишины строится жизнь", next: "b_pos_day" },
+        { ifLabel: "Если ум тут же снова подбросил задачу или заботу", title: "Исследовать, какая живая потребность стоит за импульсом", sub: "Соединим ясность с телесным якорем", next: "b_impulse_need" },
+        { ifLabel: "Если хочется переписать личный кодекс правил из этой ясности", title: "Написать свой личный принцип №1 с чистого листа", sub: "Перейдём к обновлению жизненного кодекса", next: "b_script_rewrite" }
+      ]
+    },
+
+    /* --- LAYER: SCRIPTS (6 nodes) --- */
+    b_script_voice: {
+      id: "b_script_voice",
+      layer: "scripts",
+      q: "Чьей интонацией или чьей картиной мира звучит это требование, если спокойно прислушаться?",
+      sub: "Многие «личные убеждения» — это сохранённые в детстве или профессии голоса родителей, учителей, среды, соцсетей.",
+      paper: "Запишите на бумаге, откуда Вы впервые узнали это правило (семья, школа, работа, культура, прошлый опыт).",
+      choices: [
+        { ifLabel: "Если я узнаю конкретный источник из прошлого", title: "Понять, от чего это правило когда-то защищало", sub: "Отделим прошлую пользу от сегодняшней реальности", next: "b_script_gift" },
+        { ifLabel: "Если это скорее давление среды, соцсетей и сравнения", title: "Проверить иллюзию чужого взгляда и сравнения", sub: "Перейдём к разобуславливанию от страха оценки", next: "b_fear_mirror" },
+        { ifLabel: "Если источник неясен, но правило ощущается очень тяжёлым", title: "Проверить скрытую лояльность старому образу себя", sub: "Посмотрим, что мешает его обновить", next: "b_script_loyalty" }
+      ]
+    },
+    b_script_gift: {
+      id: "b_script_gift",
+      layer: "scripts",
+      q: "В какой момент прошлого это правило действительно помогло Вам выстоять — и нужно ли оно в том же виде сегодня?",
+      sub: "Старые сценарии не «враги» — это зимняя куртка, которая спасла в мороз, но летом просто мешает свободно идти.",
+      paper: "Напишите на бумаге: «Тогда это помогло мне тем, что ______. Сегодня мне больше подходит ______».",
+      choices: [
+        { ifLabel: "Если правило действительно отслужило свой срок", title: "Мысленно поблагодарить авторов сценария и вернуть чужие ожидания", sub: "Освободим место для собственного выбора", next: "b_script_return" },
+        { ifLabel: "Если в нём есть полезное зерно, но форма слишком жёсткая", title: "Переписать это правило в свой гибкий личный кодекс", sub: "Оставим ценность, уберём принуждение", next: "b_script_rewrite" },
+        { ifLabel: "Если внутри всё ещё тревожно его отпускать", title: "Мягко прожить волну тревоги через 3-секундную паузу", sub: "Поддержим тело в момент перемен", next: "b_impulse_witness" }
+      ]
+    },
+    b_script_return: {
+      id: "b_script_return",
+      layer: "scripts",
+      q: "Если с уважением вернуть другим людям их ожидания и тревоги — что останется именно Вашим?",
+      sub: "Можно любить и уважать близких, не обязавшись повторять их страхи или доказывать их правоту своей жизнью.",
+      paper: "Запишите на бумаге 2–3 живых желания или ценности, которые остаются, когда чужие ожидания сняты.",
+      choices: [
+        { ifLabel: "Если проявились ясные собственные ценности", title: "Зафиксировать правило №1 Вашего нового личного кодекса", sub: "Переведём свободу в конкретный ориентир", next: "b_script_rewrite" },
+        { ifLabel: "Если вдруг стало непривычно пусто и свободно", title: "Посмотреть, как изменится ближайший разговор с важными людьми", sub: "Ощутим новую роль без маски", next: "b_script_role_free" },
+        { ifLabel: "Если поднялся страх разочаровать кого-то", title: "Исследовать страх оценки и внутреннюю опору", sub: "Укрепим право оставаться собой", next: "b_fear_approval" }
+      ]
+    },
+    b_script_loyalty: {
+      id: "b_script_loyalty",
+      layer: "scripts",
+      q: "Не держит ли Вас старый сценарий из скрытой лояльности — опасения «предать» привычного себя или ожидания близких?",
+      sub: "Иногда мы продолжаем уставать или сомневаться не потому, что не можем иначе, а потому что «так было принято».",
+      paper: "Ответьте честно на листе: «Если я разрешу себе жить легче и яснее, кто или что якобы пострадает?»",
+      choices: [
+        { ifLabel: "Если я понял(а), что на самом деле никто не пострадает — станет только теплее", title: "Вернуть чужие ожидания с благодарностью", sub: "Откроем пространство своего выбора", next: "b_script_return" },
+        { ifLabel: "Если есть реальный человек, с которым важно проговорить границы", title: "Представить честный разговор без маски и вины", sub: "Посмотрим, как звучит зрелый диалог", next: "b_script_role_free" },
+        { ifLabel: "Если хочется увидеть, каким стал бы мир без унаследованной вины", title: "Перейти в ветку позитивных отношений и мира будущего", sub: "Расширим масштаб видения", next: "b_pos_people" }
+      ]
+    },
+    b_script_rewrite: {
+      id: "b_script_rewrite",
+      layer: "scripts",
+      q: "Если бы Вы сегодня писали свой личный кодекс жизни с чистого листа — какое правило вошло бы под №1?",
+      sub: "Сформулируйте его позитивно: не «не бояться» и не «не лениться», а как живой принцип, от которого хочется расправить плечи.",
+      paper: "Выпишите свой Принцип №1 крупными буквами в центре листа бумаги.",
+      reframe: [
+        { k: "Критерий живого принципа", v: "Он даёт ясность и энергию, а не сжимает грудь." },
+        { k: "Гибкость", v: "Личный принцип — это компас, а не новая тюрьма." }
+      ],
+      choices: [
+        { ifLabel: "Если формулировка звучит сильно и по-настоящему моей", title: "Проверить, как она проявится в ближайшем разговоре", sub: "Перенесём принцип в живые отношения", next: "b_script_role_free" },
+        { ifLabel: "Если хочется сразу применить её к завтрашнему дню", title: "Спроектировать завтрашний день из авторства выбора", sub: "Перейдём к созидательной ветке", next: "b_pos_day" },
+        { ifLabel: "Если хочется проверить, какое живое качество в Вас просит выхода", title: "Найти качество, которое раньше пряталось за «удобностью»", sub: "Откроем ресурс искренности", next: "b_fear_alive" }
+      ]
+    },
+    b_script_role_free: {
+      id: "b_script_role_free",
+      layer: "scripts",
+      q: "Как изменится Ваш ближайший разговор с важным человеком, если Вы войдёте в него без обязанности играть чужой сценарий?",
+      sub: "Когда исчезает необходимость защищаться или угадывать ожидания, появляется настоящий интерес к собеседнику.",
+      paper: "Запишите на бумаге одну простую и честную фразу, с которой мог бы начаться такой разговор.",
+      choices: [
+        { ifLabel: "Если представился более тёплый и прямой контакт", title: "Подумать, как изменились бы семьи и команды в мире ясности", sub: "Расширим вопрос на масштаб людей", next: "b_pos_people" },
+        { ifLabel: "Если всё равно мелькает волнение перед разговором", title: "Настроить 5-секундный телесный якорь перед диалогом", sub: "Возьмём простой инструмент спокойствия", next: "b_impulse_anchor" },
+        { ifLabel: "Если готов(а) закрепить это конкретным шагом за 24 часа", title: "Выбрать одно посильное действие на ближайшие сутки", sub: "Перейдём к практическому шагу", next: "b_pos_step24" }
+      ]
+    },
+
+    /* --- LAYER: IMPULSE & PAUSE (6 nodes) --- */
+    b_impulse_wave: {
+      id: "b_impulse_wave",
+      layer: "impulse",
+      q: "Когда поднимается резкий импульс (тревога, раздражение, спешка) — сколько секунд он длится, если не подкармливать его мыслями?",
+      sub: "Биохимическая волна эмоции в теле обычно проходит пик за 60–90 секунд; дольше её удерживает только мысленный повтор.",
+      paper: "Опишите на бумаге 2–3 физических признака этой волны (дыхание, челюсть, грудь, ритм рук) без оценок «хорошо/плохо».",
+      choices: [
+        { ifLabel: "Если я замечаю телесные сигналы прямо сейчас", title: "Поставить воображаемую кнопку «Пауза · 3 секунды»", sub: "Исследуем зазор между стимулом и реакцией", next: "b_impulse_pause" },
+        { ifLabel: "Если импульс быстро превращается в поток тревожных мыслей", title: "Перевести формулировку в позицию наблюдателя волны", sub: "Разделим «я в панике» и «я замечаю волну»", next: "b_impulse_witness" },
+        { ifLabel: "Если за импульсом сразу слышится строгое внутреннее правило", title: "Перейти в ветку мыслей и «должен»", sub: "Разберём скрытое убеждение под реакцией", next: "b_thought_dictator" }
+      ]
+    },
+    b_impulse_pause: {
+      id: "b_impulse_pause",
+      layer: "impulse",
+      q: "Если поставить между событием и Вашим ответом всего 3 секунды тихой паузы — что становится заметно в этом зазоре?",
+      sub: "В автопилоте стимул и реакция склеены. В паузе появляется выбор — именно там начинается свобода субъекта.",
+      paper: "Нарисуйте на листе две точки («Событие» и «Ответ») и широкое светлое пространство «ПАУЗА» между ними. Что Вы видите в этом пространстве?",
+      choices: [
+        { ifLabel: "Если в паузе становится видно, чего мне на самом деле хочется", title: "Назвать живую потребность под этой реакцией", sub: "Переведём сигнал тела на язык заботы", next: "b_impulse_need" },
+        { ifLabel: "Если пауза даёт чувство опоры и тишины", title: "Подобрать простой 5-секундный телесный якорь", sub: "Закрепим быстрый возврат в присутствие", next: "b_impulse_anchor" },
+        { ifLabel: "Если из паузы уже видно спокойное и мудрое действие", title: "Выбрать мудрый шаг вместо быстрого автопилота", sub: "Перейдём к осознанному действию", next: "b_impulse_choice" }
+      ]
+    },
+    b_impulse_need: {
+      id: "b_impulse_need",
+      layer: "impulse",
+      q: "Какая здоровая, человеческая потребность прячется под этой реакцией — безопасность, ясность, отдых, уважение или живой контакт?",
+      sub: "За любым резким автопилотом почти всегда стоит важная потребность, просто выраженная слишком грубым способом.",
+      paper: "Запишите на бумаге: «На самом деле сейчас мне важно получить/сохранить ______».",
+      choices: [
+        { ifLabel: "Если я ясно назвал(а) потребность и напряжение спало", title: "Выбрать одно мудрое действие из этой ясности", sub: "Ответим потребности бережно, без автопилота", next: "b_impulse_choice" },
+        { ifLabel: "Если это потребность в поддержке и принятии", title: "Сказать себе слова трезвого и тёплого друга", sub: "Усилим внутреннюю опору", next: "b_thought_friend" },
+        { ifLabel: "Если это потребность в свободе от давления и спешки", title: "Подумать, какими стали бы работа и проекты без суеты", sub: "Перейдём в созидательную ветку", next: "b_pos_work" }
+      ]
+    },
+    b_impulse_witness: {
+      id: "b_impulse_witness",
+      layer: "impulse",
+      q: "Попробуйте написать на бумаге: «Сейчас я замечаю волну напряжения» вместо «Я тревожусь / я злюсь». Что сдвинулось?",
+      sub: "Смена языка с отождествления («я есть эмоция») на свидетельствование («я замечаю волну») мгновенно возвращает масштаб наблюдателя.",
+      paper: "Запишите обе фразы друг под другом и подчеркните ту, в которой Вы чувствуете больше воздуха и опоры.",
+      choices: [
+        { ifLabel: "Если во второй фразе сразу появилось больше воздуха", title: "Закрепить 5-секундный телесный якорь присутствия", sub: "Чтобы легко возвращаться в это состояние днём", next: "b_impulse_anchor" },
+        { ifLabel: "Если стало интересно, какая потребность скрыта в волне", title: "Расшифровать живую потребность за сигналом", sub: "Превратим эмоцию в понятный ориентир", next: "b_impulse_need" },
+        { ifLabel: "Если захотелось исследовать тишину глубже", title: "Посмотреть, кто присутствует в паузе между мыслями", sub: "Перейдём в точку ясного наблюдателя", next: "b_thought_space" }
+      ]
+    },
+    b_impulse_anchor: {
+      id: "b_impulse_anchor",
+      layer: "impulse",
+      q: "Какой простой телесный жест (длинный выдох, опора стоп в пол, взгляд вдаль, ладонь на груди) возвращает Вас в настоящий момент за 5 секунд?",
+      sub: "Уму сложно «договориться с собой» на скорости, но тело умеет переключать нервную систему напрямую.",
+      paper: "Запишите свой личный 5-секундный якорь и прямо сейчас сделайте его один раз перед переходом дальше.",
+      choices: [
+        { ifLabel: "Если якорь сработал и тело откликнулось спокойствием", title: "Сделать из этого состояния мудрый, а не быстрый выбор", sub: "Закрепим переход от реакции к действию", next: "b_impulse_choice" },
+        { ifLabel: "Если захотелось перенести это спокойствие в завтрашнее утро", title: "Представить завтрашний день без автопилота", sub: "Перейдём в ветку авторства", next: "b_pos_day" },
+        { ifLabel: "Если хочется представить целый город людей с культурой паузы", title: "Помечтать о культуре ясности и паузы в мире", sub: "Перейдём к позитивному расширению", next: "b_pos_city" }
+      ]
+    },
+    b_impulse_choice: {
+      id: "b_impulse_choice",
+      layer: "impulse",
+      q: "Из этой спокойной паузы какое одно маленькое действие прямо сейчас будет самым мудрым — а не самым быстрым?",
+      sub: "Автопилот требует немедленной разрядки. Авторство выбирает шаг, за который Вы скажете себе «спасибо» через неделю.",
+      paper: "Запишите это одно конкретное действие на листе бумаги в коротком виде (до 10 слов).",
+      choices: [
+        { ifLabel: "Если шаг ясен и хочется закрепить его на ближайшие сутки", title: "Оформить тёплое действие на 24 часа", sub: "Зафиксируем конкретный мост в реальность", next: "b_pos_step24" },
+        { ifLabel: "Если шаг связан с творчеством или проектом, но мешает перфекционизм", title: "Разрешить себе черновик на 7 из 10", sub: "Перейдём в ветку свободы от оценки", next: "b_fear_perfect" },
+        { ifLabel: "Если хочется завершить практику короткой фразой-ориентиром", title: "Записать личную фразу-ориентир на эту неделю", sub: "Перейдём к финальному штриху", next: "b_pos_seal" }
+      ]
+    },
+
+    /* --- LAYER: FREEDOM FROM FEAR OF JUDGMENT (6 nodes) --- */
+    b_fear_judge: {
+      id: "b_fear_judge",
+      layer: "freedom",
+      q: "Если бы завтра на 24 часа полностью исчез страх чужой оценки — какой первый шаг Вы бы сделали уже до вечера?",
+      sub: "Этот вопрос снимает шум «что подумают» и сразу подсвечивает подлинное направление Вашей энергии.",
+      paper: "Запишите на листе бумаги 1–3 действия, которые сразу пришли в голову — не редактируйте их на «реалистичность».",
+      choices: [
+        { ifLabel: "Если ответ пришёл почти мгновенно и зажёг интерес", title: "Перевести этот шаг из «экзамена» в «любопытный эксперимент»", sub: "Снизим цену первого шага до комфортной", next: "b_fear_experiment" },
+        { ifLabel: "Если мысль «а что всё-таки скажут люди» сразу вернулась", title: "Проверить реальную долю чужого внимания к нашим ошибкам", sub: "Разберём эффект прожектора", next: "b_fear_mirror" },
+        { ifLabel: "Если хочется сделать идеально или не делать вообще", title: "Снять блокировку перфекционизма («черновик 7/10»)", sub: "Откроем движение вместо замирания", next: "b_fear_perfect" }
+      ]
+    },
+    b_fear_mirror: {
+      id: "b_fear_mirror",
+      layer: "freedom",
+      q: "Вспомните честно: сколько чужих неловких ошибок прошлого месяца Вы помните сегодня — и насколько каждый человек занят собственной жизнью?",
+      sub: "Эффект прожектора заставляет думать, что на нас смотрит зал. На деле почти все зрители заняты собственными переживаниями и задачами.",
+      paper: "Запишите на бумаге короткий вывод: сколько процентов страха оценки — реальность, а сколько — воображаемый прожектор.",
+      choices: [
+        { ifLabel: "Если стало смешно и легче от этого осознания", title: "Назвать ближайший шаг «любопытным экспериментом»", sub: "Запустим лёгкое действие без напряжения", next: "b_fear_experiment" },
+        { ifLabel: "Если всё-таки важна опора, не зависящая от аплодисментов", title: "Найти внутреннюю опору вместо внешнего одобрения", sub: "Построим устойчивый центр внутри", next: "b_fear_approval" },
+        { ifLabel: "Если стало ясно, что страх оценки — родом из старого сценария", title: "Увидеть, чьи стандарты я до сих пор защищаю", sub: "Перейдём к обновлению сценариев", next: "b_script_voice" }
+      ]
+    },
+    b_fear_perfect: {
+      id: "b_fear_perfect",
+      layer: "freedom",
+      q: "Если разрешить первому черновику (проекта, разговора, решения) быть живым на 7 из 10, а не «безупречным 10 из 10» — что сразу разблокируется?",
+      sub: "Перфекционизм часто маскируется под высокий стандарт, но по факту замораживает творчество и откладывает жизнь на потом.",
+      paper: "Запишите на листе, как выглядит «версия 7 из 10», которую можно сделать легко и без надрыва.",
+      reframe: [
+        { k: "Живое > Идеальное", v: "Реальный шаг на 7/10 приносит обратную связь и рост; идеальный план в голове равен нулю." },
+        { k: "Право на итерацию", v: "Качество рождается из спокойных повторов, а не из страха первой ошибки." }
+      ],
+      choices: [
+        { ifLabel: "Если версия 7/10 кажется реально выполнимой и даже приятной", title: "Перевести её в формат любопытного эксперимента", sub: "Снимем груз «всё или ничего»", next: "b_fear_experiment" },
+        { ifLabel: "Если хочется открыть живое качество, которое пряталось за контролем", title: "Вспомнить, какое живое качество пряталось за «удобностью»", sub: "Вернём себе естественность", next: "b_fear_alive" },
+        { ifLabel: "Если хочется представить работу и творчество без тревоги", title: "Перейти к позитивному видению работы и созидания", sub: "Увидим новый масштаб проектов", next: "b_pos_work" }
+      ]
+    },
+    b_fear_experiment: {
+      id: "b_fear_experiment",
+      layer: "freedom",
+      q: "Что изменится в Вашем состоянии, если назвать ближайший шаг не «экзаменом на мою ценность», а «маленьким экспериментом из любопытства»?",
+      sub: "Экзамен делит всё на «сдал / провалил». В эксперименте любой результат — это полезные данные, а Ваша ценность остаётся нетронутой.",
+      paper: "Сформулируйте на бумаге гипотезу Вашего маленького эксперимента: «Мне интересно проверить, что будет, если я ______».",
+      choices: [
+        { ifLabel: "Если в слове «эксперимент» появился азарт и лёгкость", title: "Зафиксировать конкретное действие на ближайшие 24 часа", sub: "Перенесём гипотезу в реальную жизнь", next: "b_pos_step24" },
+        { ifLabel: "Если хочется укрепить внутреннюю опору на случай любого исхода", title: "Определить, на что внутри себя я опираюсь независимо от оценок", sub: "Создадим тихий внутренний фундамент", next: "b_fear_approval" },
+        { ifLabel: "Если хочется передать эту свободу детям и следующему поколению", title: "Сформулировать фразу о праве на ошибку для каждого ребёнка", sub: "Перейдём к позитивному миру будущего", next: "b_pos_children" }
+      ]
+    },
+    b_fear_approval: {
+      id: "b_fear_approval",
+      layer: "freedom",
+      q: "Если Ваша внутренняя ценность перестанет зависеть от внешнего одобрения — на какие три качества в себе Вы можете опираться каждый день?",
+      sub: "Внешняя похвала приятна как погода, но фундаментом дома служит то, что остаётся с Вами в любой день.",
+      paper: "Выпишите на лист три своих тихих опоры (например: честность, способность учиться, доброта, чувство юмора, стойкость).",
+      choices: [
+        { ifLabel: "Если эти три опоры ощущаются тёплыми и настоящими", title: "Вспомнить живое качество, которое раньше приходилось прятать", sub: "Разрешим ему звучать свободнее", next: "b_fear_alive" },
+        { ifLabel: "Если появилось спокойное чувство авторства", title: "Перейти к проектированию завтрашнего дня из ясности", sub: "Переведём опору в ритм жизни", next: "b_pos_day" },
+        { ifLabel: "Если хочется закрепить это как личный принцип №1", title: "Записать свой личный принцип с чистого листа", sub: "Оформим ясный ориентир", next: "b_script_rewrite" }
+      ]
+    },
+    b_fear_alive: {
+      id: "b_fear_alive",
+      layer: "freedom",
+      q: "Какое живое качество в Вас (юмор, смелость, прямота, нежность, изобретательность) чаще всего пряталось за желанием «быть удобным»?",
+      sub: "Разобуславливание — это не только снятие лишнего, но и возвращение живой спонтанности.",
+      paper: "Напишите название этого качества крупно на листе и рядом — одну ситуацию этой недели, где ему можно дать немного места.",
+      choices: [
+        { ifLabel: "Если это качество вызывает улыбку и прилив энергии", title: "Подумать, какими стали бы работа и проекты с этой живостью", sub: "Перейдём в ветку созидания", next: "b_pos_work" },
+        { ifLabel: "Если захотелось бережно проявить его с близкими", title: "Представить разговор с важными людьми без чужого сценария", sub: "Перенесём искренность в отношения", next: "b_pos_people" },
+        { ifLabel: "Если готов(а) сделать один конкретный шаг за 24 часа", title: "Записать тёплое действие на ближайшие сутки", sub: "Закрепим сдвиг в практике", next: "b_pos_step24" }
+      ]
+    },
+
+    /* --- LAYER: POSITIVE CREATION & FUTURE WORLD (7 nodes) --- */
+    b_pos_day: {
+      id: "b_pos_day",
+      layer: "positive",
+      q: "Если бы Вы прожили завтрашний день не из автопилота и спешки, а из спокойного авторства выбора — каким было бы Ваше утро?",
+      sub: "Позитивные вопросы перестраивают фокус внимания: мозг начинает искать не угрозы, а возможности и смысл.",
+      paper: "Опишите на листе бумаги 3 конкретные детали своего свободного утра (ритм, состояние, первое дело).",
+      choices: [
+        { ifLabel: "Если картинка завтрашнего дня получилась светлой и реальной", title: "Расширить взгляд: как изменились бы семьи и команды в мире ясности?", sub: "Позитивный вопрос про людей и диалог", next: "b_pos_people" },
+        { ifLabel: "Если особенно откликается тема дела, творчества и работы", title: "Какими стали бы проекты и работа без тревоги и сравнения?", sub: "Позитивный вопрос про созидание", next: "b_pos_work" },
+        { ifLabel: "Если хочется сразу перейти к конкретному шагу за 24 часа", title: "Выбрать одно посильное действие на ближайшие сутки", sub: "Превратим вдохновение в практику", next: "b_pos_step24" }
+      ]
+    },
+    b_pos_people: {
+      id: "b_pos_people",
+      layer: "positive",
+      q: "Как Вы думаете: если бы миллионы людей умели отличать факт от автоматического страха, как изменились бы разговоры в семьях и командах?",
+      sub: "Представьте диалог, где никто не защищает старую маску, а оба собеседника способны сказать: «Подожди, я сейчас заметил(а) волну тревоги — давай спокойно разберёмся».",
+      paper: "Запишите на бумаге 2–3 изменения, которые Вы хотели бы видеть в общении вокруг себя — и одно, которое Вы сами можете привнести.",
+      choices: [
+        { ifLabel: "Если от этого образа становится по-настоящему тепло", title: "А какими стали бы работа, наука и творчество в таком мире?", sub: "Исследуем культуру созидания", next: "b_pos_work" },
+        { ifLabel: "Если особенно тронула мысль о воспитании и детях", title: "Какую фразу о свободе выбора Вы бы подарили каждому ребёнку?", sub: "Перейдём к вопросу о будущем поколении", next: "b_pos_children" },
+        { ifLabel: "Если хочется увидеть атмосферу целого города ясности", title: "Представить город, где культура паузы — обычная норма", sub: "Углубим образ светлого мира", next: "b_pos_city" }
+      ]
+    },
+    b_pos_work: {
+      id: "b_pos_work",
+      layer: "positive",
+      q: "Какими стали бы работа, бизнес и творчество в мире, где люди создают из интереса и пользы, а не из страха, спешки и сравнения?",
+      sub: "Когда уходит гонка за одобрением, освобождается огромное количество внимания на качество, красоту и настоящую помощь другим.",
+      paper: "Запишите на листе, что в Вашем собственном деле или проекте изменилось бы в первую очередь при таком подходе.",
+      choices: [
+        { ifLabel: "Если появилась ясная идея для своего дела или проекта", title: "Зафиксировать один конкретный шаг на ближайшие 24 часа", sub: "Переведём вдохновение в действие", next: "b_pos_step24" },
+        { ifLabel: "Если хочется подумать о том, чему стоит учить с детства", title: "Какую фразу о праве на ошибку важно слышать каждому ребёнку?", sub: "Позитивный вопрос о следующем поколении", next: "b_pos_children" },
+        { ifLabel: "Если хочется представить атмосферу города, живущего из ясности", title: "Увидеть город с культурой паузы и доброжелательности", sub: "Расширим картину мира", next: "b_pos_city" }
+      ]
+    },
+    b_pos_children: {
+      id: "b_pos_children",
+      layer: "positive",
+      q: "Какую одну фразу о свободе выбора, ценности и праве на ошибку Вы бы хотели, чтобы слышал каждый ребёнок с детства?",
+      sub: "Часто именно эта фраза — та самая поддержка, которой когда-то не хватило нам самим, и которую мы теперь можем давать и себе, и миру.",
+      paper: "Запишите эту фразу на листе бумаги в кавычках — как послание будущему (и себе сегодняшнему).",
+      choices: [
+        { ifLabel: "Если фраза получилась глубокой и трогательной", title: "Представить город, выросший на таких принципах", sub: "Перейдём к образу общества ясности", next: "b_pos_city" },
+        { ifLabel: "Если хочется сразу воплотить её в простом шаге", title: "Выбрать одно тёплое действие на ближайшие 24 часа", sub: "Сделаем эту идею видимой в жизни", next: "b_pos_step24" },
+        { ifLabel: "Если хочется оставить её как главный ориентир недели", title: "Записать итоговую фразу-ориентир внизу листа", sub: "Перейдём к завершению маршрута", next: "b_pos_seal" }
+      ]
+    },
+    b_pos_city: {
+      id: "b_pos_city",
+      layer: "positive",
+      q: "Если представить город, где культура 3-секундной паузы, честности и доброжелательности — обычная норма, что Вы замечаете в глазах людей и атмосфере?",
+      sub: "Меньше спешки и защитных масок, больше живого присутствия, юмора и взаимного доверия.",
+      paper: "Запишите 3 слова, описывающие атмосферу этого города, — и отметьте, какое из них Вы можете принести в свой день уже сегодня.",
+      choices: [
+        { ifLabel: "Если это ощущение вдохновляет и заземляет одновременно", title: "Выбрать один посильный шаг на ближайшие 24 часа", sub: "Перенесём кусочек этого мира в свой день", next: "b_pos_step24" },
+        { ifLabel: "Если готов(а) красиво подвести итог практики", title: "Записать финальную фразу-ориентир недели", sub: "Завершим сессию с ясным фокусом", next: "b_pos_seal" }
+      ]
+    },
+    b_pos_step24: {
+      id: "b_pos_step24",
+      layer: "positive",
+      q: "Какое одно конкретное, тёплое и посильное действие в ближайшие 24 часа закрепит Ваш переход от автопилота к авторству выбора?",
+      sub: "Пусть шаг будет небольшим, но настоящим — таким, который точно случится без борьбы с собой (5–15 минут достаточно).",
+      paper: "Запишите на бумаге: «В ближайшие 24 часа я свободно выбираю сделать ______, и это займёт ______ минут».",
+      choices: [
+        { ifLabel: "Если действие записано и ощущается лёгким и ясным", title: "Завершить практику короткой фразой-ориентиром недели", sub: "Поставим тёплую точку и откроем карту сдвига", next: "b_pos_seal" },
+        { ifLabel: "Если хочется заодно исследовать ещё одну ветку до завершения", title: "Вернуться к выбору любой другой ветки вопросов", sub: "Продолжим исследование с нового ракурса", next: "b_root" }
+      ]
+    },
+    b_pos_seal: {
+      id: "b_pos_seal",
+      layer: "positive",
+      q: "Внизу Вашего листа бумаги запишите одну короткую фразу-ориентир на эту неделю — слова, к которым приятно вернуться в любой суетливый день.",
+      sub: "Например: «Пауза важнее спешки», «Факт проще страха», «Я выбираю, а не обязан(а)», «Живое ценнее идеального».",
+      paper: "Напишите эту фразу внизу листа, поставьте сегодняшнюю дату и спокойно выдохните — Ваша рукописная карта готова.",
+      choices: [
+        { ifLabel: "Если фраза записана и практика ощущается завершённой", title: "Открыть итоговую 2D-карту сдвига и экспорт в PDF/PNG", sub: "Зафиксируем маршрут и оценим сдвиг хватки автопилота", next: "__SUMMARY__" },
+        { ifLabel: "Если хочется исследовать ещё одну ветку (мысли, сценарии, пауза или свобода)", title: "Вернуться в точку входа и пройти дополнительную ветвь", sub: "Ваш пройденный путь сохранится в общей карте", next: "b_root" }
+      ]
+    }
+  };
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function summarizePath(trail, beforeGrip, afterGrip) {
+    const steps = Array.isArray(trail) ? trail : [];
+    const layerCounts = {};
+    LAYERS.forEach(function (l) { layerCounts[l.id] = 0; });
+    const uniqueNodes = {};
+    steps.forEach(function (st) {
+      if (st && st.layer && layerCounts[st.layer] !== undefined) layerCounts[st.layer] += 1;
+      if (st && st.nodeId) uniqueNodes[st.nodeId] = true;
+    });
+
+    const visitedLayers = LAYERS.filter(function (l) { return layerCounts[l.id] > 0; }).map(function (l) { return l.id; });
+    const coreLayers = LAYERS.filter(function (l) { return l.id !== "entry"; });
+    const visitedCore = coreLayers.filter(function (l) { return layerCounts[l.id] > 0; }).map(function (l) { return l.id; });
+    const unexploredLayers = coreLayers.filter(function (l) { return layerCounts[l.id] === 0; }).map(function (l) { return l.id; });
+
+    const beforeNum = beforeGrip === null || beforeGrip === undefined ? null : Number(beforeGrip);
+    const afterNum = afterGrip === null || afterGrip === undefined ? null : Number(afterGrip);
+    const gripShift = (beforeNum !== null && afterNum !== null && isFinite(beforeNum) && isFinite(afterNum))
+      ? (beforeNum - afterNum)
+      : null;
+
+    let dominantLayer = "entry";
+    let maxCount = 0;
+    coreLayers.forEach(function (l) {
+      if (layerCounts[l.id] > maxCount) {
+        maxCount = layerCounts[l.id];
+        dominantLayer = l.id;
+      }
+    });
+
+    const coveragePct = Math.round((visitedCore.length / coreLayers.length) * 100);
+    const positiveReached = layerCounts.positive > 0;
+    const avgAuthX = steps.length
+      ? Math.round(steps.reduce(function (acc, st) { return acc + ((LAYER_BY_ID[st.layer] && LAYER_BY_ID[st.layer].x) || 20); }, 0) / steps.length)
+      : null;
+
+    return {
+      totalSteps: steps.length,
+      uniqueNodesCount: Object.keys(uniqueNodes).length,
+      layerCounts: layerCounts,
+      visitedLayers: visitedLayers,
+      visitedCore: visitedCore,
+      unexploredLayers: unexploredLayers,
+      dominantLayer: dominantLayer,
+      dominantName: (LAYER_BY_ID[dominantLayer] && LAYER_BY_ID[dominantLayer].name) || "Точка входа",
+      coveragePct: coveragePct,
+      positiveReached: positiveReached,
+      beforeGrip: beforeNum,
+      afterGrip: afterNum,
+      gripShift: gripShift,
+      avgAuthX: avgAuthX
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" && (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderTrajectorySvg(trail, summary) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfd" : "#0b151b";
+    const grid = light ? "#d3e2ec" : "#243d4c";
+    const text = light ? "#102029" : "#eaf4f8";
+    const muted = light ? "#4f6878" : "#96b0bf";
+    const W = 440, H = 310;
+    const padL = 44, padR = 22, padT = 26, padB = 42;
+    const pw = W - padL - padR;
+    const ph = H - padT - padB;
+
+    function sx(pct) { return padL + (Math.max(0, Math.min(100, pct)) / 100) * pw; }
+    function sy(pct) { return padT + ph - (Math.max(0, Math.min(100, pct)) / 100) * ph; }
+
+    const steps = Array.isArray(trail) ? trail : [];
+    const pts = steps.map(function (st, idx) {
+      const l = LAYER_BY_ID[st.layer] || LAYER_BY_ID.entry;
+      const jitterX = Math.min(8, (idx % 3) * 3 - 2);
+      const jitterY = Math.min(8, ((idx * 5) % 3) * 3 - 2);
+      return {
+        x: sx(Math.max(6, Math.min(96, l.x + jitterX))),
+        y: sy(Math.max(8, Math.min(94, l.y + jitterY))),
+        color: l.color,
+        label: String(idx + 1),
+        short: l.short
+      };
+    });
+
+    let svg = '<svg id="beliefTrajectorySvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2D-траектория: Автопилот и Авторство выбора">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+
+    /* Quadrant subtle zones */
+    const mx = sx(50), my = sy(50);
+    svg += '<rect x="' + padL + '" y="' + padT + '" width="' + (mx - padL) + '" height="' + (my - padT) + '" fill="' + (light ? "rgba(192,132,252,0.06)" : "rgba(192,132,252,0.07)") + '"/>';
+    svg += '<rect x="' + mx + '" y="' + padT + '" width="' + (padL + pw - mx) + '" height="' + (my - padT) + '" fill="' + (light ? "rgba(52,211,153,0.09)" : "rgba(52,211,153,0.09)") + '"/>';
+    svg += '<rect x="' + padL + '" y="' + my + '" width="' + (mx - padL) + '" height="' + (padT + ph - my) + '" fill="' + (light ? "rgba(96,165,250,0.05)" : "rgba(96,165,250,0.06)") + '"/>';
+    svg += '<rect x="' + mx + '" y="' + my + '" width="' + (padL + pw - mx) + '" height="' + (padT + ph - my) + '" fill="' + (light ? "rgba(246,190,98,0.06)" : "rgba(246,190,98,0.07)") + '"/>';
+
+    /* Grid & crosshair */
+    svg += '<rect x="' + padL + '" y="' + padT + '" width="' + pw + '" height="' + ph + '" fill="none" stroke="' + grid + '" stroke-width="1.2"/>';
+    svg += '<line x1="' + mx + '" y1="' + padT + '" x2="' + mx + '" y2="' + (padT + ph) + '" stroke="' + grid + '" stroke-dasharray="4 4"/>';
+    svg += '<line x1="' + padL + '" y1="' + my + '" x2="' + (padL + pw) + '" y2="' + my + '" stroke="' + grid + '" stroke-dasharray="4 4"/>';
+
+    /* Quadrant labels */
+    svg += '<text x="' + (padL + 8) + '" y="' + (padT + ph - 8) + '" fill="' + muted + '" font-size="10.5" font-family="system-ui,sans-serif">Узел автопилота</text>';
+    svg += '<text x="' + (padL + 8) + '" y="' + (padT + 15) + '" fill="' + muted + '" font-size="10.5" font-family="system-ui,sans-serif">Разбор сценариев</text>';
+    svg += '<text x="' + (padL + pw - 8) + '" y="' + (padT + ph - 8) + '" text-anchor="end" fill="' + muted + '" font-size="10.5" font-family="system-ui,sans-serif">Пауза и телесная опора</text>';
+    svg += '<text x="' + (padL + pw - 8) + '" y="' + (padT + 15) + '" text-anchor="end" fill="' + (light ? "#0d8a63" : "#38d39f") + '" font-weight="700" font-size="10.5" font-family="system-ui,sans-serif">Авторство и созидание</text>';
+
+    /* Axis labels */
+    svg += '<text x="' + (padL + pw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + text + '" font-size="11.5" font-weight="600" font-family="system-ui,sans-serif">Автопилот — Пауза и авторство выбора</text>';
+    svg += '<text x="15" y="' + (padT + ph / 2) + '" text-anchor="middle" transform="rotate(-90 15 ' + (padT + ph / 2) + ')" fill="' + text + '" font-size="11" font-weight="600" font-family="system-ui,sans-serif">Личное — Отношения и мир</text>';
+
+    if (pts.length > 1) {
+      const pathD = pts.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+      svg += '<path d="' + pathD + '" fill="none" stroke="' + (light ? "#0d8a63" : "#38d39f") + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>';
+    }
+
+    pts.forEach(function (p, idx) {
+      const isLast = idx === pts.length - 1;
+      const r = isLast ? 11 : 8.5;
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" fill="' + p.color + '" stroke="' + bg + '" stroke-width="2"/>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 3.5).toFixed(1) + '" text-anchor="middle" fill="#061418" font-size="9.5" font-weight="800" font-family="system-ui,sans-serif">' + esc(p.label) + '</text>';
+    });
+
+    if (!pts.length) {
+      svg += '<text x="' + (padL + pw / 2) + '" y="' + (padT + ph / 2) + '" text-anchor="middle" fill="' + muted + '" font-size="13" font-family="system-ui,sans-serif">Пройдите хотя бы 1 шаг, чтобы увидеть траекторию</text>';
+    } else if (summary && summary.gripShift !== null) {
+      const shiftTxt = summary.gripShift > 0 ? ("Сдвиг хватки: −" + summary.gripShift) : (summary.gripShift === 0 ? "Хватка: без изменений" : ("Сдвиг хватки: +" + Math.abs(summary.gripShift)));
+      svg += '<text x="' + (padL + pw / 2) + '" y="16" text-anchor="middle" fill="' + text + '" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">' + esc(shiftTxt) + ' · Охват ветвей: ' + summary.coveragePct + '%</text>';
+    }
+
+    svg += "</svg>";
+    return svg;
+  }
+
+  function renderPathSvg(trail) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfd" : "#0b151b";
+    const lineCol = light ? "#b9cedc" : "#2c4a5c";
+    const text = light ? "#102029" : "#eaf4f8";
+    const muted = light ? "#4f6878" : "#96b0bf";
+    const steps = (Array.isArray(trail) ? trail : []).slice(0, 12);
+    const W = 440;
+    const rowH = 44;
+    const H = Math.max(150, 26 + steps.length * rowH + 14);
+
+    let svg = '<svg id="beliefPathSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Граф ветвления маршрута Если — То">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="' + bg + '"/>';
+
+    if (!steps.length) {
+      svg += '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" fill="' + muted + '" font-size="13" font-family="system-ui,sans-serif">Маршрут пока пуст</text></svg>';
+      return svg;
+    }
+
+    steps.forEach(function (st, idx) {
+      const y = 26 + idx * rowH;
+      const l = LAYER_BY_ID[st.layer] || LAYER_BY_ID.entry;
+      if (idx > 0) {
+        svg += '<line x1="28" y1="' + (y - rowH + 13) + '" x2="28" y2="' + (y - 13) + '" stroke="' + lineCol + '" stroke-width="2"/>';
+      }
+      svg += '<circle cx="28" cy="' + y + '" r="11" fill="' + l.color + '"/>';
+      svg += '<text x="28" y="' + (y + 3.5) + '" text-anchor="middle" fill="#061418" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">' + (idx + 1) + '</text>';
+      const qShort = String(st.q || "").length > 52 ? String(st.q).slice(0, 51) + "…" : String(st.q || "");
+      const cShort = String(st.ifLabel || st.choiceTitle || "").length > 58 ? String(st.ifLabel || st.choiceTitle || "").slice(0, 57) + "…" : String(st.ifLabel || st.choiceTitle || "");
+      svg += '<text x="48" y="' + (y - 2) + '" fill="' + text + '" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">' + esc(qShort) + '</text>';
+      svg += '<text x="48" y="' + (y + 13) + '" fill="' + muted + '" font-size="10.3" font-family="system-ui,sans-serif">' + esc(l.short + " · " + cShort) + '</text>';
+    });
+    svg += "</svg>";
+    return svg;
+  }
+
+  function buildPaperTxt(trail, summary, durClock) {
+    const lines = [
+      "ЗЕРКАЛО УБЕЖДЕНИЙ И АВТОПИЛОТА · БЛАНК ДЛЯ ЗАПИСЕЙ НА БУМАГЕ (YUGATNEO / PSY-TOOLS)",
+      "====================================================================================",
+      "Дата: " + new Date().toLocaleString("ru-RU"),
+      "Время практики: " + (durClock || "00:00"),
+      "Пройдено шагов: " + summary.totalSteps + " · Охват ветвей: " + summary.coveragePct + "%",
+      "Хватка автопилота: до = " + (summary.beforeGrip === null ? "Остаток (Н/Д)" : summary.beforeGrip + "/10") +
+        ", после = " + (summary.afterGrip === null ? "Остаток (Н/Д)" : summary.afterGrip + "/10") +
+        (summary.gripShift !== null ? (" (сдвиг: " + (summary.gripShift > 0 ? "−" + summary.gripShift : (summary.gripShift < 0 ? "+" + Math.abs(summary.gripShift) : "0")) + ")") : ""),
+      "",
+      "ИНСТРУКЦИЯ: Продолжайте дописывать ответы от руки рядом с каждым вопросом.",
+      "Принцип: Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю).",
+      ""
+    ];
+    (trail || []).forEach(function (st, idx) {
+      const l = LAYER_BY_ID[st.layer] || LAYER_BY_ID.entry;
+      lines.push((idx + 1) + ". [" + l.name + "] " + st.q);
+      lines.push("   Выбор «Если — То»: " + (st.ifLabel || st.choiceTitle));
+      if (st.note) lines.push("   Краткая заметка: " + st.note);
+      lines.push("   Ответ на бумаге: ______________________________________________________________");
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  root.__BELIEF_DECOND__ = {
+    HIST_KEY: HIST_KEY,
+    DRAFT_KEY: DRAFT_KEY,
+    LAYERS: LAYERS,
+    NODES: NODES,
+    summarizePath: summarizePath,
+    renderTrajectorySvg: renderTrajectorySvg,
+    renderPathSvg: renderPathSvg,
+    buildPaperTxt: buildPaperTxt
+  };
+
+  if (typeof document === "undefined") return;
+
+  const $ = function (id) { return document.getElementById(id); };
+  let trail = [];
+  let currentNodeId = "b_root";
+  let beforeGrip = null;
+  let afterGrip = null;
+  let sessionSaved = false;
+  let breathInterval = null;
+
+  function readJson(key, fb) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (_) { return fb; }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+  }
+
+  const timer = (root.PsyTimer && root.PsyTimer.create)
+    ? root.PsyTimer.create({
+        onTick: function (ms) {
+          if ($("hudClock")) $("hudClock").textContent = root.PsyTimer.formatClock(ms);
+        }
+      })
+    : null;
+
+  function showSection(name) {
+    $("introSection").hidden = name !== "intro";
+    $("playSection").hidden = name !== "play";
+    $("summarySection").hidden = name !== "summary";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function stopBreathing() {
+    if (breathInterval) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+    }
+    if ($("breathStatus")) $("breathStatus").textContent = "";
+    if ($("breathBtn")) $("breathBtn").textContent = "Тихая пауза 45 сек (подышать и записать)";
+  }
+
+  function startBreathing() {
+    if (breathInterval) {
+      stopBreathing();
+      return;
+    }
+    let left = 45;
+    $("breathBtn").textContent = "Остановить паузу";
+    function tick() {
+      if (left <= 0) {
+        stopBreathing();
+        $("breathStatus").textContent = "Пауза завершена · можно выбрать ветку «Если…»";
+        return;
+      }
+      const cycle = (45 - left) % 12;
+      const phase = cycle < 4 ? "Вдох 4с" : (cycle < 6 ? "Пауза 2с" : "Выдох 6с");
+      $("breathStatus").textContent = phase + " · осталось " + left + " с";
+      left -= 1;
+    }
+    tick();
+    breathInterval = setInterval(tick, 1000);
+  }
+
+  function renderScale(hostId, currentVal, onPick) {
+    const host = $(hostId);
+    if (!host) return;
+    let html = "";
+    for (let v = 0; v <= 10; v++) {
+      html += '<button type="button" class="scale-btn' + (currentVal === v ? " sel" : "") + '" data-val="' + v + '">' + v + "</button>";
+    }
+    html += '<button type="button" class="scale-btn res' + (currentVal === null ? " sel" : "") + '" data-val="null">Остаток (Н/Д)</button>';
+    host.innerHTML = html;
+    host.querySelectorAll("[data-val]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const raw = btn.getAttribute("data-val");
+        onPick(raw === "null" ? null : Number(raw));
+      });
+    });
+  }
+
+  function renderDirectionCards(hostId, onSelect) {
+    const host = $(hostId);
+    if (!host) return;
+    const visitedSet = {};
+    trail.forEach(function (st) { visitedSet[st.layer] = true; });
+    host.innerHTML = LAYERS.filter(function (l) { return l.id !== "entry"; }).map(function (l) {
+      const done = !!visitedSet[l.id];
+      return '<button type="button" class="dir-card' + (done ? " visited" : "") + '" data-start="' + esc(l.startNode) + '">' +
+        '<strong style="color:' + esc(l.color) + '">' + esc(l.name) + (done ? " ✓" : "") + '</strong>' +
+        '<small>' + esc(l.desc) + '</small>' +
+      "</button>";
+    }).join("");
+    host.querySelectorAll("[data-start]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        onSelect(btn.getAttribute("data-start"));
+      });
+    });
+  }
+
+  function saveDraft() {
+    writeJson(DRAFT_KEY, {
+      updatedAt: new Date().toISOString(),
+      currentNodeId: currentNodeId,
+      beforeGrip: beforeGrip,
+      afterGrip: afterGrip,
+      trail: trail
+    });
+  }
+
+  function renderCurrentNode() {
+    stopBreathing();
+    const node = NODES[currentNodeId] || NODES.b_root;
+    const layer = LAYER_BY_ID[node.layer] || LAYER_BY_ID.entry;
+
+    $("hudStep").textContent = String(trail.length + 1);
+    $("hudLayer").textContent = layer.name;
+    $("hudVisited").textContent = String(trail.length);
+
+    $("qLayerBadge").textContent = layer.name;
+    $("qLayerBadge").style.color = layer.color;
+    $("qLayerBadge").style.borderColor = layer.color;
+
+    $("qText").textContent = node.q;
+    $("qSub").textContent = node.sub || "";
+    $("paperPrompt").textContent = node.paper || "Запишите ответ от руки на листе бумаги.";
+
+    if (Array.isArray(node.reframe) && node.reframe.length) {
+      $("reframeStrip").hidden = false;
+      $("reframeStrip").innerHTML = node.reframe.map(function (r) {
+        return '<div class="reframe-card"><strong>' + esc(r.k) + '</strong>' + esc(r.v) + '</div>';
+      }).join("");
+    } else {
+      $("reframeStrip").hidden = true;
+      $("reframeStrip").innerHTML = "";
+    }
+
+    $("stepNoteInput").value = "";
+    $("noteDetails").open = false;
+
+    const crumbs = trail.slice(-5).map(function (st, idx) {
+      const l = LAYER_BY_ID[st.layer] || LAYER_BY_ID.entry;
+      return '<span class="crumb">' + (trail.length - Math.min(5, trail.length) + idx + 1) + ". " + esc(l.short) + "</span>";
+    });
+    $("crumbBar").innerHTML = crumbs.length ? ('<span>Путь:</span> ' + crumbs.join(" — ")) : '<span>Начало маршрута · первый шаг</span>';
+
+    $("choicesBox").innerHTML = node.choices.map(function (ch, idx) {
+      return '<button type="button" class="choice-btn" data-cidx="' + idx + '">' +
+        '<span class="if-tag">' + esc(ch.ifLabel) + '</span>' +
+        '<strong>' + esc(ch.title) + '</strong>' +
+        '<small>' + esc(ch.sub || "") + '</small>' +
+      "</button>";
+    }).join("");
+
+    $("choicesBox").querySelectorAll("[data-cidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const ch = node.choices[Number(btn.getAttribute("data-cidx"))];
+        if (!ch) return;
+        const note = $("stepNoteInput").value.trim();
+        trail.push({
+          nodeId: node.id,
+          layer: node.layer,
+          q: node.q,
+          ifLabel: ch.ifLabel,
+          choiceTitle: ch.title,
+          note: note,
+          ts: new Date().toISOString()
+        });
+        if (ch.next === "__SUMMARY__") {
+          openSummary(false);
+        } else {
+          currentNodeId = NODES[ch.next] ? ch.next : "b_pos_seal";
+          saveDraft();
+          renderCurrentNode();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    $("backBtn").disabled = trail.length === 0;
+    renderDirectionCards("switchDirGrid", function (startNode) {
+      currentNodeId = startNode;
+      $("switchDirPanel").hidden = true;
+      saveDraft();
+      renderCurrentNode();
+    });
+  }
+
+  function startSession(startNode) {
+    trail = [];
+    currentNodeId = NODES[startNode] ? startNode : "b_root";
+    sessionSaved = false;
+    if (timer) {
+      timer.reset();
+      timer.start();
+    }
+    saveDraft();
+    showSection("play");
+    renderCurrentNode();
+  }
+
+  function saveHistoryOnce(sum) {
+    if (sessionSaved || !trail.length) return;
+    const durMs = timer ? timer.getElapsedMs() : 0;
+    const hist = readJson(HIST_KEY, []);
+    hist.unshift({
+      ts: new Date().toISOString(),
+      durationMs: durMs,
+      totalSteps: sum.totalSteps,
+      coveragePct: sum.coveragePct,
+      dominantName: sum.dominantName,
+      beforeGrip: sum.beforeGrip,
+      afterGrip: sum.afterGrip,
+      gripShift: sum.gripShift,
+      trail: trail
+    });
+    writeJson(HIST_KEY, hist.slice(0, 30));
+    clearDraft();
+    sessionSaved = true;
+    renderHistory();
+  }
+
+  function renderSummaryViews() {
+    const sum = summarizePath(trail, beforeGrip, afterGrip);
+    const durMs = timer ? timer.getElapsedMs() : 0;
+    const durClock = root.PsyTimer ? root.PsyTimer.formatClock(durMs) : "00:00";
+
+    renderScale("afterScale", afterGrip, function (val) {
+      afterGrip = val;
+      const hist = readJson(HIST_KEY, []);
+      if (sessionSaved && hist.length) {
+        hist[0].afterGrip = afterGrip;
+        hist[0].gripShift = (hist[0].beforeGrip !== null && afterGrip !== null) ? (hist[0].beforeGrip - afterGrip) : null;
+        writeJson(HIST_KEY, hist);
+        renderHistory();
+      }
+      renderSummaryViews();
+    });
+
+    const shiftLabel = sum.gripShift === null
+      ? "Остаток (Н/Д)"
+      : (sum.gripShift > 0 ? ("−" + sum.gripShift + " (мягче)") : (sum.gripShift === 0 ? "0 (ровно)" : ("+" + Math.abs(sum.gripShift))));
+
+    $("summaryKpis").innerHTML = [
+      { label: "Пройдено шагов «Если — То»", val: String(sum.totalSteps) },
+      { label: "Охват ветвей практики", val: sum.coveragePct + "% (" + sum.visitedCore.length + "/5)" },
+      { label: "Сдвиг хватки автопилота", val: shiftLabel },
+      { label: "Время на бумаге и в диалоге", val: durClock }
+    ].map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="val">' + esc(k.val) + "</div></div>";
+    }).join("");
+
+    $("trajectorySvgHost").innerHTML = renderTrajectorySvg(trail, sum);
+    $("pathSvgHost").innerHTML = renderPathSvg(trail);
+
+    const unexploredNames = sum.unexploredLayers.map(function (id) { return LAYER_BY_ID[id] ? LAYER_BY_ID[id].name : id; });
+    const ins = [];
+    ins.push("<strong>Главный фокус этой сессии:</strong> ветка «" + esc(sum.dominantName) + "».");
+    if (sum.gripShift !== null && sum.gripShift > 0) {
+      ins.push("Хватка автоматического сценария ослабла на <strong>" + sum.gripShift + "</strong> из 10 — это живой маркер появления зазора между стимулом и выбором.");
+    } else if (sum.gripShift === null) {
+      ins.push("Шкала хватки оставлена в зоне «Остаток (Н/Д)» — внутренний сдвиг не обязан сводиться к цифре (пропущенные пункты не приравниваются к нулю).");
+    }
+    if (sum.positiveReached) {
+      ins.push("Вы дошли до ветки <strong>«Авторство и созидание»</strong>: положите лист бумаги на видное место на 24 часа и выполните выбранный небольшой шаг.");
+    } else {
+      ins.push("Вы ещё не заглянули в ветку <strong>«Авторство и созидание»</strong> — можно нажать «Исследовать ещё одну ветку» и добавить позитивный финал.");
+    }
+    if (unexploredNames.length) {
+      ins.push("<strong>Остаток маршрута (ещё не открытые ветки):</strong> " + esc(unexploredNames.join(", ")) + ".");
+    }
+    $("insightsBox").innerHTML = ins.map(function (line) { return "<p style='margin:6px 0'>" + line + "</p>"; }).join("");
+
+    $("logList").innerHTML = trail.map(function (st, idx) {
+      const l = LAYER_BY_ID[st.layer] || LAYER_BY_ID.entry;
+      return '<div class="log-item">' +
+        '<div class="q">' + (idx + 1) + ". [" + esc(l.name) + "] " + esc(st.q) + "</div>" +
+        '<div class="a">→ ' + esc(st.ifLabel) + " (" + esc(st.choiceTitle) + ")</div>" +
+        (st.note ? '<div class="n">Заметка: ' + esc(st.note) + "</div>" : "") +
+      "</div>";
+    }).join("");
+  }
+
+  function openSummary(skipSave) {
+    stopBreathing();
+    if (timer) timer.stop();
+    const sum = summarizePath(trail, beforeGrip, afterGrip);
+    if (!skipSave) saveHistoryOnce(sum);
+    showSection("summary");
+    renderSummaryViews();
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histList");
+    if (!hist.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока нет сохранённых сессий.</div>';
+      return;
+    }
+    box.innerHTML = hist.slice(0, 10).map(function (h, idx) {
+      const dt = h.ts ? new Date(h.ts).toLocaleString("ru-RU") : "—";
+      const sh = h.gripShift === null || h.gripShift === undefined ? "Остаток" : (h.gripShift > 0 ? "−" + h.gripShift : String(h.gripShift));
+      return '<div class="hist-row">' +
+        '<span><strong>' + esc(dt) + '</strong> · Шагов: ' + esc(h.totalSteps) + ' · Фокус: ' + esc(h.dominantName || "—") + ' · Сдвиг: ' + esc(sh) + '</span>' +
+        '<button type="button" class="btn sm" data-hidx="' + idx + '">Открыть</button>' +
+      "</div>";
+    }).join("");
+    box.querySelectorAll("[data-hidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-hidx"))];
+        if (!h || !Array.isArray(h.trail)) return;
+        trail = h.trail;
+        beforeGrip = h.beforeGrip != null ? Number(h.beforeGrip) : null;
+        afterGrip = h.afterGrip != null ? Number(h.afterGrip) : null;
+        sessionSaved = true;
+        openSummary(true);
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    const sum = summarizePath(trail, beforeGrip, afterGrip);
+    const durMs = timer ? timer.getElapsedMs() : 0;
+    const durClock = root.PsyTimer ? root.PsyTimer.formatClock(durMs) : "00:00";
+    return {
+      title: "Зеркало убеждений и автопилота · Если — То",
+      subtitle: "Коучинговая карта разобуславливания · " + new Date().toLocaleDateString("ru-RU") + " · Время: " + durClock,
+      filename: "belief-deconditioning-map",
+      chartSelector: "#beliefTrajectorySvg",
+      extraCharts: ["#beliefPathSvg"],
+      metrics: [
+        { label: "Пройдено шагов «Если — То»", value: String(sum.totalSteps) },
+        { label: "Охват ветвей (из 5)", value: sum.coveragePct + "% (" + sum.visitedCore.length + "/5)" },
+        { label: "Основная ветка", value: sum.dominantName },
+        { label: "Хватка до практики", value: sum.beforeGrip === null ? "Остаток (Н/Д)" : sum.beforeGrip + "/10" },
+        { label: "Хватка после практики", value: sum.afterGrip === null ? "Остаток (Н/Д)" : sum.afterGrip + "/10" },
+        { label: "Сдвиг хватки", value: sum.gripShift === null ? "Остаток (Н/Д)" : (sum.gripShift > 0 ? "−" + sum.gripShift : String(sum.gripShift)) }
+      ],
+      notes: trail.slice(0, 12).map(function (st, i) {
+        return (i + 1) + ". " + st.q + " — " + st.ifLabel + (st.note ? " [Заметка: " + st.note + "]" : "");
+      }),
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 200);
+  }
+
+  $("startRootBtn").addEventListener("click", function () { startSession("b_root"); });
+  $("resumeDraftBtn").addEventListener("click", function () {
+    const d = readJson(DRAFT_KEY, null);
+    if (!d || !Array.isArray(d.trail)) return;
+    trail = d.trail;
+    currentNodeId = NODES[d.currentNodeId] ? d.currentNodeId : "b_root";
+    beforeGrip = d.beforeGrip != null ? Number(d.beforeGrip) : null;
+    afterGrip = d.afterGrip != null ? Number(d.afterGrip) : null;
+    sessionSaved = false;
+    if (timer) timer.start();
+    showSection("play");
+    renderCurrentNode();
+  });
+
+  $("breathBtn").addEventListener("click", startBreathing);
+  $("backBtn").addEventListener("click", function () {
+    if (!trail.length) return;
+    const prev = trail.pop();
+    currentNodeId = prev.nodeId || "b_root";
+    saveDraft();
+    renderCurrentNode();
+  });
+  $("toggleDirBtn").addEventListener("click", function () {
+    $("switchDirPanel").hidden = !$("switchDirPanel").hidden;
+  });
+  $("finishNowBtn").addEventListener("click", function () {
+    openSummary(false);
+  });
+  $("restartBtn").addEventListener("click", function () {
+    stopBreathing();
+    clearDraft();
+    trail = [];
+    currentNodeId = "b_root";
+    beforeGrip = null;
+    afterGrip = null;
+    sessionSaved = false;
+    if (timer) timer.reset();
+    showSection("intro");
+    renderIntro();
+  });
+
+  $("continueOtherBranchBtn").addEventListener("click", function () {
+    const sum = summarizePath(trail, beforeGrip, afterGrip);
+    const nextLid = sum.unexploredLayers[0] || "positive";
+    currentNodeId = (LAYER_BY_ID[nextLid] && LAYER_BY_ID[nextLid].startNode) || "b_root";
+    sessionSaved = false;
+    if (timer) timer.start();
+    showSection("play");
+    renderCurrentNode();
+    $("switchDirPanel").hidden = false;
+  });
+
+  $("newSessionBtn").addEventListener("click", function () {
+    stopBreathing();
+    clearDraft();
+    trail = [];
+    currentNodeId = "b_root";
+    beforeGrip = null;
+    afterGrip = null;
+    sessionSaved = false;
+    if (timer) timer.reset();
+    showSection("intro");
+    renderIntro();
+  });
+
+  $("clearHistBtn").addEventListener("click", function () {
+    writeJson(HIST_KEY, []);
+    renderHistory();
+  });
+
+  $("exportPdfBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPdf) root.PsyExport.exportPdf(buildExportPayload());
+  });
+  $("exportPngBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPng) root.PsyExport.exportPng(buildExportPayload());
+  });
+  $("exportSvgBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportSvg) root.PsyExport.exportSvg("#beliefTrajectorySvg", "belief-deconditioning-trajectory.svg");
+  });
+  $("exportTxtBtn").addEventListener("click", function () {
+    const sum = summarizePath(trail, beforeGrip, afterGrip);
+    const durClock = (timer && root.PsyTimer) ? root.PsyTimer.formatClock(timer.getElapsedMs()) : "00:00";
+    const txt = buildPaperTxt(trail, sum, durClock);
+    downloadBlob(new Blob(["\uFEFF" + txt], { type: "text/plain;charset=utf-8" }), "belief-deconditioning-paper-sheet.txt");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    const payload = {
+      schema: "psy-belief-decond-v1",
+      exportedAt: new Date().toISOString(),
+      beforeGrip: beforeGrip,
+      afterGrip: afterGrip,
+      trail: trail,
+      summary: summarizePath(trail, beforeGrip, afterGrip)
+    };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), "belief-deconditioning.json");
+  });
+  $("importJsonInput").addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.schema !== "psy-belief-decond-v1" || !Array.isArray(parsed.trail)) return;
+        trail = parsed.trail;
+        beforeGrip = parsed.beforeGrip != null ? Number(parsed.beforeGrip) : null;
+        afterGrip = parsed.afterGrip != null ? Number(parsed.afterGrip) : null;
+        sessionSaved = false;
+        openSummary(true);
+      } catch (_) {}
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () {
+      if (!$("summarySection").hidden) {
+        const sum = summarizePath(trail, beforeGrip, afterGrip);
+        $("trajectorySvgHost").innerHTML = renderTrajectorySvg(trail, sum);
+        $("pathSvgHost").innerHTML = renderPathSvg(trail);
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  function renderIntro() {
+    renderScale("beforeScale", beforeGrip, function (val) {
+      beforeGrip = val;
+      renderIntro();
+    });
+    renderDirectionCards("introDirections", function (startNode) {
+      startSession(startNode);
+    });
+    const d = readJson(DRAFT_KEY, null);
+    $("resumeDraftBtn").hidden = !(d && Array.isArray(d.trail) && d.trail.length > 0);
+  }
+
+  renderIntro();
+  renderHistory();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

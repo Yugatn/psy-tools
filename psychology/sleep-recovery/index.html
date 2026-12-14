@@ -59,7 +59,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / SLEEP &amp; DIGITAL RECOVERY</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </nav>
@@ -96,8 +96,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices" role="group" aria-label="Частота"></div>
     <div class="row">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
       <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
     </div>
   </section>
@@ -291,7 +291,7 @@ function renderQuestion(){
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === undefined;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать круг восстановления →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать круг восстановления — " : "Далее";
 }
 
 function renderPlan(){

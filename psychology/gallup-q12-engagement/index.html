@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081214">
+<meta name="description" content="Организационная диагностика вовлечённости и климата (модель Q12+ · 16 вопросов + eNPS 0–10 + Остаток): 4 уровня пирамиды вовлечённости, индекс удержания, SVG-диаграмма и экспорт PDF/PNG/CSV/JSON.">
+<title>Индекс вовлечённости и оргклимата (Q12+ и eNPS) · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#071114;--panel:#0f1e23;--panel2:#142830;--line:#264550;--text:#edf6f8;--muted:#9cb7c0;--accent:#2dd4bf;--warm:#f59e0b;--danger:#f87171;--sky:#60a5fa;--violet:#c084fc}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8f8;--panel:#ffffff;--panel2:#ecf4f4;--line:#c3d8d8;--text:#0f2326;--muted:#49666a;--accent:#0d9488;--warm:#d97706;--danger:#dc2626;--sky:#2563eb;--violet:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(45,212,191,.11) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(192,132,252,.10) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:12px 0;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.q-item{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin:10px 0}
+.q-item .qt{font-weight:650;margin-bottom:9px;font-size:14.8px}
+.scale-row{display:flex;gap:6px;flex-wrap:wrap}
+.sc-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:12.8px;font-weight:600;cursor:pointer}
+.sc-btn.sel{background:var(--accent);color:#04201c;border-color:var(--accent)}
+.sc-btn.res.sel{background:var(--warm);color:#1f1302;border-color:var(--warm)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px}
+.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}
+.svg-wrap svg{width:100%;height:auto;display:block;border-radius:10px}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}body{background:#fff;color:#111;padding:0}.card,.svg-wrap{border-color:#ccc;background:#fff}}
+</style>
+<script defer src="../../assets/psy-timer.js?v=1"></script>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../ocai-culture/">Культура OCAI</a>
+    <a href="../adizes-paei/">Код PAEI Адизеса</a>
+    <a href="../lencioni-dysfunctions/">5 пороков команды</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Организационная психодиагностика</span>
+      <span class="pill">Модель Q12+ &amp; eNPS · 4 уровня</span>
+      <span class="pill">16 вопросов + eNPS 0–10 · PDF/PNG</span>
+    </div>
+    <h1>Индекс вовлечённости и оргклимата (Q12+ и eNPS)</h1>
+    <p class="lead">Диагностика вовлечённости, психологического климата и риска текучести по 4 уровням пирамиды потребностей сотрудника — от базовых условий и признания вклада до командной принадлежности, роста и лояльности <strong>eNPS</strong>.</p>
+  </header>
+
+  <div class="hud no-print">
+    <span>Отвечено: <strong id="hudAns">0/16</strong></span>
+    <span>Индекс вовлечённости: <strong id="hudIdx">Остаток</strong></span>
+    <span>eNPS: <strong id="hudEnps">Остаток</strong></span>
+    <span>Время: <strong id="hudClock">00:00</strong></span>
+  </div>
+
+  <section class="card" id="quizSection">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">16 утверждений об опыте работы (1–5 или «Остаток»)</h2>
+      <button type="button" class="btn sm no-print" id="resetBtn">Сбросить</button>
+    </div>
+    <div id="questionsHost"></div>
+
+    <div class="q-item" style="border-color:var(--accent)">
+      <div class="qt">eNPS · Насколько вероятно (0–10), что Вы порекомендуете эту компанию/команду друзьям как отличное место для работы?</div>
+      <div class="scale-row" id="enpsHost"></div>
+    </div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="finishBtn">Рассчитать индекс вовлечённости и eNPS →</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultSection" hidden>
+    <h2 style="margin-top:0">Профиль вовлечённости и оргклимата</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="q12SvgHost"></div>
+    <div id="planBox" class="card" style="background:var(--panel2);margin:12px 0"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-отчёт</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
+      <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <button type="button" class="btn" id="backToQuizBtn">К ответам</button>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px">Сохранённые замеры Q12+ / eNPS</h3>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_gallup_q12_v1";
+  const DRAFT_KEY = "psy_gallup_q12_draft_v1";
+
+  const TIERS = [
+    { id: "base", num: 1, name: "Ур. 1 · Базовые условия и ясность", short: "База и ясность", color: "#60a5fa", action: "Уточнить ожидания, KPI, границы роли и устранить дефицит инструментов/доступов." },
+    { id: "contrib", num: 2, name: "Ур. 2 · Вклад, признание и забота", short: "Вклад и признание", color: "#2dd4bf", action: "Внедрить регулярные 1-on-1 с конкретным признанием сильных сторон и обратной связью." },
+    { id: "belong", num: 3, name: "Ур. 3 · Принадлежность и миссия", short: "Команда и смысл", color: "#c084fc", action: "Вовлекать сотрудников в обсуждение решений и связывать задачи с видимой пользой для людей." },
+    { id: "growth", num: 4, name: "Ур. 4 · Рост, справедливость и баланс", short: "Рост и баланс", color: "#f59e0b", action: "Составить индивидуальный план развития (IDP) на 6 месяцев и проверить экологичность нагрузки." }
+  ];
+
+  const ITEMS = [
+    { id: 1, tier: "base", text: "Я точно понимаю, чего от меня ожидают на работе и как оценивается мой результат." },
+    { id: 2, tier: "base", text: "У меня есть все необходимые инструменты, доступы и ресурсы для качественного выполнения задач." },
+    { id: 3, tier: "base", text: "Рабочие процессы и приоритеты достаточно ясны, чтобы не тратить силы на хаотичные переделки." },
+    { id: 4, tier: "base", text: "Уровень моей нагрузки позволяет выполнять работу качественно без хронического переутомления." },
+
+    { id: 5, tier: "contrib", text: "Каждый день у меня есть возможность делать то, что у меня получается лучше всего." },
+    { id: 6, tier: "contrib", text: "За последние 7–14 дней я получал(а) искреннюю похвалу или признание за хорошую работу." },
+    { id: 7, tier: "contrib", text: "Руководитель или коллеги проявляют ко мне живое человеческое участие, а не видят во мне только «функцию»." },
+    { id: 8, tier: "contrib", text: "В компании есть человек, который искренне поддерживает моё профессиональное развитие." },
+
+    { id: 9, tier: "belong", text: "Моё мнение и предложения действительно учитываются при принятии рабочих решений." },
+    { id: 10, tier: "belong", text: "Миссия и цели организации позволяют мне чувствовать важность и смысл моей работы." },
+    { id: 11, tier: "belong", text: "Мои коллеги привержены высоким стандартам качества и надёжности." },
+    { id: 12, tier: "belong", text: "В коллективе есть люди, с которыми у меня сложилось глубокое профессиональное и человеческое доверие." },
+
+    { id: 13, tier: "growth", text: "За последние 6 месяцев со мной предметно обсуждали мой прогресс и зоны роста." },
+    { id: 14, tier: "growth", text: "За последний год у меня были реальные возможности учиться новому и профессионально расти." },
+    { id: 15, tier: "growth", text: "Система вознаграждения, признания и карьерных решений воспринимается мной как прозрачная и справедливая." },
+    { id: 16, tier: "growth", text: "Я вижу для себя интересную и достойную перспективу в этой организации в ближайшие 1–2 года." }
+  ];
+
+  const SCALE_OPTS = [
+    { v: 1, l: "1 · Нет" },
+    { v: 2, l: "2 · Скорее нет" },
+    { v: 3, l: "3 · Нейтрально" },
+    { v: 4, l: "4 · Скорее да" },
+    { v: 5, l: "5 · Точно да" },
+    { v: null, l: "Остаток" }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function classifyEnps(val) {
+    if (val === null || val === undefined) return { zone: "residual", label: "Остаток (Н/Д)", color: "#94a3b8" };
+    const n = Number(val);
+    if (n >= 9) return { zone: "promoter", label: "Промоутер (" + n + "/10)", color: "#2dd4bf" };
+    if (n >= 7) return { zone: "passive", label: "Нейтрал (" + n + "/10)", color: "#f59e0b" };
+    return { zone: "detractor", label: "Критик / риск ухода (" + n + "/10)", color: "#f87171" };
+  }
+
+  function computeQ12(answers, enpsVal) {
+    let answeredCount = 0;
+    const tiers = TIERS.map(function (t) {
+      const its = ITEMS.filter(function (i) { return i.tier === t.id; });
+      const rated = its.filter(function (i) { return answers[i.id] !== undefined && answers[i.id] !== null; });
+      answeredCount += rated.length;
+      if (!rated.length) return Object.assign({}, t, { pct: null, rated: 0 });
+      const sum = rated.reduce(function (a, i) { return a + Number(answers[i.id]); }, 0);
+      const pct = Math.round(((sum - rated.length) / (rated.length * 4)) * 100);
+      return Object.assign({}, t, { pct: pct, rated: rated.length });
+    });
+
+    const ratedTiers = tiers.filter(function (t) { return t.pct !== null; });
+    const overallPct = ratedTiers.length
+      ? Math.round(ratedTiers.reduce(function (a, t) { return a + t.pct; }, 0) / ratedTiers.length)
+      : null;
+
+    let engagementBand = "Остаток (недостаточно данных)";
+    if (overallPct !== null) {
+      if (overallPct >= 75) engagementBand = "Высокая вовлечённость (Амбассадор)";
+      else if (overallPct >= 50) engagementBand = "Умеренная / избирательная вовлечённость";
+      else engagementBand = "Риск отстранённости и текучести";
+    }
+
+    const lowestTier = ratedTiers.length
+      ? ratedTiers.slice().sort(function (a, b) { return a.pct - b.pct; })[0]
+      : null;
+
+    return {
+      answeredCount: answeredCount,
+      residualCount: ITEMS.length - answeredCount,
+      overallPct: overallPct,
+      engagementBand: engagementBand,
+      tiers: tiers,
+      lowestTier: lowestTier,
+      enpsVal: enpsVal === undefined ? null : enpsVal,
+      enps: classifyEnps(enpsVal)
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderQ12Svg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfb" : "#0b161a";
+    const track = light ? "#cfe0e0" : "#213c45";
+    const text = light ? "#0f2326" : "#edf6f8";
+    const muted = light ? "#49666a" : "#9cb7c0";
+    const W = 680, H = 250;
+    let svg = '<svg id="q12ChartSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="4 уровня пирамиды вовлечённости Q12+ и шкала eNPS">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
+
+    /* Left: 4 horizontal tier bars */
+    const bx = 170, bw = 260;
+    res.tiers.forEach(function (t, idx) {
+      const y = 46 + idx * 48;
+      svg += '<text x="16" y="' + (y + 4) + '" fill="' + text + '" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">' + esc(t.num + ". " + t.short) + '</text>';
+      svg += '<rect x="' + bx + '" y="' + (y - 10) + '" width="' + bw + '" height="20" rx="6" fill="' + track + '"/>';
+      if (t.pct !== null) {
+        svg += '<rect x="' + bx + '" y="' + (y - 10) + '" width="' + ((t.pct / 100) * bw).toFixed(1) + '" height="20" rx="6" fill="' + t.color + '"/>';
+      }
+      svg += '<text x="' + (bx + bw + 10) + '" y="' + (y + 4) + '" fill="' + (t.pct === null ? muted : text) + '" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace">' + (t.pct === null ? "нет данных" : (t.pct + "%")) + '</text>';
+    });
+
+    /* Right: eNPS ring gauge */
+    const cx = 576, cy = 116, r = 56, circ = 2 * Math.PI * r;
+    const frac = res.enpsVal === null ? 0 : (Number(res.enpsVal) / 10);
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="11"/>';
+    if (res.enpsVal !== null) {
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + res.enps.color + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+    }
+    svg += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" fill="' + text + '" font-size="22" font-weight="900" font-family="ui-monospace,monospace">' + (res.enpsVal === null ? "нет данных" : (res.enpsVal + "/10")) + '</text>';
+    svg += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" fill="' + muted + '" font-size="11" font-family="system-ui,sans-serif">eNPS лояльность</text>';
+    svg += '<text x="' + cx + '" y="204" text-anchor="middle" fill="' + res.enps.color + '" font-size="12" font-weight="750" font-family="system-ui,sans-serif">' + esc(res.enps.label) + '</text>';
+
+    svg += '<text x="16" y="234" fill="' + muted + '" font-size="11" font-family="system-ui,sans-serif">Общий индекс Q12+: ' + (res.overallPct === null ? "Остаток" : (res.overallPct + "% · " + res.engagementBand)) + '</text>';
+    svg += "</svg>";
+    return svg;
+  }
+
+  root.__GALLUP_Q12__ = {
+    HIST_KEY: HIST_KEY,
+    TIERS: TIERS,
+    ITEMS: ITEMS,
+    computeQ12: computeQ12,
+    renderQ12Svg: renderQ12Svg
+  };
+
+  if (typeof document === "undefined") return;
+  const $ = function (id) { return document.getElementById(id); };
+  let answers = {};
+  let enpsVal = null;
+
+  function readJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
+    onTick: function (ms) { if ($("hudClock")) $("hudClock").textContent = root.PsyTimer.formatClock(ms); }
+  }) : null;
+  if (timer) timer.start();
+
+  const d = readJson(DRAFT_KEY, null);
+  if (d) {
+    if (d.answers) answers = d.answers;
+    if (d.enpsVal !== undefined) enpsVal = d.enpsVal;
+  }
+
+  function updateHud() {
+    const res = computeQ12(answers, enpsVal);
+    $("hudAns").textContent = res.answeredCount + "/" + ITEMS.length;
+    $("hudIdx").textContent = res.overallPct === null ? "Остаток" : (res.overallPct + "%");
+    $("hudEnps").textContent = enpsVal === null ? "Остаток" : (enpsVal + "/10");
+  }
+
+  function renderEnps() {
+    let html = "";
+    for (let v = 0; v <= 10; v++) {
+      html += '<button type="button" class="sc-btn' + (enpsVal === v ? " sel" : "") + '" data-enps="' + v + '">' + v + "</button>";
+    }
+    html += '<button type="button" class="sc-btn res' + (enpsVal === null ? " sel" : "") + '" data-enps="null">Остаток</button>';
+    $("enpsHost").innerHTML = html;
+    $("enpsHost").querySelectorAll("[data-enps]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const raw = btn.getAttribute("data-enps");
+        enpsVal = raw === "null" ? null : Number(raw);
+        writeJson(DRAFT_KEY, { answers: answers, enpsVal: enpsVal });
+        renderEnps();
+        updateHud();
+      });
+    });
+  }
+
+  function renderQuestions() {
+    $("questionsHost").innerHTML = ITEMS.map(function (it) {
+      const cur = answers[it.id];
+      return '<div class="q-item">' +
+        '<div class="qt">' + it.id + ". " + esc(it.text) + '</div>' +
+        '<div class="scale-row">' +
+          SCALE_OPTS.map(function (o) {
+            const isSel = (o.v === null && cur === null) || (o.v !== null && cur === o.v);
+            return '<button type="button" class="sc-btn' + (o.v === null ? " res" : "") + (isSel ? " sel" : "") + '" data-qid="' + it.id + '" data-val="' + (o.v === null ? "null" : o.v) + '">' + esc(o.l) + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    $("questionsHost").querySelectorAll("[data-qid]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const qid = Number(btn.getAttribute("data-qid"));
+        const raw = btn.getAttribute("data-val");
+        answers[qid] = raw === "null" ? null : Number(raw);
+        writeJson(DRAFT_KEY, { answers: answers, enpsVal: enpsVal });
+        btn.parentElement.querySelectorAll(".sc-btn").forEach(function (b) { b.classList.remove("sel"); });
+        btn.classList.add("sel");
+        updateHud();
+      });
+    });
+    renderEnps();
+    updateHud();
+  }
+
+  function showResults(save) {
+    const res = computeQ12(answers, enpsVal);
+    $("quizSection").hidden = true;
+    $("resultSection").hidden = false;
+
+    $("kpiGrid").innerHTML = [
+      { label: "Индекс вовлечённости Q12+", val: res.overallPct === null ? "Остаток" : (res.overallPct + "%") },
+      { label: "Статус лояльности eNPS", val: res.enps.label },
+      { label: "Приоритетный уровень роста", val: res.lowestTier ? (res.lowestTier.short + " (" + res.lowestTier.pct + "%)") : "Остаток" },
+      { label: "Покрытие / Остаток", val: res.answeredCount + "/16 (Ост: " + res.residualCount + ")" }
+    ].map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="val">' + esc(k.val) + "</div></div>";
+    }).join("");
+
+    $("q12SvgHost").innerHTML = renderQ12Svg(res);
+
+    $("planBox").innerHTML =
+      '<h3 style="margin:0 0 6px;font-size:16px">' + esc(res.engagementBand) + '</h3>' +
+      (res.lowestTier
+        ? '<p style="margin:5px 0"><strong>Главный рычаг руководителя (' + esc(res.lowestTier.name) + '):</strong> ' + esc(res.lowestTier.action) + '</p>'
+        : '<p style="margin:5px 0;color:var(--muted)">Заполните утверждения, чтобы получить персональный план действий.</p>') +
+      res.tiers.map(function (t) {
+        return '<div style="margin:5px 0;font-size:13.5px;color:var(--muted)"><strong style="color:' + t.color + '">' + esc(t.name) + ':</strong> ' + (t.pct === null ? "Остаток" : (t.pct + "%")) + ' — ' + esc(t.action) + '</div>';
+      }).join("");
+
+    if (save && (res.answeredCount > 0 || enpsVal !== null)) {
+      const hist = readJson(HIST_KEY, []);
+      hist.unshift({ ts: new Date().toISOString(), overallPct: res.overallPct, enpsVal: enpsVal, band: res.engagementBand, answers: Object.assign({}, answers) });
+      writeJson(HIST_KEY, hist.slice(0, 25));
+      renderHistory();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histList");
+    if (!hist.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока нет сохранённых замеров Q12+.</div>';
+      return;
+    }
+    box.innerHTML = hist.slice(0, 10).map(function (h, i) {
+      return '<div class="hist-row">' +
+        '<span><strong>' + new Date(h.ts).toLocaleDateString("ru-RU") + '</strong> · Q12+: ' + (h.overallPct == null ? "Остаток" : (h.overallPct + "%")) + ' · eNPS: ' + (h.enpsVal == null ? "нет данных" : (h.enpsVal + "/10")) + '</span>' +
+        '<button type="button" class="btn sm" data-hidx="' + i + '">Открыть</button>' +
+      "</div>";
+    }).join("");
+    box.querySelectorAll("[data-hidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-hidx"))];
+        if (!h || !h.answers) return;
+        answers = Object.assign({}, h.answers);
+        enpsVal = h.enpsVal !== undefined ? h.enpsVal : null;
+        renderQuestions(); showResults(false);
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    const res = computeQ12(answers, enpsVal);
+    return {
+      title: "Индекс вовлечённости и оргклимата (Q12+ и eNPS)",
+      subtitle: res.engagementBand + " · " + new Date().toLocaleDateString("ru-RU"),
+      filename: "gallup-q12-engagement",
+      chartSelector: "#q12ChartSvg",
+      metrics: res.tiers.map(function (t) {
+        return { label: t.name, value: t.pct === null ? "Остаток" : (t.pct + "%") };
+      }).concat([{ label: "Лояльность eNPS", value: res.enps.label }]),
+      notes: res.tiers.map(function (t) { return t.short + ": " + t.action; }),
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement("a"); const u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 200);
+  }
+
+  $("finishBtn").addEventListener("click", function () { if (timer) timer.stop(); showResults(true); });
+  $("backToQuizBtn").addEventListener("click", function () { $("resultSection").hidden = true; $("quizSection").hidden = false; });
+  $("resetBtn").addEventListener("click", function () { answers = {}; enpsVal = null; writeJson(DRAFT_KEY, { answers: {}, enpsVal: null }); renderQuestions(); });
+  $("clearHistBtn").addEventListener("click", function () { writeJson(HIST_KEY, []); renderHistory(); });
+  $("exportPdfBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPdf(buildExportPayload()); });
+  $("exportPngBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPng(buildExportPayload()); });
+  $("exportSvgBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportSvg("#q12ChartSvg", "gallup-q12-engagement.svg"); });
+  $("exportCsvBtn").addEventListener("click", function () {
+    const res = computeQ12(answers, enpsVal);
+    const rows = [["Уровень", "Индекс %"]].concat(res.tiers.map(function (t) { return [t.name, t.pct ?? ""]; })).concat([["eNPS", enpsVal ?? ""]]);
+    downloadBlob(new Blob(["\uFEFF" + rows.map(function (r) { return r.join(";"); }).join("\n")], { type: "text/csv;charset=utf-8" }), "gallup-q12.csv");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    downloadBlob(new Blob([JSON.stringify({ schema: "psy-gallup-q12-v1", answers: answers, enpsVal: enpsVal, summary: computeQ12(answers, enpsVal) }, null, 2)], { type: "application/json" }), "gallup-q12.json");
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () {
+      if (!$("resultSection").hidden) $("q12SvgHost").innerHTML = renderQ12Svg(computeQ12(answers, enpsVal));
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  renderQuestions();
+  renderHistory();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

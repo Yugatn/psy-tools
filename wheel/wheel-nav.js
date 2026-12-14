@@ -12,6 +12,7 @@
         { label: "Личный кабинет колёс", path: "wheel/cabinet.html", cat: "wheels", tags: "кабинет колёса сводка история" },
         { label: "Каталог методик PSY-TOOLS", path: "psychology/", cat: "psy", tags: "психология каталог методики тесты" },
         { label: "Единый кабинет самонаблюдения", path: "psychology/profile-hub.html", cat: "psy", tags: "кабинет профиль архив json" },
+        { label: "Батареи и маршруты (6 пакетов)", path: "psychology/batteries.html", cat: "psy", tags: "батареи маршруты пакеты комплекс" },
         { label: "Основное колесо баланса", path: "wheel/", cat: "wheels", tags: "основное колесо сферы жизни", keys: ["wheelBalanceV3Values"] },
         { label: "Своё колесо · конструктор", path: "wheel/custom/", cat: "wheels", tags: "конструктор своё колесо лучи", keys: ["wheelBalanceCustomV1"] }
       ]
@@ -37,6 +38,7 @@
       items: [
         { label: "Колесо привычек и зависимостей", path: "wheel/dependencies/", cat: "thematic", tags: "привычки зависимости частота контроль", keys: ["psyToolsHabitFrequencyV1"] },
         { label: "Колесо добродетелей (этика и VIA)", path: "wheel/virtues/", cat: "thematic", tags: "добродетели этика сократ аристотель via", keys: ["wheelBalanceVirtuesV1"] },
+        { label: "Колесо баланса навыков · Матрица (0–10)", path: "wheel/skills-matrix/", cat: "thematic", tags: "матрица навыки скиллы компетенции колесо 10 балльная pdf", keys: ["psy_skills_matrix_wheel_v1"] },
         { label: "Гибкие навыки детей (6–16 лет)", path: "wheel/soft-skills/", cat: "thematic", tags: "дети гибкие навыки soft skills", keys: ["psyToolsSoftSkillsV1"] },
         { label: "Колесо страхов", path: "wheel/fear/", cat: "thematic", tags: "страхи тревога выбор", keys: ["wheelFearV3Values"] },
         { label: "Колесо сексуальности", path: "wheel/sexuality/", cat: "thematic", tags: "сексуальность близость границы", keys: ["wheelSexualityV3Values"] },
@@ -60,17 +62,96 @@
         { label: "Архитектура решений", path: "psychology/decision-biases/", cat: "psy", tags: "решения выбор эвристики премортем", keys: ["psy_decision_biases_hist_v1"] },
         { label: "Ритм восстановления и сна", path: "psychology/sleep-recovery/", cat: "psy", tags: "сон восстановление экраны", keys: ["psy_sleep_recovery_hist_v1"] },
         { label: "Компас диалога и обратной связи", path: "psychology/communication-compass/", cat: "psy", tags: "диалог эмпатия обратная связь", keys: ["psy_comm_compass_hist_v1"] },
-        { label: "Мотивация по Герчикову (совр., %)", path: "psychology/gerchikov-modern/", cat: "psy", tags: "герчиков мотивация проценты круговая диаграмма", keys: ["psy_gerchikov_modern_hist_v1"] },
-        { label: "Формула темперамента Белова (совр., %)", path: "psychology/belov-modern/", cat: "psy", tags: "белов темперамент формула проценты диаграмма", keys: ["psy_belov_modern_hist_v1"] },
+        { label: "Мотивация по Герчикову (современная редакция, проценты)", path: "psychology/gerchikov-modern/", cat: "psy", tags: "герчиков мотивация проценты круговая диаграмма", keys: ["psy_gerchikov_modern_hist_v1"] },
+        { label: "Формула темперамента Белова (современная редакция, проценты)", path: "psychology/belov-modern/", cat: "psy", tags: "белов темперамент формула проценты диаграмма", keys: ["psy_belov_modern_hist_v1"] },
         { label: "Профиль психотипов (8 радикалов)", path: "psychology/psychotypes/", cat: "psy", tags: "психотипы радикалы характер диаграмма", keys: ["psy_psychotypes_hist_v1"] },
         { label: "Ригидность и гибкость мышления", path: "psychology/cognitive-rigidity/", cat: "psy", tags: "ригидность гибкость мышление установки", keys: ["psy_cog_rigidity_hist_v1"] },
         { label: "Синдром самозванца и компетентность", path: "psychology/impostor-calibration/", cat: "psy", tags: "самозванец компетентность перфекционизм", keys: ["psy_impostor_hist_v1"] },
         { label: "Локус контроля и зона влияния", path: "psychology/locus-control/", cat: "psy", tags: "локус контроля интернальность экстернальность", keys: ["psy_locus_hist_v1"] },
         { label: "Карта триггеров стресса и тела", path: "psychology/stress-triggers/", cat: "psy", tags: "стресс триггеры тело стабилизация", keys: ["psy_stress_triggers_hist_v1"] },
+        { label: "Профиль перфекционизма (адаптивный и дезадаптивный)", path: "psychology/perfectionism-profile/", cat: "psy", tags: "перфекционизм стандарты страх ошибки критика идеальность", keys: ["psy_perfectionism_hist_v1"] },
+        { label: "Исполнительные функции и рабочая память", path: "psychology/attention-executive/", cat: "psy", tags: "внимание исполнительные функции память фокус планирование", keys: ["psy_exec_func_hist_v1"] },
+        { label: "Критическое мышление и информационная гигиена", path: "psychology/critical-thinking/", cat: "psy", tags: "критическое мышление факты источники манипуляции аргументы", keys: ["psy_crit_think_hist_v1"] },
+        { label: "Метапознание и стратегии обучения", path: "psychology/learning-styles/", cat: "psy", tags: "обучение метапознание память учёба конспекты практика", keys: ["psy_learning_meta_hist_v1"] },
+        { label: "Творческий стиль и дивергентное мышление", path: "psychology/creativity-divergent/", cat: "psy", tags: "креативность творчество идеи дивергентное мышление инновации", keys: ["psy_creativity_hist_v1"] },
+        { label: "Толерантность к неопределённости", path: "psychology/uncertainty-tolerance/", cat: "psy", tags: "неопределённость неизвестность тревога планирование адаптация", keys: ["psy_uncertainty_hist_v1"] },
+        { label: "Руминация, тревожные циклы и выход в действие", path: "psychology/rumination-worry/", cat: "psy", tags: "руминация тревога навязчивые мысли переживания жвачка", keys: ["psy_rumination_hist_v1"] },
+        { label: "Цифровая гигиена и дофаминовая нагрузка", path: "psychology/digital-wellbeing/", cat: "psy", tags: "цифровая гигиена телефон дофамин скроллинг экран fomo соцсети", keys: ["psy_digital_well_hist_v1"] },
+        { label: "Архитектура привычек и автоматизмов", path: "psychology/habit-architecture/", cat: "psy", tags: "привычки дисциплина автоматизмы триггеры система срывы", keys: ["psy_habit_arch_hist_v1"] },
+        { label: "Хронотип и суточные окна продуктивности", path: "psychology/chronotype-energy/", cat: "psy", tags: "хронотип энергия жаворонок сова биоритмы продуктивность расписание", keys: ["psy_chronotype_hist_v1"] },
+        { label: "Самосострадание и внутренний критик (К. Нефф)", path: "psychology/self-compassion/", cat: "psy", tags: "самосострадание самокритик поддержка доброта нефф принятие", keys: ["psy_self_compassion_hist_v1"] },
+        { label: "Временная перспектива (методика Ф. Зимбардо)", path: "psychology/time-perspective/", cat: "psy", tags: "временная перспектива зимбардо прошлое настоящее будущее баланс", keys: ["psy_time_persp_hist_v1"] },
+        { label: "Поток и вовлечённость в деятельность", path: "psychology/flow-engagement/", cat: "psy", tags: "поток вовлечённость чиксентмихайи интерес вдохновение процесс", keys: ["psy_flow_eng_hist_v1"] },
+        { label: "Ассертивность и уверенная коммуникация", path: "psychology/assertiveness-rights/", cat: "psy", tags: "ассертивность уверенность границы отказ нет просьба критика", keys: ["psy_assertiveness_hist_v1"] },
+        { label: "Психологическая безопасность и доверие в команде", path: "psychology/trust-safety/", cat: "psy", tags: "психологическая безопасность доверие команда открытость ошибки коллектив", keys: ["psy_trust_safety_hist_v1"] },
+        { label: "Контуры эмпатии и защита от эмоционального заражения", path: "psychology/empathy-contours/", cat: "psy", tags: "эмпатия сопереживание границы заражение понимание забота", keys: ["psy_empathy_hist_v1"] },
+        { label: "Социальная батарейка и баланс интроверсии и экстраверсии", path: "psychology/social-energy/", cat: "psy", tags: "социальная батарейка интроверсия экстраверсия общение уединение", keys: ["psy_social_energy_hist_v1"] },
+        { label: "Устойчивость к манипуляциям и газлайтингу", path: "psychology/manipulation-shield/", cat: "psy", tags: "манипуляции газлайтинг давление вина границы защита факты", keys: ["psy_manip_shield_hist_v1"] },
+        { label: "Языки заботы, поддержки и признания", path: "psychology/love-care-languages/", cat: "psy", tags: "языки любви забота поддержка близость признание внимание время", keys: ["psy_care_lang_hist_v1"] },
+        { label: "Переговорный профиль и поиск взаимовыгодных решений", path: "psychology/negotiation-style/", cat: "psy", tags: "переговоры сделки win-win интересы позиция аргументация", keys: ["psy_negotiation_hist_v1"] },
+        { label: "Якоря карьеры (Э. Шейн, современная редакция)", path: "psychology/career-anchors/", cat: "psy", tags: "якоря карьеры шейн карьера профессия автономия управление стабильность", keys: ["psy_career_anchors_hist_v1"] },
+        { label: "Современные стили лидерства и влияния", path: "psychology/leadership-styles/", cat: "psy", tags: "лидерство управление стиль влияния команда коучинг визионер", keys: ["psy_leadership_hist_v1"] },
+        { label: "Командные роли (в традиции М. Белбина)", path: "psychology/team-roles/", cat: "psy", tags: "командные роли белбин команда генератор аналитик координатор реализатор", keys: ["psy_team_roles_hist_v1"] },
+        { label: "Самоэффективность и агентность (А. Бандура)", path: "psychology/self-efficacy/", cat: "psy", tags: "самоэффективность агентность бандура уверенность преодоление инициатива", keys: ["psy_self_efficacy_hist_v1"] },
+        { label: "Осмысленность жизни и горизонт целей", path: "psychology/meaning-purpose/", cat: "psy", tags: "смысл жизни цели франкл предназначение вклад горизонт", keys: ["psy_meaning_hist_v1"] },
+        { label: "Готовность к переменам и навигация переходов", path: "psychology/change-readiness/", cat: "psy", tags: "перемены адаптация переходы гибкость трансформация кризис", keys: ["psy_change_ready_hist_v1"] },
+        { label: "Финансовая психология и денежные сценарии", path: "psychology/financial-psychology/", cat: "psy", tags: "финансы деньги денежные сценарии траты тревога накопления бюджет", keys: ["psy_fin_psy_hist_v1"] },
+        { label: "Аудит 5 контуров личных границ", path: "psychology/boundary-audit/", cat: "psy", tags: "границы аудит личные границы время работа цифровые тело эмоции", keys: ["psy_boundary_audit_hist_v1"] },
+        { label: "Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)", path: "psychology/inner-roles-transactional/", cat: "psy", tags: "эго-состояния берн родитель взрослый ребёнок транзактный анализ", keys: ["psy_ego_states_hist_v1"] },
+        { label: "Индекс субъективного благополучия (PERMA+)", path: "psychology/life-satisfaction/", cat: "psy", tags: "благополучие счастье perma селигман удовлетворённость баланс жизни", keys: ["psy_perma_hist_v1"] },
+        { label: "Тест на определение уровня IQ (32 задания + матрицы)", path: "psychology/iq-test/", cat: "psy", tags: "iq интеллект матрицы равен логика секундомер", keys: ["psy_iq_test_v1"] },
+        { label: "Тест Сьюзен Деллингер (Психогеометрия)", path: "psychology/susan-dellinger/", cat: "psy", tags: "деллингер сьюзен психогеометрия фигуры проективная", keys: ["psy_susan_dellinger_v1"] },
+        { label: "Проективный тест Роршаха (10 пятен)", path: "psychology/rorschach-inkblots/", cat: "psy", tags: "роршах пятна проективная ассоциации", keys: ["psy_rorschach_v1"] },
+        { label: "Тематический апперцептивный тест (ТАТ — 8 сцен)", path: "psychology/tat-stories/", cat: "psy", tags: "тат сцены сюжеты мотивы проективная", keys: ["psy_tat_stories_v1"] },
+        { label: "Проективный тест Сонди (8 факторов)", path: "psychology/szondi-portraits/", cat: "psy", tags: "сонди маски симпатии антипатии проективная", keys: ["psy_szondi_v1"] },
+        { label: "Метафорические ассоциативные карты (МАК)", path: "psychology/metaphor-cards/", cat: "psy", tags: "мак карты метафорические проективная", keys: ["psy_metaphor_cards_v1"] },
+        { label: "Проективный тест «Кактус» и «Дерево Коха»", path: "psychology/cactus-tree-test/", cat: "psy", tags: "кактус дерево коха рисунок холст проективная", keys: ["psy_cactus_tree_v1"] },
         { label: "Опросник Кеттелла (16PF)", path: "cattell/", cat: "psy", tags: "кеттелл 16pf", keys: ["cattell_history_v1", "cattell_saved_v2"] },
         { label: "Мотивация по Герчикову", path: "gerchikov/", cat: "psy", tags: "герчиков мотивация", keys: ["gerchikov_history_v1"] },
         { label: "Субъективная секунда (время)", path: "time-perception/", cat: "psy", tags: "время восприятие тайминг" },
-        { label: "Все 40+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
+        { label: "Психогеометрия Деллингер (расш.)", path: "dellinger/", cat: "psy", tags: "деллингер психогеометрия фигуры" },
+        { label: "Цветовой тест + Темперамент Белова", path: "color-temperament-test/", cat: "psy", tags: "цвет темперамент белов предпочтения" },
+        { label: "Колесо оценки кандидата", path: "candidate-wheel/", cat: "psy", tags: "кандидат оценка карьера компетенции собеседование" },
+        { label: "Рефлексия гибких навыков", path: "skills/", cat: "psy", tags: "гибкие навыки soft skills компетенции" },
+        { label: "Активность и здоровье", path: "activity-health/", cat: "psy", tags: "здоровье активность привычки энергия" },
+        { label: "Трудовая деятельность и отношения", path: "work-relations/", cat: "psy", tags: "работа коллектив отношения карьера" },
+        { label: "Adaptive Skill Trainer", path: "trainer/", cat: "psy", tags: "тренажёр навыки ситуации возраст" },
+        { label: "Социометрия Морено", path: "psychology/moreno-sociometry/", cat: "psy", tags: "морено социометрия группа связи социограмма" },
+        { label: "Тренажер Югатна — возрастная психология", path: "psychology/life-quest/", cat: "psy", tags: "возрастная квест развитие семья югатн" },
+        { label: "PSY LAB — тренажёр психолога", path: "psychology/psychologist-lab/", cat: "psy", tags: "тренажёр психолог кейсы консультации" },
+        { label: "Мотивация по Герчикову (30 п.)", path: "psychology/motivation-wheel/", cat: "psy", tags: "герчиков мотивация колесо работа" },
+        { label: "Формула темперамента Белова (классика)", path: "psychology/belov-temperament/", cat: "psy", tags: "белов темперамент формула" },
+        { label: "Психогеометрия (компактная)", path: "psychology/psychogeometry/", cat: "psy", tags: "психогеометрия фигуры деллингер" },
+        { label: "Цветовой тест Люшера", path: "psychology/luscher-color/?v=2.3&mode=6", cat: "psy", tags: "люшер цвет предпочтения" },
+        { label: "IQ Lab — тест мышления", path: "psychology/iq-lab/", cat: "psy", tags: "iq мышление логика задачи тренажёр" },
+        { label: "Диалог с собой 2.0 — коучинг", path: "psychology/coaching/", cat: "psy", tags: "коучинг вопросы саморефлексия диалог" },
+        { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", cat: "psy", tags: "рефлексия дневник письменные вопросы" },
+        { label: "Дом, дерево, человек (ДДЧ)", path: "psychology/house-tree-person/?v=2.1", cat: "psy", tags: "проективная рисунок дом дерево человек ддч" },
+        { label: "Несуществующее животное", path: "psychology/imaginary-animal/?v=1.0", cat: "psy", tags: "проективная рисунок животное" },
+        { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", cat: "psy", tags: "проективная рисунок дождь стресс" },
+        { label: "Рисунок семьи", path: "psychology/family-drawing/?v=1.0", cat: "psy", tags: "проективная рисунок семья отношения" },
+        { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", cat: "psy", tags: "проективная предложения письменная" },
+        { label: "Таблицы Шульте и Горбова-Шульте (мс)", path: "psychology/schulte-tables/", cat: "psy", tags: "шульте горбов таблицы внимание скорость мс", keys: ["psy_schulte_v1"] },
+        { label: "Тест Струпа (интерференция, мс)", path: "psychology/stroop-test/", cat: "psy", tags: "струп stroop интерференция контроль мс", keys: ["psy_stroop_v1"] },
+        { label: "Тест N-back (рабочая память)", path: "psychology/n-back/", cat: "psy", tags: "n-back nback нбэк рабочая память dual", keys: ["psy_nback_v1"] },
+        { label: "Фрустрационный тест Розенцвейга (12 сцен)", path: "psychology/rosenzweig-frustration/", cat: "psy", tags: "розенцвейг фрустрация проективная gcr", keys: ["psy_rosenzweig_v1"] },
+        { label: "Пиктограмма А. Р. Лурии (холст + память)", path: "psychology/luria-pictogram/", cat: "psy", tags: "лурия пиктограмма проективная холст память", keys: ["psy_luria_pictogram_v1"] },
+        { label: "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)", path: "psychology/anxiety-mood-screening/", cat: "psy", tags: "скрининг gad phq pss тревога настроение стресс", keys: ["psy_anxiety_mood_hist_v1"] },
+        { label: "Эмоциональный интеллект (EQ · 5 компетенций)", path: "psychology/eq-intelligence/", cat: "psy", tags: "eq эмоциональный интеллект гоулман эмпатия", keys: ["psy_eq_intel_hist_v1"] },
+        { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", cat: "psy", tags: "янг схемы схематерапия домены", keys: ["psy_young_schemas_hist_v1"] },
+        { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", cat: "psy", tags: "лири октант межличностный отношения", keys: ["psy_leary_octant_hist_v1"] },
+        { label: "Карта зависимостей и привычек (24 фактора)", path: "psychology/addictions-habits/", cat: "psy", tags: "зависимость зависимости аддикции привычки алкоголь никотин кофе чай сахар мясо соцсети игры секс порно шопинг", keys: ["psy_addictions_hist_v1"] },
+        { label: "Структура и Вайб (SV-14): программирование и вайбкодинг", path: "psychology/vibecoding-vs-classic/", cat: "psy", tags: "вайбкодинг вайбкодер вайб vibecoding программирование классическое код архитектура разработчик ии найм sv14", keys: ["psy_vibecoding_classic_v1"] },
+        { label: "Кто Я? · Разобуславливание субъекта восприятия (диалог «Если — То»)", path: "psychology/subject-deconditioning/", cat: "psy", tags: "кто я разобуславливание субъект восприятия роль тело имя коучинг ветвление если то бумага", keys: ["psy_subject_decond_v1"] },
+        { label: "Зеркало убеждений и автопилота · Шаг 2 (диалог «Если — То»)", path: "psychology/belief-deconditioning/", cat: "psy", tags: "убеждения автопилот сценарии должен страх оценки пауза авторство выбор разобуславливание коучинг ветвление если то бумага", keys: ["psy_belief_decond_v1"] },
+        { label: "Соавтор реальности · Шаг 3 (созидание, диалог «Если — То»)", path: "psychology/reality-coauthor/", cat: "psy", tags: "соавтор реальности созидание мечта масштаб звезда вклада позитивный мир отношения творчество энергия коучинг ветвление если то бумага", keys: ["psy_reality_coauthor_v1"] },
+        { label: "Центр трилогии «Если — То» · Единая PDF-тетрадь (98 вопросов)", path: "psychology/deconditioning-hub/", cat: "psy", tags: "трилогия центр тетрадь разобуславливание соавтор убеждения кто я pdf бумага", keys: ["psy_subject_decond_v1", "psy_belief_decond_v1", "psy_reality_coauthor_v1"] },
+        { label: "OCAI · Профиль организационной культуры (текущая и желаемая)", path: "psychology/ocai-culture/", cat: "psy", tags: "оргдиагностика организационная культура ocai камерон куинн клан адхократия рынок иерархия hr", keys: ["psy_ocai_culture_v1"] },
+        { label: "Управленческий код PAEI (И. Адизес · % и формула)", path: "psychology/adizes-paei/", cat: "psy", tags: "оргдиагностика адизес paei управленческий код менеджмент руководитель команда hr", keys: ["psy_adizes_paei_v1"] },
+        { label: "5 пороков команды (П. Ленсиони · пирамида здоровья)", path: "psychology/lencioni-dysfunctions/", cat: "psy", tags: "оргдиагностика ленсиони пороки команды дисфункции доверие конфликт пирамида hr", keys: ["psy_lencioni_team_v1"] },
+        { label: "Индекс вовлечённости и оргклимата (Q12+ и eNPS)", path: "psychology/gallup-q12-engagement/", cat: "psy", tags: "оргдиагностика вовлечённость gallup q12 enps оргклимат климат лояльность hr", keys: ["psy_gallup_q12_v1"] },
+        { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
+        { label: "Все 100+ методик в каталоге —", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]
     }
   ];
@@ -97,6 +178,7 @@
     }
     const idx = location.pathname.indexOf("/wheel/");
     if (idx !== -1) return location.origin + location.pathname.slice(0, idx + 1);
+    if (location.pathname.indexOf("/YUGATNEO-ACADEMY/") === 0) return location.origin + "/YUGATNEO-ACADEMY/";
     return location.pathname.indexOf("/psy-tools/") === 0 ? location.origin + "/psy-tools/" : location.origin + "/";
   }
 
@@ -133,21 +215,62 @@
     return "none";
   }
 
+  let cachedSearchEngine = null;
+  function getSearchEngine() {
+    if (root && root.PsySearch && typeof root.PsySearch.scoreMatch === "function") return root.PsySearch;
+    if (cachedSearchEngine) return cachedSearchEngine;
+    if (typeof require === "function") {
+      try {
+        cachedSearchEngine = require("../assets/psy-search.js");
+        return cachedSearchEngine;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function fallbackNormalize(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/([а-яa-z])\1+/g, "$1")
+      .replace(/[^a-zа-я0-9]+/g, " ")
+      .trim();
+  }
+
+  function scoreItem(query, item) {
+    const eng = getSearchEngine();
+    if (eng) {
+      return eng.scoreMatch(query, { title: item.label || "", tags: item.tags || "", path: item.path || "" });
+    }
+    const qTokens = fallbackNormalize(query).split(" ").filter(Boolean);
+    if (!qTokens.length) return 1;
+    const hay = fallbackNormalize((item.label || "") + " " + (item.tags || "") + " " + (item.path || ""));
+    for (let i = 0; i < qTokens.length; i++) {
+      if (hay.indexOf(qTokens[i]) === -1) return 0;
+    }
+    return fallbackNormalize(item.label || "").indexOf(qTokens[0]) !== -1 ? 100 : 50;
+  }
+
   function filterSections(query, cat) {
-    const q = String(query || "").trim().toLowerCase();
+    const q = String(query || "").trim();
     const active = cat || "all";
     const out = [];
     for (let s = 0; s < SECTIONS.length; s++) {
       const sec = SECTIONS[s];
-      const matched = [];
+      const scored = [];
       for (let i = 0; i < sec.items.length; i++) {
         const it = sec.items[i];
-        const catOk = active === "all" || it.cat === active || (active === "wheels" && (it.cat === "wheels" || it.cat === "nav"));
-        const textOk = !q || (it.label + " " + (it.tags || "")).toLowerCase().indexOf(q) !== -1;
-        if (catOk && textOk) matched.push(it);
+        const catOk = q.length > 0 || active === "all" || it.cat === active || (active === "wheels" && (it.cat === "wheels" || it.cat === "nav"));
+        if (!catOk) continue;
+        const sc = q.length > 0 ? scoreItem(q, it) : 1;
+        if (sc > 0) scored.push({ item: it, score: sc, idx: i });
       }
-      if (matched.length) out.push({ id: sec.id, title: sec.title, items: matched });
+      if (scored.length) {
+        if (q.length > 0) scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+        out.push({ id: sec.id, title: sec.title, topScore: scored[0].score, items: scored.map(function (x) { return x.item; }) });
+      }
     }
+    if (q.length > 0) out.sort(function (a, b) { return b.topScore - a.topScore; });
     return out;
   }
 
@@ -356,7 +479,12 @@
       "#psyWheelQuickNav .wn-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}",
       "#psyWheelQuickNav .wn-title{font-size:14px;font-weight:800;color:#9edbd4}",
       "#psyWheelQuickNav .wn-close{background:#182a42;border:1px solid #3c5978;color:#eaf5ff;border-radius:8px;min-height:30px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer}",
-      "#psyWheelQuickNav .wn-search{width:100%;padding:8px 11px;border-radius:10px;border:1px solid #3c5978;background:#09111d;color:#eaf5ff;font:inherit;font-size:13.5px}",
+      "#psyWheelQuickNav .wn-search-wrap{position:relative;display:flex;align-items:center}",
+      "#psyWheelQuickNav .wn-search{width:100%;padding:8px 32px 8px 11px;border-radius:10px;border:1px solid #3c5978;background:#09111d;color:#eaf5ff;font:inherit;font-size:13.5px}",
+      "#psyWheelQuickNav .wn-clear{position:absolute;right:6px;background:#182a42;border:1px solid #3c5978;color:#eaf5ff;border-radius:7px;width:22px;height:22px;padding:0;line-height:1;font-size:12px;cursor:pointer;display:grid;place-items:center}",
+      "#psyWheelQuickNav .wn-clear[hidden]{display:none!important}",
+      "#psyWheelQuickNav .wn-hint{margin-top:6px;font-size:11.5px;color:#9edbd4}",
+      "#psyWheelQuickNav .wn-hint[hidden]{display:none!important}",
       "#psyWheelQuickNav .wn-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}",
       "#psyWheelQuickNav .wn-chip{padding:4px 9px;border-radius:999px;border:1px solid #35506d;background:#14253b;color:#b7cadf;font:inherit;font-size:11.5px;cursor:pointer}",
       "#psyWheelQuickNav .wn-chip[aria-pressed=true]{background:#216e64;color:#fff;border-color:#78ddd1;font-weight:700}",
@@ -393,8 +521,9 @@
     const head = document.createElement("div");
     head.className = "wn-head";
     head.innerHTML =
-      '<div class="wn-head-row"><span class="wn-title">Колёса баланса и методики · PSY-TOOLS</span><button type="button" class="wn-close" aria-label="Закрыть меню">✕</button></div>' +
-      '<input type="search" class="wn-search" placeholder="Поиск колеса или методики (здоровье, добродетели, сон...)" aria-label="Поиск">' +
+      '<div class="wn-head-row"><span class="wn-title">Колёса баланса и методики · YUGATNEO</span><button type="button" class="wn-close" aria-label="Закрыть меню">✕</button></div>' +
+      '<div class="wn-search-wrap"><input type="search" class="wn-search" placeholder="Поиск колеса или методики (IQ, Деллингер, здоровье, сон...)" aria-label="Поиск" autocomplete="off"><button type="button" class="wn-clear" aria-label="Очистить поиск" hidden>✕</button></div>' +
+      '<div class="wn-hint" hidden>Поиск по всем колёсам и методикам (опечатки, ё/е, синонимы)</div>' +
       '<div class="wn-chips" role="group" aria-label="Фильтр"></div>';
 
     const body = document.createElement("div");
@@ -412,6 +541,8 @@
     document.body.appendChild(nav);
 
     const searchInput = head.querySelector(".wn-search");
+    const clearBtn = head.querySelector(".wn-clear");
+    const hintEl = head.querySelector(".wn-hint");
     const chipsBox = head.querySelector(".wn-chips");
     const closeBtn = head.querySelector(".wn-close");
     const countEl = foot.querySelector("#wnCount");
@@ -426,6 +557,7 @@
       btn.setAttribute("aria-pressed", String(ch.id === activeCat));
       btn.addEventListener("click", function () {
         activeCat = ch.id;
+        if (searchInput.value) searchInput.value = "";
         chipsBox.querySelectorAll(".wn-chip").forEach(function (b, idx) {
           b.setAttribute("aria-pressed", String(CHIPS[idx].id === activeCat));
         });
@@ -436,7 +568,10 @@
 
     function renderList() {
       body.replaceChildren();
-      const filtered = filterSections(searchInput.value, activeCat);
+      const qVal = (searchInput.value || "").trim();
+      clearBtn.hidden = !qVal;
+      hintEl.hidden = !qVal;
+      const filtered = filterSections(qVal, activeCat);
       let count = 0;
       if (!filtered.length) {
         const p = document.createElement("p");
@@ -488,6 +623,37 @@
     toggle.addEventListener("click", function () { setOpen(panel.hidden); });
     closeBtn.addEventListener("click", function () { setOpen(false); toggle.focus(); });
     searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        const firstLink = body.querySelector("a");
+        if (firstLink) {
+          ev.preventDefault();
+          location.href = firstLink.href;
+        }
+      }
+    });
+    clearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      renderList();
+      searchInput.focus();
+    });
+
+    if (!root.PsyShell && !document.getElementById("psy-shell-loader")) {
+      const shs = document.createElement("script");
+      shs.id = "psy-shell-loader";
+      shs.src = new URL("assets/psy-shell.js?v=1", baseHref).href;
+      document.head.appendChild(shs);
+    }
+
+    if (!root.PsySearch && !document.getElementById("psy-search-loader")) {
+      const ss = document.createElement("script");
+      ss.id = "psy-search-loader";
+      ss.src = new URL("assets/psy-search.js?v=1", baseHref).href;
+      ss.onload = function () {
+        if (searchInput.value) renderList();
+      };
+      document.head.appendChild(ss);
+    }
 
     document.addEventListener("pointerdown", function (event) {
       if (!panel.hidden && !nav.contains(event.target)) setOpen(false);
@@ -511,6 +677,23 @@
     };
 
     mountWheelExport(baseHref);
+
+    if (typeof document !== "undefined") {
+      if (root.PsyTheory && typeof root.PsyTheory.mountTheory === "function") {
+        root.PsyTheory.mountTheory();
+      } else if (!document.getElementById("psy-theory-loader")) {
+        var ths = document.createElement("script");
+        ths.id = "psy-theory-loader";
+        ths.src = new URL("assets/psy-theory.js?v=1", baseHref).href;
+        ths.onload = function () {
+          if (root.PsyTheory && typeof root.PsyTheory.mountTheory === "function") {
+            root.PsyTheory.mountTheory();
+          }
+        };
+        document.head.appendChild(ths);
+      }
+    }
+
   }
 
   if (typeof module !== "undefined" && module.exports) {

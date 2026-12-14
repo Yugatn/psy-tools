@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081214">
+<meta name="description" content="Центр трилогии разобуславливания и соавторства (98 разветвлённых вопросов «Если — То»): Шаг 1 Кто Я?, Шаг 2 Зеркало убеждений, Шаг 3 Соавтор реальности. Единый SVG-триптих прогресса, рабочая тетрадь для бумаги (TXT) и единый PDF/PNG-отчёт.">
+<title>Центр трилогии «Если — То» · Единая PDF-тетрадь · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#071013;--panel:#0f1d22;--panel2:#15272e;--line:#26424d;--text:#edf6f8;--muted:#9cb6c0;--accent:#5eead4;--warm:#f6be62;--violet:#c084fc;--emerald:#34d399;--sky:#60a5fa}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8f7;--panel:#ffffff;--panel2:#ecf4f2;--line:#c4d8d2;--text:#0f2321;--muted:#486662;--accent:#0e8268;--warm:#b45309;--violet:#7c3aed;--emerald:#059669;--sky:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 18% 0,rgba(94,234,212,.12) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(246,190,98,.11) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:980px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(25px,4.5vw,38px);line-height:1.14;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#05221c;border-color:var(--accent)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px;color:var(--text)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:14px 0}
+.step-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.step-card.done{border-color:var(--accent)}
+.step-card h3{margin:4px 0 6px;font-size:17px}
+.step-card p{margin:0;font-size:13.8px;color:var(--muted)}
+.step-meta{font-size:12.8px;padding:9px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-top:8px}
+.compass-box{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--warm);background:rgba(246,190,98,.08);margin:14px 0}
+.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}
+.svg-wrap svg{width:100%;height:auto;display:block;border-radius:10px}
+.notes-grid{display:grid;gap:9px;margin-top:10px}
+.note-row{padding:11px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.6px}
+.note-row .tag{font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.note-row .q{font-weight:700;margin:3px 0}
+.note-row .a{color:var(--muted);font-size:13px}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{
+  .top-nav,.controls,.no-print{display:none!important}
+  body{background:#fff;color:#111;padding:0}
+  .card,.step-card,.svg-wrap{border-color:#ccc;background:#fff}
+}
+</style>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    <a href="../batteries.html">Батареи и маршруты</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Единый центр трилогии «Если — То»</span>
+      <span class="pill">98 разветвлённых вопросов · 3 шага</span>
+      <span class="pill">Бумажная тетрадь + единый PDF/PNG</span>
+    </div>
+    <h1>Центр трилогии разобуславливания и соавторства</h1>
+    <p class="lead">Три взаимосвязанных разветвлённых коучингово-психотерапевтических мини-апа с записью ответов на бумаге: от отделения субъекта от роли и тела (Шаг 1) — через снятие автопилота и страха оценки (Шаг 2) — к живому соавторству и светлому миру (Шаг 3).</p>
+
+    <div class="compass-box" id="compassBox"></div>
+  </header>
+
+  <section class="card">
+    <h2 style="margin-top:0">Триптих трансформации: Субъект — Свобода — Соавторство</h2>
+    <p style="font-size:13.8px;color:var(--muted);margin:0 0 10px">Принцип <code>Методический принцип открытых границ модели</code> (<code>пропущенные пункты не приравниваются к нулю</code>): непройденные шаги отображаются честно как Остаток, а не как «ноль».</p>
+    <div class="kpi-grid" id="hubKpis"></div>
+    <div class="svg-wrap" id="ringsSvgHost"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать единую PDF-тетрадь</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG-триптих</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
+      <button type="button" class="btn" id="exportTxtBtn">Скачать рабочую тетрадь (TXT)</button>
+      <button type="button" class="btn" id="exportJsonBtn">Бэкап трилогии (JSON)</button>
+      <label class="btn" style="cursor:pointer">
+        Восстановить JSON
+        <input type="file" id="importJsonInput" accept="application/json" style="display:none">
+      </label>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+    <p id="statusMsg" style="font-size:13px;color:var(--accent);margin:8px 0 0" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Три шага маршрута</h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Сводка ключевых поворотов и заметок с бумаги</h2>
+    <p style="font-size:13.6px;color:var(--muted);margin:0 0 10px">Здесь собираются последние пройденные узлы и краткие заметки со всех трёх шагов для быстрой сверки с Вашим рукописным листом.</p>
+    <div class="notes-grid" id="notesGrid"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение в браузере · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const STEPS = [
+    {
+      id: "step1",
+      slug: "subject-deconditioning",
+      num: 1,
+      title: "Шаг 1 · Кто Я?",
+      subtitle: "Разобуславливание от имени, роли и тела",
+      desc: "34 вопроса «Если — То», интерактивный SVG-силуэт телесного присутствия, 45-секундная дыхательная пауза и концентрическая карта слоёв.",
+      href: "../subject-deconditioning/",
+      histKey: "psy_subject_decond_v1",
+      draftKey: "psy_subject_decond_draft_v1",
+      totalNodes: 34,
+      color: "#5eead4",
+      metricLabel: "Ясность субъекта"
+    },
+    {
+      id: "step2",
+      slug: "belief-deconditioning",
+      num: 2,
+      title: "Шаг 2 · Зеркало убеждений",
+      subtitle: "Снятие автопилота, «должен» и страха оценки",
+      desc: "32 вопроса «Если — То», отделение факта от истории ума, 3-секундная пауза, шкала ослабления хватки автопилота и 2D-траектория сдвига.",
+      href: "../belief-deconditioning/",
+      histKey: "psy_belief_decond_v1",
+      draftKey: "psy_belief_decond_draft_v1",
+      totalNodes: 32,
+      color: "#c084fc",
+      metricLabel: "Хватка автопилота"
+    },
+    {
+      id: "step3",
+      slug: "reality-coauthor",
+      num: 3,
+      title: "Шаг 3 · Соавтор реальности",
+      subtitle: "Отношения, творчество, энергия, мечта и мир",
+      desc: "32 позитивных вопроса «Если — То», 5 лучей созидания, образ мира осознанных людей, Звезда вклада и тёплый шаг на 72 часа.",
+      href: "../reality-coauthor/",
+      histKey: "psy_reality_coauthor_v1",
+      draftKey: "psy_reality_coauthor_draft_v1",
+      totalNodes: 32,
+      color: "#f6be62",
+      metricLabel: "Вдохновение и ясность"
+    }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function safeParse(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  }
+
+  function extractStepState(step, store) {
+    const rawHist = store && store.getItem ? store.getItem(step.histKey) : null;
+    const rawDraft = store && store.getItem ? store.getItem(step.draftKey) : null;
+    const hist = safeParse(rawHist);
+    const draft = safeParse(rawDraft);
+    const latest = Array.isArray(hist) && hist.length ? hist[0] : null;
+    const hasDraft = Boolean(draft && Array.isArray(draft.trail) && draft.trail.length > 0);
+
+    if (!latest) {
+      return {
+        step: step,
+        status: hasDraft ? "draft" : "residual",
+        runs: 0,
+        stepsDone: hasDraft ? draft.trail.length : 0,
+        coveragePct: 0,
+        beforeVal: null,
+        afterVal: null,
+        shiftText: "Остаток (Н/Д)",
+        dateText: hasDraft ? "Черновик в процессе" : "Ещё не пройдено",
+        trail: hasDraft ? draft.trail : []
+      };
+    }
+
+    if (step.id === "step1") {
+      const cov = latest.totalCoreLayers ? Math.round(((latest.exploredCount || 0) / latest.totalCoreLayers) * 100) : 0;
+      const d = latest.clarityDelta;
+      const sh = d == null ? "Остаток (Н/Д)" : ((d > 0 ? "+" : "") + d + " ясности");
+      return {
+        step: step,
+        status: "done",
+        runs: hist.length,
+        stepsDone: latest.stepCount || (Array.isArray(latest.trail) ? latest.trail.length : 0),
+        coveragePct: cov,
+        beforeVal: latest.beforeClarity != null ? latest.beforeClarity : null,
+        afterVal: latest.afterClarity != null ? latest.afterClarity : null,
+        shiftText: sh,
+        dateText: latest.date ? new Date(latest.date).toLocaleDateString("ru-RU") : "Сохранено",
+        trail: Array.isArray(latest.trail) ? latest.trail : []
+      };
+    }
+
+    if (step.id === "step2") {
+      const shVal = latest.gripShift;
+      const sh = shVal == null ? "Остаток (Н/Д)" : (shVal > 0 ? ("−" + shVal + " хватки") : (shVal === 0 ? "0 (ровно)" : ("+" + Math.abs(shVal))));
+      return {
+        step: step,
+        status: "done",
+        runs: hist.length,
+        stepsDone: latest.totalSteps || (Array.isArray(latest.trail) ? latest.trail.length : 0),
+        coveragePct: latest.coveragePct || 0,
+        beforeVal: latest.beforeGrip != null ? latest.beforeGrip : null,
+        afterVal: latest.afterGrip != null ? latest.afterGrip : null,
+        shiftText: sh,
+        dateText: latest.ts ? new Date(latest.ts).toLocaleDateString("ru-RU") : "Сохранено",
+        trail: Array.isArray(latest.trail) ? latest.trail : []
+      };
+    }
+
+    const d3 = latest.inspDelta;
+    const sh3 = d3 == null ? "Остаток (Н/Д)" : ((d3 > 0 ? "+" : "") + d3 + " вдохновения");
+    return {
+      step: step,
+      status: "done",
+      runs: hist.length,
+      stepsDone: latest.totalSteps || (Array.isArray(latest.trail) ? latest.trail.length : 0),
+      coveragePct: latest.coveragePct || 0,
+      beforeVal: latest.beforeInsp != null ? latest.beforeInsp : null,
+      afterVal: latest.afterInsp != null ? latest.afterInsp : null,
+      shiftText: sh3,
+      dateText: latest.ts ? new Date(latest.ts).toLocaleDateString("ru-RU") : "Сохранено",
+      trail: Array.isArray(latest.trail) ? latest.trail : []
+    };
+  }
+
+  function collectTrilogyState(store) {
+    const items = STEPS.map(function (st) { return extractStepState(st, store); });
+    const completedCount = items.filter(function (x) { return x.status === "done"; }).length;
+    const residualCount = items.length - completedCount;
+    const totalQuestionsPassed = items.reduce(function (acc, x) { return acc + (x.stepsDone || 0); }, 0);
+    const totalRuns = items.reduce(function (acc, x) { return acc + (x.runs || 0); }, 0);
+    const avgCoverage = completedCount
+      ? Math.round(items.filter(function (x) { return x.status === "done"; }).reduce(function (a, x) { return a + x.coveragePct; }, 0) / completedCount)
+      : null;
+
+    let recommended = items.find(function (x) { return x.status === "draft"; }) ||
+      items.find(function (x) { return x.status === "residual"; }) ||
+      items[2];
+
+    return {
+      items: items,
+      completedCount: completedCount,
+      residualCount: residualCount,
+      totalCatalogNodes: 98,
+      totalQuestionsPassed: totalQuestionsPassed,
+      totalRuns: totalRuns,
+      avgCoverage: avgCoverage,
+      recommended: recommended
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderTrilogyRingsSvg(state) {
+    const light = isLightTheme();
+    const bg = light ? "#f7faf9" : "#0b161a";
+    const track = light ? "#cfe0db" : "#223b44";
+    const text = light ? "#0f2321" : "#edf6f8";
+    const muted = light ? "#4c6a66" : "#98b2bc";
+    const W = 720, H = 235;
+    const centers = [130, 360, 590];
+    const r = 56;
+    const circ = 2 * Math.PI * r;
+
+    let svg = '<svg id="trilogyRingsSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Триптих прогресса трилогии разобуславливания и соавторства">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
+
+    /* Connecting arrows */
+    svg += '<line x1="202" y1="102" x2="288" y2="102" stroke="' + track + '" stroke-width="2.5" stroke-dasharray="5 5"/>';
+    svg += '<line x1="432" y1="102" x2="518" y2="102" stroke="' + track + '" stroke-width="2.5" stroke-dasharray="5 5"/>';
+
+    state.items.forEach(function (it, idx) {
+      const cx = centers[idx], cy = 102;
+      const pct = it.status === "done" ? Math.max(8, Math.min(100, it.coveragePct || 15)) : (it.status === "draft" ? 18 : 0);
+      const dashOff = circ * (1 - pct / 100);
+
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="11"/>';
+      if (pct > 0) {
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + it.step.color + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOff.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+      }
+
+      const mainTxt = it.status === "done" ? (it.coveragePct + "%") : (it.status === "draft" ? "В пути" : "Остаток");
+      const subTxt = it.status === "done" ? (it.stepsDone + " шагов") : (it.status === "draft" ? (it.stepsDone + " шаг.") : "не начат");
+
+      svg += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" fill="' + text + '" font-size="18" font-weight="800" font-family="system-ui,sans-serif">' + esc(mainTxt) + '</text>';
+      svg += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" fill="' + muted + '" font-size="11.5" font-family="system-ui,sans-serif">' + esc(subTxt) + '</text>';
+
+      svg += '<text x="' + cx + '" y="185" text-anchor="middle" fill="' + text + '" font-size="13.5" font-weight="750" font-family="system-ui,sans-serif">' + esc(it.step.title) + '</text>';
+      svg += '<text x="' + cx + '" y="204" text-anchor="middle" fill="' + muted + '" font-size="11.2" font-family="system-ui,sans-serif">' + esc(it.shiftText) + '</text>';
+    });
+
+    svg += '<text x="' + (W / 2) + '" y="24" text-anchor="middle" fill="' + muted + '" font-size="12" font-weight="600" font-family="system-ui,sans-serif">Трилогия «Если — То» · Пройдено шагов: ' + state.completedCount + '/3 · Остаток: ' + state.residualCount + ' · Узлов в маршруте: ' + state.totalQuestionsPassed + '</text>';
+    svg += "</svg>";
+    return svg;
+  }
+
+  function buildWorkbookTxt(state) {
+    const lines = [
+      "ЕДИНАЯ РАБОЧАЯ ТЕТРАДЬ ТРИЛОГИИ «ЕСЛИ — ТО» (YUGATNEO / PSY-TOOLS)",
+      "====================================================================",
+      "Дата выгрузки: " + new Date().toLocaleString("ru-RU"),
+      "Пройдено шагов трилогии: " + state.completedCount + " из 3 (Остаток: " + state.residualCount + ")",
+      "Всего пройдено вопросов: " + state.totalQuestionsPassed + " (из 98 в каталоге трилогии)",
+      "Принцип: Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю).",
+      ""
+    ];
+    state.items.forEach(function (it) {
+      lines.push("--------------------------------------------------------------------");
+      lines.push(it.step.title.toUpperCase() + " — " + it.step.subtitle);
+      lines.push("Статус: " + (it.status === "done" ? ("Пройдено (" + it.dateText + ")") : (it.status === "draft" ? "Черновик в процессе" : "Остаток (ещё не пройдено)")));
+      lines.push("Сдвиг (" + it.step.metricLabel + "): " + it.shiftText);
+      lines.push("");
+      if (it.trail && it.trail.length) {
+        it.trail.forEach(function (st, idx) {
+          const q = st.q || st.question || "";
+          const a = st.ifLabel || st.choiceLabel || st.choiceTitle || "";
+          lines.push("  " + (idx + 1) + ". " + q);
+          lines.push("     Выбор: " + a);
+          if (st.note) lines.push("     Заметка: " + st.note);
+          lines.push("     Лист бумаги: __________________________________________________");
+        });
+      } else {
+        lines.push("  [Бланк для старта от руки]");
+        lines.push("  Стартовый вопрос для листа бумаги:");
+        if (it.step.id === "step1") lines.push("  «Вы знаете, кто Вы? Кем Вы были до того, как выучили своё имя и роли?»");
+        if (it.step.id === "step2") lines.push("  «Какая автоматическая мысль или правило сейчас тянет Ваше внимание — и кто его замечает?»");
+        if (it.step.id === "step3") lines.push("  «Из ясного присутствия — какую сферу жизни и какой светлый мир Вы выбираете созидать?»");
+        lines.push("  Ответ от руки: __________________________________________________");
+      }
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  root.__DECOND_HUB__ = {
+    STEPS: STEPS,
+    collectTrilogyState: collectTrilogyState,
+    renderTrilogyRingsSvg: renderTrilogyRingsSvg,
+    buildWorkbookTxt: buildWorkbookTxt
+  };
+
+  if (typeof document === "undefined") return;
+  const $ = function (id) { return document.getElementById(id); };
+
+  function renderAll() {
+    const state = collectTrilogyState(localStorage);
+
+    const rec = state.recommended;
+    const compassMsg = state.completedCount === 0
+      ? "Рекомендуем начать по порядку с <strong>Шага 1 («Кто Я?»)</strong> — с листом бумаги и ручкой рядом."
+      : (state.completedCount < 3
+        ? ("Отличный ритм! Ваш следующий шаг маршрута: <strong>" + esc(rec.step.title) + "</strong> (" + esc(rec.step.subtitle) + ").")
+        : "Поздравляем! Вы прошли все <strong>3 шага трилогии</strong>. Вы можете скачать единую PDF-тетрадь или открыть новую ветку в любом шаге.");
+
+    $("compassBox").innerHTML =
+      '<div><div style="font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--warm)">Умный компас маршрута</div><div style="font-size:14.5px;margin-top:2px">' + compassMsg + '</div></div>' +
+      '<a class="btn primary" href="' + esc(rec.step.href) + '">' + (state.completedCount === 3 ? "Открыть Шаг 3 — " : ("Перейти: " + esc(rec.step.title) + " — ")) + '</a>';
+
+    $("hubKpis").innerHTML = [
+      { label: "Завершено шагов трилогии", val: state.completedCount + " / 3" },
+      { label: "Остаток трилогии", val: String(state.residualCount) },
+      { label: "Пройдено вопросов «Если — То»", val: state.totalQuestionsPassed + " / 98" },
+      { label: "Средний охват ветвей", val: state.avgCoverage === null ? "Остаток (Н/Д)" : state.avgCoverage + "%" }
+    ].map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="val">' + esc(k.val) + "</div></div>";
+    }).join("");
+
+    $("ringsSvgHost").innerHTML = renderTrilogyRingsSvg(state);
+
+    $("stepsGrid").innerHTML = state.items.map(function (it) {
+      const badge = it.status === "done"
+        ? '<span class="pill" style="color:' + esc(it.step.color) + '">✓ Пройдено · ' + esc(it.dateText) + '</span>'
+        : (it.status === "draft"
+          ? '<span class="pill" style="color:var(--warm)">◐ Черновик (' + it.stepsDone + ' шаг.)</span>'
+          : '<span class="pill" style="color:var(--muted)">○ Остаток (не начат)</span>');
+      return '<article class="step-card' + (it.status === "done" ? " done" : "") + '">' +
+        '<div>' + badge +
+          '<h3>' + esc(it.step.title) + '</h3>' +
+          '<p>' + esc(it.step.desc) + '</p>' +
+          '<div class="step-meta">' +
+            '<div><strong>Охват:</strong> ' + (it.status === "done" ? (it.coveragePct + "% (" + it.stepsDone + " узлов)") : "Остаток") + '</div>' +
+            '<div><strong>' + esc(it.step.metricLabel) + ':</strong> ' + esc(it.shiftText) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="controls"><a class="btn' + (it.step.id === rec.step.id ? " primary" : "") + '" href="' + esc(it.step.href) + '">' + (it.status === "done" ? "Открыть снова / новая ветка — " : (it.status === "draft" ? "Продолжить маршрут — " : "Начать практику — ")) + '</a></div>' +
+      "</article>";
+    }).join("");
+
+    const noteRows = [];
+    state.items.forEach(function (it) {
+      (it.trail || []).slice(-4).forEach(function (st) {
+        noteRows.push({
+          stepTitle: it.step.title,
+          color: it.step.color,
+          q: st.q || st.question || "",
+          a: st.ifLabel || st.choiceLabel || st.choiceTitle || "",
+          note: st.note || ""
+        });
+      });
+    });
+
+    if (!noteRows.length) {
+      $("notesGrid").innerHTML = '<div style="font-size:13.8px;color:var(--muted)">Пока нет локальных записей. Начните с Шага 1 — и здесь автоматически соберётся единый конспект всех Ваших поворотов «Если — То».</div>';
+    } else {
+      $("notesGrid").innerHTML = noteRows.map(function (r) {
+        return '<div class="note-row">' +
+          '<div class="tag" style="color:' + esc(r.color) + '">' + esc(r.stepTitle) + '</div>' +
+          '<div class="q">' + esc(r.q) + '</div>' +
+          '<div class="a">→ ' + esc(r.a) + (r.note ? (' · <em>Заметка: ' + esc(r.note) + '</em>') : "") + '</div>' +
+        "</div>";
+      }).join("");
+    }
+  }
+
+  function buildPdfPayload() {
+    const state = collectTrilogyState(localStorage);
+    const notes = [];
+    state.items.forEach(function (it) {
+      notes.push(it.step.title + ": " + (it.status === "done" ? ("охват " + it.coveragePct + "%, шагов: " + it.stepsDone + ", сдвиг: " + it.shiftText) : "Остаток (ещё не пройдено)"));
+      (it.trail || []).slice(0, 4).forEach(function (st, idx) {
+        notes.push("  " + (idx + 1) + ") " + (st.q || st.question || "") + " — " + (st.ifLabel || st.choiceLabel || st.choiceTitle || ""));
+      });
+    });
+    return {
+      title: "Единая тетрадь трилогии «Если — То» (98 вопросов)",
+      subtitle: "Разобуславливание субъекта — Зеркало убеждений — Соавтор реальности · " + new Date().toLocaleDateString("ru-RU"),
+      filename: "deconditioning-trilogy-workbook",
+      chartSelector: "#trilogyRingsSvg",
+      metrics: [
+        { label: "Завершено шагов трилогии", value: state.completedCount + " / 3 (Остаток: " + state.residualCount + ")" },
+        { label: "Пройдено вопросов", value: state.totalQuestionsPassed + " / 98" },
+        { label: "Шаг 1 · Кто Я?", value: state.items[0].shiftText },
+        { label: "Шаг 2 · Зеркало убеждений", value: state.items[1].shiftText },
+        { label: "Шаг 3 · Соавтор реальности", value: state.items[2].shiftText }
+      ],
+      notes: notes,
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 200);
+  }
+
+  $("exportPdfBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPdf) root.PsyExport.exportPdf(buildPdfPayload());
+  });
+  $("exportPngBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportPng) root.PsyExport.exportPng(buildPdfPayload());
+  });
+  $("exportSvgBtn").addEventListener("click", function () {
+    if (root.PsyExport && root.PsyExport.exportSvg) root.PsyExport.exportSvg("#trilogyRingsSvg", "deconditioning-trilogy-triptych.svg");
+  });
+  $("exportTxtBtn").addEventListener("click", function () {
+    const txt = buildWorkbookTxt(collectTrilogyState(localStorage));
+    downloadBlob(new Blob(["\uFEFF" + txt], { type: "text/plain;charset=utf-8" }), "deconditioning-trilogy-workbook.txt");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    const data = {};
+    STEPS.forEach(function (st) {
+      data[st.histKey] = safeParse(localStorage.getItem(st.histKey)) || [];
+      const d = safeParse(localStorage.getItem(st.draftKey));
+      if (d) data[st.draftKey] = d;
+    });
+    const payload = { schema: "psy-deconditioning-trilogy-v1", exportedAt: new Date().toISOString(), storage: data };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), "deconditioning-trilogy-backup.json");
+    $("statusMsg").textContent = "Единый JSON-бэкап трилогии сохранён.";
+  });
+  $("importJsonInput").addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.schema !== "psy-deconditioning-trilogy-v1" || !parsed.storage) return;
+        const allowed = {};
+        STEPS.forEach(function (st) { allowed[st.histKey] = true; allowed[st.draftKey] = true; });
+        Object.keys(parsed.storage).forEach(function (k) {
+          if (allowed[k]) localStorage.setItem(k, JSON.stringify(parsed.storage[k]));
+        });
+        renderAll();
+        $("statusMsg").textContent = "Данные трилогии успешно восстановлены из JSON.";
+      } catch (_) {
+        $("statusMsg").textContent = "Не удалось прочитать файл JSON.";
+      }
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () { renderAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  renderAll();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

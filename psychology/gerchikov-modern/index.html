@@ -67,20 +67,20 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / GERCHIKOV MODERN MOTIVATION</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
   </nav>
 
   <h1>Трудовая мотивация по Герчикову</h1>
-  <p>Современная редакция модели В. И. Герчикова (25 актуальных рабочих ситуаций): результат в <strong>процентах (сумма 100%)</strong> на <strong>круговой диаграмме</strong> + независимый профиль выраженности 5 типов мотивации и чеклист настроек работы.</p>
+  <p>Современная редакция модели В. И. Герчикова (25 актуальных рабочих ситуаций): результат в <strong>процентах (сумма 100 процентов)</strong> на <strong>круговой диаграмме</strong> + независимый профиль выраженности 5 типов мотивации и чеклист настроек работы.</p>
 
   <section id="intro" class="panel">
     <h2 style="margin-top:0">Как устроен тест</h2>
     <p>Опросник оценивает 5 ведущих мотивационных контуров в современной рабочей среде (удалёнка, проектные команды, KPI, автономия, границы): <strong>Инструментальный</strong>, <strong>Профессиональный</strong>, <strong>Патриотический</strong>, <strong>Хозяйский</strong> и <strong>Избегательный</strong>. На каждый пункт выберите отклик по шкале современных формулировок или отметьте <strong>«Затрудняюсь / Остаток»</strong>, если ситуация сейчас не относится к вашему опыту.</p>
     <div class="notice">
-      <strong>Методологическая честность (Модель ≠ Реальность):</strong> современная адаптация типологии В. И. Герчикова для личной и карьерной рефлексии; не является оригинальным бланком Motype® и не предназначена для формального отбора кандидатов. Мотивация меняется в зависимости от условий, нагрузки и этапа жизни. Все расчёты локальны, нулевая отправка в сеть.
+      <strong>Методологическая честность (Методика является ориентировочной моделью, а не исчерпывающим описанием личности):</strong> современная адаптация типологии В. И. Герчикова для личной и карьерной рефлексии; не является оригинальным бланком Motype® и не предназначена для формального отбора кандидатов. Мотивация меняется в зависимости от условий, нагрузки и этапа жизни. Все расчёты локальны, нулевая отправка в сеть.
     </div>
     <div id="resumeBox" class="notice" hidden>
       Найден незавершённый черновик.
@@ -105,8 +105,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
     <div class="row">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
       <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
     </div>
   </section>
@@ -119,7 +119,7 @@ footer a{color:var(--accent)}
 
     <div class="charts">
       <div class="chart-box">
-        <strong style="display:block;margin-bottom:6px;font-size:14px">Круговая диаграмма долей (сумма = 100%)</strong>
+        <strong style="display:block;margin-bottom:6px;font-size:14px">Круговая диаграмма долей (сумма составляет 100 процентов)</strong>
         <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма мотивации в процентах"></svg>
         <div id="pieLegend" class="legend"></div>
       </div>
@@ -174,8 +174,8 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    Основа: типологическая концепция трудовой мотивации В. И. Герчикова (2005) в современной редакции PSY-TOOLS. Результат — контекстная модель самонаблюдения (`Reality = Model + Residual`), а не ярлык личности. Нулевая отправка данных в сеть.<br>
-    <a href="../">← Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    Основа: типологическая концепция трудовой мотивации В. И. Герчикова (2005) в современной редакции PSY-TOOLS. Результат — контекстная модель самонаблюдения (`Методический принцип открытых границ модели`), а не ярлык личности. Нулевая отправка данных в сеть.<br>
+    <a href="../">Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </footer>
 </main>
 
@@ -401,7 +401,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать результат →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать результат" : "Далее";
 }
 
 function polar(cx, cy, r, deg) {
@@ -589,7 +589,7 @@ function exportVisual(mode) {
     })),
     notes: [
       $("formulaBox").textContent,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} ситуаций не оценивались.` : "Все 25 ситуаций оценены.",
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} ситуаций не оценивались.` : "Все 25 ситуаций оценены.",
       "Результат отражает текущий контекст работы и не является фиксированным ярлыком личности."
     ],
     disclaimer: "PSY-TOOLS · Самонаблюдение по модели В. И. Герчикова. Не валидированный тест Motype® и не инструмент кадрового отбора."

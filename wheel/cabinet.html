@@ -70,6 +70,7 @@ summary{cursor:pointer;color:#9db8df;font-size:13px}
     <a class="btn primary" href="./">Главное колесо</a>
     <a class="btn" href="./hub.html">Все колёса</a>
     <a class="btn" href="../psychology/profile-hub.html">Единый кабинет PSY-TOOLS</a>
+    <a class="btn" href="./skills-matrix/">Матрица навыков (0–10)</a>
     <a class="btn" href="./soft-skills/">Гибкие навыки детей</a>
     <a class="btn" href="./virtues/">Колесо добродетелей</a>
     <a class="btn" href="./dependencies/">Частота привычек</a>
@@ -140,7 +141,7 @@ summary{cursor:pointer;color:#9db8df;font-size:13px}
     { id: "destructiveness", title: "Колесо деструктивности", href: "./destructiveness/", valuesKey: "wheelDestructivenessV3Values" }
   ];
 
-  const EXTRA_WHEEL_KEYS = ["psyToolsHabitFrequencyV1", "psyToolsSoftSkillsV1"];
+  const EXTRA_WHEEL_KEYS = ["psyToolsHabitFrequencyV1", "psyToolsSoftSkillsV1", "psy_skills_matrix_wheel_v1"];
   const WHEEL_PREFIXES = ["wheelBalance", "wheelNested", "wheelFear", "wheelSexuality", "wheelDestructiveness"];
 
   function isWheelStorageKey(k) {
@@ -240,6 +241,27 @@ summary{cursor:pointer;color:#9db8df;font-size:13px}
       if (k === "wheelBalanceV3Values") continue;
 
       const parsed = parseJSON(localStorage.getItem(k), null);
+      if (k === "psy_skills_matrix_wheel_v1" && Array.isArray(parsed) && parsed.length) {
+        const latest = parsed[0];
+        if (latest && typeof latest === "object") {
+          const vals = Array.isArray(latest.selectedIds) && latest.selectedIds.length
+            ? latest.selectedIds.map(function (sid) {
+                const rawVal = latest.ratings && Object.prototype.hasOwnProperty.call(latest.ratings, sid) ? latest.ratings[sid] : null;
+                return isRated(rawVal) ? Number(rawVal) : null;
+              })
+            : (latest.values && typeof latest.values === "object" ? Object.values(latest.values).map(Number) : []);
+          if (vals.length) {
+            const label = latest.title && latest.title !== "Колесо навыков"
+              ? "Матрица навыков · " + latest.title
+              : "Колесо баланса навыков (матрица)";
+            add(label, "./skills-matrix/", k, vals, {
+              history: parsed,
+              metaNote: latest.balancePct != null ? ("Индекс баланса: " + latest.balancePct + "%") : ""
+            });
+          }
+        }
+        continue;
+      }
       if (Array.isArray(parsed) && parsed.length) {
         let title = k;
         let href = "./";

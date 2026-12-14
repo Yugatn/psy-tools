@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1116">
+<meta name="description" content="Организационная диагностика команды по модели 5 пороков П. Ленсиони (25 поведенческих маркеров): недоверие, боязнь конфликта, безответственность, нетребовательность, безразличие к результатам. 5-уровневая SVG-пирамида и экспорт PDF/PNG.">
+<title>5 пороков команды (П. Ленсиони) · Организационная психодиагностика · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#091015;--panel:#111c24;--panel2:#162631;--line:#284152;--text:#eef5fa;--muted:#9eb5c4;--accent:#34d399;--warm:#f59e0b;--danger:#f87171;--sky:#60a5fa}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8fa;--panel:#ffffff;--panel2:#edf3f7;--line:#c4d6e2;--text:#10212b;--muted:#4d6574;--accent:#059669;--warm:#d97706;--danger:#dc2626;--sky:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(52,211,153,.10) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(245,158,11,.10) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--accent)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:13.8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#042016;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:12px 0;font-family:ui-monospace,monospace;font-size:13px}
+.hud strong{color:var(--accent)}
+.q-item{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin:10px 0}
+.q-item .qt{font-weight:650;margin-bottom:9px;font-size:14.8px}
+.scale-row{display:flex;gap:6px;flex-wrap:wrap}
+.sc-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:12.8px;font-weight:600;cursor:pointer}
+.sc-btn.sel{background:var(--accent);color:#042016;border-color:var(--accent)}
+.sc-btn.res.sel{background:var(--warm);color:#1f1302;border-color:var(--warm)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:21px;font-weight:750;margin-top:2px}
+.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}
+.svg-wrap svg{width:100%;height:auto;display:block;border-radius:10px}
+.ritual-grid{display:grid;gap:9px;margin-top:10px}
+.ritual-card{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.8px}
+.hist-list{display:grid;gap:7px;margin-top:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.footer-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}body{background:#fff;color:#111;padding:0}.card,.svg-wrap,.ritual-card{border-color:#ccc;background:#fff}}
+</style>
+<script defer src="../../assets/psy-timer.js?v=1"></script>
+<script defer src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-shell.js?v=1"></script>
+</head>
+<body>
+<main>
+  <nav class="top-nav no-print" aria-label="Навигация">
+    <a href="../../">← PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../ocai-culture/">Культура OCAI</a>
+    <a href="../adizes-paei/">Код PAEI Адизеса</a>
+    <a href="../gallup-q12-engagement/">Вовлечённость Q12</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <header class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+      <span class="pill">Организационная психодиагностика</span>
+      <span class="pill">Модель П. Ленсиони · 5 уровней</span>
+      <span class="pill">25 маркеров · Пирамида SVG · PDF/PNG</span>
+    </div>
+    <h1>Диагностика 5 пороков команды (П. Ленсиони)</h1>
+    <p class="lead">Оценка зрелости и скрытых дисфункций управленческой или проектной команды от фундамента к вершине: <strong>Доверие — Конструктивный конфликт — Приверженность решениям — Взаимная требовательность — Фокус на общих результатах</strong>. Показывает точный корневой уровень, с которого нужно начинать командные изменения.</p>
+  </header>
+
+  <div class="hud no-print">
+    <span>Отвечено: <strong id="hudAns">0/25</strong></span>
+    <span>Индекс здоровья команды: <strong id="hudHealth">Остаток</strong></span>
+    <span>Время: <strong id="hudClock">00:00</strong></span>
+  </div>
+
+  <section class="card" id="quizSection">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">25 наблюдаемых маркеров команды (1–5 или «Остаток»)</h2>
+      <button type="button" class="btn sm no-print" id="resetBtn">Сбросить ответы</button>
+    </div>
+    <div id="questionsHost"></div>
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="finishBtn">Построить пирамиду здоровья команды →</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultSection" hidden>
+    <h2 style="margin-top:0">Пирамида здоровья команды (снизу вверх)</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="pyramidSvgHost"></div>
+    <div class="ritual-grid" id="ritualsHost"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-отчёт</button>
+      <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG (пирамида)</button>
+      <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
+      <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
+      <button type="button" class="btn" id="backToQuizBtn">К ответам</button>
+      <button type="button" class="btn" onclick="window.print()">Печать</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px">Сохранённые срезы команды</h3>
+      <button type="button" class="btn sm" id="clearHistBtn">Очистить историю</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
+</main>
+
+<script>
+(function (root) {
+  "use strict";
+
+  const HIST_KEY = "psy_lencioni_team_v1";
+  const DRAFT_KEY = "psy_lencioni_team_draft_v1";
+
+  /* Ordered bottom-to-top (Level 1 foundation -> Level 5 apex) */
+  const LEVELS = [
+    { id: "trust", level: 1, healthName: "Доверие (уязвимость)", dysfunction: "Недоверие", ritual: "Ретроспектива «Мои сильные стороны и зона, где мне нужна помощь»; правило: руководитель первым признаёт ошибку." },
+    { id: "conflict", level: 2, healthName: "Конструктивный конфликт", dysfunction: "Боязнь конфликта", ritual: "Назначать на встречах «адвоката дьявола» и отделять спор об идеях от оценки личностей." },
+    { id: "commit", level: 3, healthName: "Приверженность решениям", dysfunction: "Безответственность", ritual: "Заканчивать каждую встречу 3-минутной фиксацией: ЧТО решили, КТО отвечает, КОГДА срок (каскадирование)." },
+    { id: "account", level: 4, healthName: "Взаимная требовательность", dysfunction: "Нетребовательность", ritual: "Публичная доска договорённостей и регулярный peer-to-peer чекин стандартов без ожидания эскалации к боссу." },
+    { id: "results", level: 5, healthName: "Фокус на общих результатах", dysfunction: "Безразличие к результатам", ritual: "Одна общая «Полярная звезда» (1–2 ключевых показателя команды) в начале каждого еженедельного синка." }
+  ];
+
+  const ITEMS = [
+    { id: 1, lvl: "trust", rev: false, text: "Участники команды открыто признают свои ошибки и пробелы без страха быть осмеянными." },
+    { id: 2, lvl: "trust", rev: false, text: "Коллеги спокойно просят о помощи, когда не успевают или не уверены в решении." },
+    { id: 3, lvl: "trust", rev: true, text: "Люди скрывают свои слабости и тратят много сил на защиту личного имиджа." },
+    { id: 4, lvl: "trust", rev: false, text: "В команде принято искренне извиняться, если слова или действия задели коллегу." },
+    { id: 5, lvl: "trust", rev: false, text: "Участники знают сильные стороны и контекст друг друга и не додумывают злой умысел." },
+
+    { id: 6, lvl: "conflict", rev: false, text: "На совещаниях проходят живые, страстные и уважительные дебаты по важным вопросам." },
+    { id: 7, lvl: "conflict", rev: true, text: "Острые разногласия замалчиваются на встрече, но активно обсуждаются в кулуарах после неё." },
+    { id: 8, lvl: "conflict", rev: false, text: "Даже непопулярное мнение выслушивается до конца, прежде чем команда принимает решение." },
+    { id: 9, lvl: "conflict", rev: false, text: "Сложные, неудобные темы выносятся на общее обсуждение вовремя, не накапливаясь." },
+    { id: 10, lvl: "conflict", rev: true, text: "В команде царит «вежливая искусственная гармония» — все кивают, чтобы не спорить." },
+
+    { id: 11, lvl: "commit", rev: false, text: "После обсуждения команда выходит со встречи с кристальной ясностью, что именно решено." },
+    { id: 12, lvl: "commit", rev: false, text: "Даже те, кто спорил с вариантом, искренне поддерживают итоговое командное решение." },
+    { id: 13, lvl: "commit", rev: true, text: "Одни и те же вопросы пересматриваются неделями из-за страха принять неидеальное решение." },
+    { id: 14, lvl: "commit", rev: false, text: "Приоритеты команды ясны каждому и согласованы между всеми подразделениями." },
+    { id: 15, lvl: "commit", rev: false, text: "Команда укладывается в согласованные сроки принятия ключевых решений." },
+
+    { id: 16, lvl: "account", rev: false, text: "Участники прямо и уважительно указывают коллегам на срыв сроков или снижение качества." },
+    { id: 17, lvl: "account", rev: true, text: "О проблемах в работе коллеги предпочитают сообщать руководителю, а не ему лично." },
+    { id: 18, lvl: "account", rev: false, text: "Стандарты качества и договорённости соблюдаются одинаково всеми — без «неприкасаемых»." },
+    { id: 19, lvl: "account", rev: false, text: "Команда регулярно сверяет прогресс по взятым обязательствам и корректирует отклонения." },
+    { id: 20, lvl: "account", rev: true, text: "Средние или слабые результаты часто спускаются на тормозах ради «сохранения отношений»." },
+
+    { id: 21, lvl: "results", rev: false, text: "Участники готовы пожертвовать интересами своего участка ради главной цели всей команды." },
+    { id: 22, lvl: "results", rev: false, text: "Команда радуется общим победам гораздо сильнее, чем индивидуальному признанию." },
+    { id: 23, lvl: "results", rev: true, text: "Личный статус, карьера или защита «своего отдела» нередко важнее общего результата компании." },
+    { id: 24, lvl: "results", rev: false, text: "На каждой встрече команда смотрит на ясные общие метрики успеха, а не только на список дел." },
+    { id: 25, lvl: "results", rev: false, text: "Если общая цель под угрозой, команда мгновенно перераспределяет силы на помощь узкому месту." }
+  ];
+
+  const SCALE_OPTS = [
+    { v: 1, l: "1 · Редко" },
+    { v: 2, l: "2 · Иногда" },
+    { v: 3, l: "3 · 50/50" },
+    { v: 4, l: "4 · Обычно" },
+    { v: 5, l: "5 · Почти всегда" },
+    { v: null, l: "Остаток" }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function zoneFor(pct) {
+    if (pct === null) return { id: "residual", label: "Остаток", color: "#94a3b8" };
+    if (pct >= 75) return { id: "strong", label: "Опора", color: "#34d399" };
+    if (pct >= 55) return { id: "watch", label: "Внимание", color: "#f59e0b" };
+    return { id: "risk", label: "Зона риска", color: "#f87171" };
+  }
+
+  function computeLencioni(answers) {
+    let answeredCount = 0;
+    const levels = LEVELS.map(function (lv) {
+      const its = ITEMS.filter(function (i) { return i.lvl === lv.id; });
+      const rated = its.filter(function (i) { return answers[i.id] !== undefined && answers[i.id] !== null; });
+      answeredCount += rated.length;
+      if (!rated.length) {
+        return Object.assign({}, lv, { healthPct: null, riskPct: null, zone: zoneFor(null), rated: 0 });
+      }
+      const pts = rated.reduce(function (acc, it) {
+        const raw = Number(answers[it.id]);
+        const adj = it.rev ? (6 - raw) : raw;
+        return acc + adj;
+      }, 0);
+      const healthPct = Math.round(((pts - rated.length) / (rated.length * 4)) * 100);
+      return Object.assign({}, lv, { healthPct: healthPct, riskPct: 100 - healthPct, zone: zoneFor(healthPct), rated: rated.length });
+    });
+
+    const ratedLvls = levels.filter(function (l) { return l.healthPct !== null; });
+    const overallHealth = ratedLvls.length
+      ? Math.round(ratedLvls.reduce(function (a, l) { return a + l.healthPct; }, 0) / ratedLvls.length)
+      : null;
+
+    /* Root bottleneck: lowest-level dysfunction below 75% (foundation-first!), else weakest overall */
+    const foundationWeak = ratedLvls.find(function (l) { return l.healthPct < 75; });
+    const weakest = ratedLvls.length ? ratedLvls.slice().sort(function (a, b) { return a.healthPct - b.healthPct; })[0] : null;
+    const rootBottleneck = foundationWeak || weakest;
+
+    return {
+      answeredCount: answeredCount,
+      residualCount: ITEMS.length - answeredCount,
+      overallHealth: overallHealth,
+      levels: levels,
+      rootBottleneck: rootBottleneck
+    };
+  }
+
+  function isLightTheme() {
+    return typeof document !== "undefined" &&
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
+  }
+
+  function renderPyramidSvg(res) {
+    const light = isLightTheme();
+    const bg = light ? "#f8fbfd" : "#0b151c";
+    const stroke = light ? "#ffffff" : "#0b151c";
+    const W = 680, H = 310;
+    const topX = 340, topY = 26, baseHalf = 290, layerH = 52;
+
+    let svg = '<svg id="lencioniPyramidSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Пирамида 5 пороков команды П. Ленсиони">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
+
+    /* Render from apex (idx 4) down to foundation (idx 0) */
+    for (let k = 0; k < 5; k++) {
+      const lv = res.levels[4 - k];
+      const y1 = topY + k * layerH;
+      const y2 = y1 + layerH - 3;
+      const hw1 = (k / 5) * baseHalf + 48;
+      const hw2 = ((k + 1) / 5) * baseHalf + 48;
+      const pts = (topX - hw1).toFixed(1) + "," + y1 + " " + (topX + hw1).toFixed(1) + "," + y1 + " " +
+        (topX + hw2).toFixed(1) + "," + y2 + " " + (topX - hw2).toFixed(1) + "," + y2;
+      svg += '<polygon points="' + pts + '" fill="' + lv.zone.color + '" opacity="' + (lv.healthPct === null ? "0.35" : "0.88") + '" stroke="' + stroke + '" stroke-width="2"/>';
+      const label = lv.level + ". " + lv.healthName + " — " + (lv.healthPct === null ? "Остаток" : (lv.healthPct + "% · " + lv.zone.label));
+      svg += '<text x="' + topX + '" y="' + (y1 + layerH / 2 + 3) + '" text-anchor="middle" fill="#061419" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">' + esc(label) + '</text>';
+    }
+
+    svg += '<text x="' + topX + '" y="' + (H - 8) + '" text-anchor="middle" fill="' + (light ? "#4d6574" : "#9eb5c4") + '" font-size="11" font-family="system-ui,sans-serif">Фундамент внизу (Уровень 1 · Доверие) — изменения всегда начинаются с самого нижнего уязвимого уровня</text>';
+    svg += "</svg>";
+    return svg;
+  }
+
+  root.__LENCIONI_TEAM__ = {
+    HIST_KEY: HIST_KEY,
+    LEVELS: LEVELS,
+    ITEMS: ITEMS,
+    computeLencioni: computeLencioni,
+    renderPyramidSvg: renderPyramidSvg
+  };
+
+  if (typeof document === "undefined") return;
+  const $ = function (id) { return document.getElementById(id); };
+  let answers = {};
+
+  function readJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
+    onTick: function (ms) { if ($("hudClock")) $("hudClock").textContent = root.PsyTimer.formatClock(ms); }
+  }) : null;
+  if (timer) timer.start();
+
+  const d = readJson(DRAFT_KEY, null);
+  if (d && d.answers) answers = d.answers;
+
+  function updateHud() {
+    const res = computeLencioni(answers);
+    $("hudAns").textContent = res.answeredCount + "/" + ITEMS.length;
+    $("hudHealth").textContent = res.overallHealth === null ? "Остаток" : (res.overallHealth + "%");
+  }
+
+  function renderQuestions() {
+    $("questionsHost").innerHTML = ITEMS.map(function (it) {
+      const cur = answers[it.id];
+      return '<div class="q-item">' +
+        '<div class="qt">' + it.id + ". " + esc(it.text) + '</div>' +
+        '<div class="scale-row">' +
+          SCALE_OPTS.map(function (o) {
+            const isSel = (o.v === null && cur === null) || (o.v !== null && cur === o.v);
+            return '<button type="button" class="sc-btn' + (o.v === null ? " res" : "") + (isSel ? " sel" : "") + '" data-qid="' + it.id + '" data-val="' + (o.v === null ? "null" : o.v) + '">' + esc(o.l) + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    $("questionsHost").querySelectorAll("[data-qid]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const qid = Number(btn.getAttribute("data-qid"));
+        const raw = btn.getAttribute("data-val");
+        answers[qid] = raw === "null" ? null : Number(raw);
+        writeJson(DRAFT_KEY, { answers: answers });
+        btn.parentElement.querySelectorAll(".sc-btn").forEach(function (b) { b.classList.remove("sel"); });
+        btn.classList.add("sel");
+        updateHud();
+      });
+    });
+    updateHud();
+  }
+
+  function showResults(save) {
+    const res = computeLencioni(answers);
+    $("quizSection").hidden = true;
+    $("resultSection").hidden = false;
+
+    $("kpiGrid").innerHTML = [
+      { label: "Индекс здоровья команды", val: res.overallHealth === null ? "Остаток" : (res.overallHealth + "%") },
+      { label: "Корневой фокус (снизу вверх)", val: res.rootBottleneck ? ("Ур." + res.rootBottleneck.level + " · " + res.rootBottleneck.dysfunction) : "Остаток" },
+      { label: "Оценено маркеров", val: res.answeredCount + "/" + ITEMS.length },
+      { label: "Остаток (Н/Д)", val: String(res.residualCount) }
+    ].map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="val">' + esc(k.val) + "</div></div>";
+    }).join("");
+
+    $("pyramidSvgHost").innerHTML = renderPyramidSvg(res);
+
+    $("ritualsHost").innerHTML = res.levels.map(function (lv) {
+      const isRoot = res.rootBottleneck && res.rootBottleneck.id === lv.id;
+      return '<div class="ritual-card" style="border-left:4px solid ' + lv.zone.color + '">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>Уровень ' + lv.level + ': ' + esc(lv.healthName) + (isRoot ? " ★ ПРИОРИТЕТ №1" : "") + '</strong><span style="color:' + lv.zone.color + ';font-weight:750">' + (lv.healthPct === null ? "Остаток" : (lv.healthPct + "% (" + lv.zone.label + ")")) + '</span></div>' +
+        '<div style="color:var(--muted);margin-top:4px"><strong>Практика усиления:</strong> ' + esc(lv.ritual) + '</div>' +
+      "</div>";
+    }).join("");
+
+    if (save && res.answeredCount > 0) {
+      const hist = readJson(HIST_KEY, []);
+      hist.unshift({ ts: new Date().toISOString(), overallHealth: res.overallHealth, rootFocus: res.rootBottleneck ? res.rootBottleneck.dysfunction : "—", answers: Object.assign({}, answers) });
+      writeJson(HIST_KEY, hist.slice(0, 25));
+      renderHistory();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histList");
+    if (!hist.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока нет сохранённых срезов команды.</div>';
+      return;
+    }
+    box.innerHTML = hist.slice(0, 10).map(function (h, i) {
+      return '<div class="hist-row">' +
+        '<span><strong>' + new Date(h.ts).toLocaleDateString("ru-RU") + '</strong> · Здоровье: ' + (h.overallHealth == null ? "Остаток" : (h.overallHealth + "%")) + ' · Фокус: ' + esc(h.rootFocus || "—") + '</span>' +
+        '<button type="button" class="btn sm" data-hidx="' + i + '">Открыть</button>' +
+      "</div>";
+    }).join("");
+    box.querySelectorAll("[data-hidx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const h = hist[Number(btn.getAttribute("data-hidx"))];
+        if (!h || !h.answers) return;
+        answers = Object.assign({}, h.answers);
+        renderQuestions(); showResults(false);
+      });
+    });
+  }
+
+  function buildExportPayload() {
+    const res = computeLencioni(answers);
+    return {
+      title: "5 пороков команды (П. Ленсиони) — Диагностика команды",
+      subtitle: "Индекс здоровья: " + (res.overallHealth === null ? "Остаток" : (res.overallHealth + "%")) + " · " + new Date().toLocaleDateString("ru-RU"),
+      filename: "lencioni-team-pyramid",
+      chartSelector: "#lencioniPyramidSvg",
+      metrics: res.levels.map(function (l) {
+        return { label: "Ур." + l.level + " " + l.healthName, value: l.healthPct === null ? "Остаток" : (l.healthPct + "% (" + l.zone.label + ")") };
+      }),
+      notes: res.levels.map(function (l) { return "Ур." + l.level + " (" + l.dysfunction + "): " + l.ritual; }),
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
+    };
+  }
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement("a"); const u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 200);
+  }
+
+  $("finishBtn").addEventListener("click", function () { if (timer) timer.stop(); showResults(true); });
+  $("backToQuizBtn").addEventListener("click", function () { $("resultSection").hidden = true; $("quizSection").hidden = false; });
+  $("resetBtn").addEventListener("click", function () { answers = {}; writeJson(DRAFT_KEY, { answers: {} }); renderQuestions(); });
+  $("clearHistBtn").addEventListener("click", function () { writeJson(HIST_KEY, []); renderHistory(); });
+  $("exportPdfBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPdf(buildExportPayload()); });
+  $("exportPngBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportPng(buildExportPayload()); });
+  $("exportSvgBtn").addEventListener("click", function () { if (root.PsyExport) root.PsyExport.exportSvg("#lencioniPyramidSvg", "lencioni-pyramid.svg"); });
+  $("exportCsvBtn").addEventListener("click", function () {
+    const res = computeLencioni(answers);
+    const rows = [["Уровень", "Здоровье %", "Зона"]].concat(res.levels.map(function (l) { return [l.healthName, l.healthPct ?? "", l.zone.label]; }));
+    downloadBlob(new Blob(["\uFEFF" + rows.map(function (r) { return r.join(";"); }).join("\n")], { type: "text/csv;charset=utf-8" }), "lencioni-team.csv");
+  });
+  $("exportJsonBtn").addEventListener("click", function () {
+    downloadBlob(new Blob([JSON.stringify({ schema: "psy-lencioni-v1", answers: answers, summary: computeLencioni(answers) }, null, 2)], { type: "application/json" }), "lencioni-team.json");
+  });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () {
+      if (!$("resultSection").hidden) $("pyramidSvgHost").innerHTML = renderPyramidSvg(computeLencioni(answers));
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
+
+  renderQuestions();
+  renderHistory();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

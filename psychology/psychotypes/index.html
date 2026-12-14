@@ -65,7 +65,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / PSYCHOTYPES &amp; 8 CHARACTER RADICALS</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
@@ -78,7 +78,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Как устроена модель 8 радикалов</h2>
     <p>В характерологической традиции (К. Леонгард, А. Е. Личко, В. В. Пономаренко) личность рассматривается не как один «ярлык», а как <strong>мозаика нескольких радикалов</strong> — устойчивых стилей адаптации, восприятия и поведения: <strong>Гипертимный</strong>, <strong>Паранойяльный</strong>, <strong>Эпилептоидный</strong>, <strong>Истероидный</strong>, <strong>Шизоидный</strong>, <strong>Эмотивный</strong>, <strong>Тревожный</strong> и <strong>Рефлексивно-глубокий</strong>.</p>
     <div class="notice">
-      <strong>Методологическая честность (Другой — реален; Модель ≠ Реальность):</strong> названия радикалов используются в характерологическом, а не медицинском смысле. Результат — это гипотеза самонаблюдения о ваших привычных способах адаптации, а не клинический диагноз и не исчерпывающее описание личности. Неприменимые пункты отмечайте как <strong>Остаток</strong>. Все расчёты локальны, без отправки в сеть.
+      <strong>Методологическая честность (Другой — реален; Методика является ориентировочной моделью, а не исчерпывающим описанием личности):</strong> названия радикалов используются в характерологическом, а не медицинском смысле. Результат — это гипотеза самонаблюдения о ваших привычных способах адаптации, а не клинический диагноз и не исчерпывающее описание личности. Неприменимые пункты отмечайте как <strong>Остаток</strong>. Все расчёты локальны, без отправки в сеть.
     </div>
     <div id="resumeBox" class="notice" hidden>
       Найден незавершённый черновик.
@@ -103,8 +103,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
     <div class="row">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
       <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
     </div>
   </section>
@@ -153,8 +153,8 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    Основа: современная самонаблюдательная адаптация характерологических радикалов (Леонгард, Личко, Пономаренко). Не клиническая методика и не основание для постановки диагноза (`Reality = Model + Residual`). Нулевая отправка данных в сеть.<br>
-    <a href="../">← Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    Основа: современная самонаблюдательная адаптация характерологических радикалов (Леонгард, Личко, Пономаренко). Не клиническая методика и не основание для постановки диагноза (`Методический принцип открытых границ модели`). Нулевая отправка данных в сеть.<br>
+    <a href="../">Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </footer>
 </main>
 
@@ -393,7 +393,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль" : "Далее";
 }
 
 function polar(cx, cy, r, deg) {
@@ -457,7 +457,7 @@ function renderRadarSvg(res) {
     const anc = Math.abs(tx - cx) < 16 ? "middle" : (tx > cx ? "start" : "end");
     const cxLabel = Math.max(10, Math.min(370, tx));
     parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="${sc.color}" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">${esc(sc.short)}</text>`);
-    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Ост." : sc.intensity + "%"}</text>`);
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Без оценки" : sc.intensity + "%"}</text>`);
   });
   const polyPts = res.scales.map((sc, i) => polar(cx, cy, (R * (sc.intensity || 0)) / 100, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
   parts.push(`<polygon points="${polyPts}" fill="rgba(131,233,165,.22)" stroke="#83e9a5" stroke-width="2.5" stroke-linejoin="round"/>`);
@@ -567,10 +567,10 @@ function exportVisual(mode) {
     })),
     notes: [
       $("formulaBox").textContent,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из 40 пунктов.` : "Все 40 пунктов оценены.",
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} из 40 пунктов.` : "Все 40 пунктов оценены.",
       "Радикалы описывают гибкий профиль стилей адаптации, а не клинический диагноз."
     ],
-    disclaimer: "PSY-TOOLS · Характерологическое самонаблюдение. Модель ≠ Реальность; человек не сводится к ярлыку."
+    disclaimer: "PSY-TOOLS · Характерологическое самонаблюдение. Методика является ориентировочной моделью, а не исчерпывающим описанием личности; человек не сводится к ярлыку."
   };
   return mode === "pdf" ? window.PsyExport.exportPdf(cfg) : window.PsyExport.exportPng(cfg);
 }

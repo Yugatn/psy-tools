@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b09">
-<meta name="description" content="Тест на локус контроля и зону влияния (интернальность vs экстернальность): 24 современных утверждения по 6 сферам жизни, круговая диаграмма баланса 100%, 6-осевой радар, матрица кругов влияния и экспорт PNG/PDF/JSON/CSV.">
+<meta name="description" content="Тест на локус контроля и зону влияния (интернальность и экстернальность): 24 современных утверждения по 6 сферам жизни, круговая диаграмма баланса 100%, 6-осевой радар, матрица кругов влияния и экспорт PNG/PDF/JSON/CSV.">
 <title>Локус контроля и зона влияния · PSY-TOOLS</title>
 <style>
 :root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
@@ -74,7 +74,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / LOCUS OF CONTROL &amp; SPHERE OF INFLUENCE</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../../">Главная PSY-TOOLS</a>
     <a href="../">Каталог методик</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
     <a href="../../wheel/hub.html">Колёса баланса</a>
@@ -87,7 +87,7 @@ footer a{color:var(--accent)}
     <h2 style="margin-top:0">Интернальность, экстернальность и честная граница реальности</h2>
     <p>В традиции Дж. Роттера и УСК локус контроля показывает, куда мы привычно относим причины происходящего — к собственным решениям (<strong>интернальность</strong>) или к внешним обстоятельствам и другим людям (<strong>экстернальность</strong>). Зрелая опора — не 100% гиперконтроль и самообвинение, а ясное различение своей зоны влияния и независимой реальности среды.</p>
     <div class="notice">
-      <strong>Принцип «Остатка» (UNKNOWN ≠ ABSENT):</strong> если утверждение не относится к вашей ситуации, выберите «? Остаток». Пункт исключается из расчёта, не искажая баланс. Данные сохраняются только локально.
+      <strong>Принцип «Остатка» (пропущенные пункты не приравниваются к нулю):</strong> если утверждение не относится к вашей ситуации, выберите «? Остаток». Пункт исключается из расчёта, не искажая баланс. Данные сохраняются только локально.
     </div>
     <div id="resumeBox" class="notice" hidden>
       <strong>Найден черновик.</strong> Можно продолжить прохождение.
@@ -113,8 +113,8 @@ footer a{color:var(--accent)}
     <div id="qText" class="q-text" tabindex="-1"></div>
     <div id="choices" class="choices"></div>
     <div class="row" style="justify-content:space-between">
-      <button id="prevBtn" type="button">← Назад</button>
-      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <button id="prevBtn" type="button">Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее</button>
     </div>
     <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — выбор ответа, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация.</p>
   </section>
@@ -185,7 +185,7 @@ footer a{color:var(--accent)}
   </section>
 
   <footer>
-    <strong>Методическая рамка:</strong> самонаблюдение локуса контроля (Дж. Роттер, УСК) с защитой от гиперконтроля: Другой — реален, и часть событий объективно лежит вне личного контроля. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+    <strong>Методическая рамка:</strong> самонаблюдение локуса контроля (Дж. Роттер, УСК) с защитой от гиперконтроля: Другой — реален, и часть событий объективно лежит вне личного контроля. Принцип открытых границ модели: пропущенные пункты фиксируются отдельно и не приравниваются к нулю. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
   </footer>
 </main>
 
@@ -390,7 +390,7 @@ function renderQuestion() {
   });
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = answers[idx] === null;
-  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль" : "Далее";
 }
 
 function polar(cx, cy, r, deg) {
@@ -429,7 +429,7 @@ function renderPieSvg(res) {
       cursor += sweep;
     });
     parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn - 2}" fill="#0d1410"/>`);
-    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.intShare === null ? "Ост." : res.intShare.toFixed(0) + "%"}</text>`);
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.intShare === null ? "Без оценки" : res.intShare.toFixed(0) + "%"}</text>`);
     parts.push(`<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#9da9bb" font-size="10.5" font-family="system-ui,sans-serif">ИНТЕРНАЛЬНОСТЬ</text>`);
   }
   svg.innerHTML = parts.join("");
@@ -456,7 +456,7 @@ function renderRadarSvg(res) {
     const anc = Math.abs(tx - cx) < 16 ? "middle" : (tx > cx ? "start" : "end");
     const cxLabel = Math.max(10, Math.min(370, tx));
     parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="${sc.color}" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${esc(sc.short)}</text>`);
-    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Ост." : sc.intensity + "%"}</text>`);
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Без оценки" : sc.intensity + "%"}</text>`);
   });
   const polyPts = res.scales.map((sc, i) => polar(cx, cy, (R * (sc.intensity || 0)) / 100, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
   parts.push(`<polygon points="${polyPts}" fill="rgba(131,233,165,.22)" stroke="#83e9a5" stroke-width="2.5" stroke-linejoin="round"/>`);
@@ -535,7 +535,7 @@ function renderHistory() {
   if (!hist.length) { root.innerHTML = `<p style="font-size:13.5px">История пока пуста.</p>`; return; }
   root.innerHTML = hist.slice(0, 10).map((h, i) => `
     <div class="hist-item">
-      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Интернальность ${h.intShare === null ? "Ост." : Number(h.intShare).toFixed(1) + "%"} / Экстернальность ${h.extShare === null ? "Ост." : Number(h.extShare).toFixed(1) + "%"}</span>
+      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Интернальность ${h.intShare === null ? "Без оценки" : Number(h.intShare).toFixed(1) + "%"} / Экстернальность ${h.extShare === null ? "Без оценки" : Number(h.extShare).toFixed(1) + "%"}</span>
       <button type="button" data-open="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>
     </div>`).join("");
   root.querySelectorAll("button[data-open]").forEach((btn) => {
@@ -572,10 +572,10 @@ function exportVisual(mode) {
     })),
     notes: [
       $("formulaBox").textContent,
-      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
+      lastResult.unkCount ? `Остаток (пропущенные пункты не приравниваются к нулю): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
       mx.length ? `Матрица кругов влияния: в зоне влияния ${inCount}, частичное влияние ${partCount}, вне контроля ${outCount}.` : "Матрица кругов влияния не заполнена."
     ],
-    disclaimer: "PSY-TOOLS · Локус контроля — рабочий инструмент самонаблюдения. Другой — реален; Reality = Model + Residual."
+    disclaimer: "PSY-TOOLS · Локус контроля — рабочий инструмент самонаблюдения. Другой — реален; Методический принцип открытых границ модели."
   };
   return mode === "pdf" ? window.PsyExport.exportPdf(cfg) : window.PsyExport.exportPng(cfg);
 }
